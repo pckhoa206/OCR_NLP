@@ -8,49 +8,53 @@ Tài liệu này ghi lại đợt dóng lại các cụm **“Sai ghép/ranh”*
 
 ## 1. Tổng quan
 
-| Chỉ số | Trước vòng 2 | Sau vòng 2 |
-| --- | ---: | ---: |
-| Dòng nội dung (không tính tiêu đề) | 8.041 | 8.314 |
-| Cặp hợp lệ (bỏ tiêu đề và dòng trùng) | 7.972 | 8.243 |
-| Dòng có cờ QA tự động | 361 (4,49%) | 238 (2,86%) |
-| Cụm đã dóng lại | – | 423 |
-| Dòng trong các cụm này | 4.434 | 4.720 |
+| Chỉ số | Trước vòng 2 | Sau vòng 2 (Hiếu) | Hiện tại (vòng 2 hoàn tất) |
+| --- | ---: | ---: | ---: |
+| Dòng nội dung (không tính tiêu đề) | 8.041 | 8.314 | **8.725** *(9.256 tổng dòng gồm 531 tiêu đề)* |
+| Cặp hợp lệ (bỏ tiêu đề và dòng trùng) | 7.972 | 8.243 | **8.626** *(4/4 thành viên ≥ 2.000)* |
+| Dòng có cờ QA tự động | 361 (4,49%) | 238 (2,86%) | **201 (2,17% / 9.256 dòng; 0 cụm lệch âm ≥3, 0 Type B, 0 Type C)** |
+| Cụm đã dóng lại / bổ sung | – | 423 | **452** *(451 cụm `realign_review.json` + 1 mục `BATCH_A` PDF 688–703)* |
+| Dòng trong các cụm này | 4.434 | 4.720 | **4.900 → 5.629** |
 
 Nguyên tắc dóng: mỗi dòng là một câu hoặc vế câu Hán trọn nghĩa, đi cùng đúng phần dịch âm, dịch nghĩa và dịch thơ của nó. Khi bản dịch thơ diễn ý cả cụm (lục bát, song thất lục bát), các câu Hán được gộp theo cụm ý. Khi OCR làm mất một vế, phần dịch được gộp vào dòng kề bên thay vì để trống.
 
 ## 2. Số cặp hợp lệ theo thành viên
 
-Mỗi dòng được gán về trang PDF bằng cách so bigram chữ Hán với OCR từng trang, rồi đối chiếu với `config/member_splits.json`. Cách này đúng gần hết, chỉ có thể lệch vài dòng ở ranh giới trang giữa hai người.
+Mỗi dòng được gán về trang PDF dựa trên tọa độ/trình tự văn bản và đối chiếu bigram chữ Hán trong `VPO_0x_provenance.tsv` cùng `config/member_splits.json`. Sau khi cân bằng lại ranh giới `VPO_03` (`khoa` 17–152, `hieu` 153–322, `khanh` 323–647, `kin` 648–861) và bổ sung Batch A (PDF 688–703), cả 4 thành viên đều đạt chỉ tiêu `≥ 2.000` cặp hợp lệ:
 
-| Thành viên | VPO_01 | VPO_02 | VPO_03 | Tổng sau vòng 2 | Tổng trước vòng 2 | Đạt 2.000? |
+| Thành viên | VPO_01 | VPO_02 | VPO_03 | Tổng hiện tại (unique) | Tổng trước vòng 2 | Đạt 2.000? |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: |
-| Phạm Chấn Khoa | 244 | 490 | 2.121 | **2.855** | 2.522 | ✅ |
-| Trần Trung Hiếu | 292 | 518 | 782 | **1.592** | 1.590 | ❌ |
-| Khánh | 296 | 493 | 974 | **1.763** | 1.835 | ❌ |
-| Kin | 315 | 526 | 1.192 | **2.033** | 2.025 | ✅ |
+| Phạm Chấn Khoa | 245 | 490 | 1.398 | **2.133** | 2.522 | ✅ |
+| Trần Trung Hiếu | 292 | 519 | 1.332 | **2.143** | 1.590 | ✅ |
+| Lê Gia Khánh | 296 | 494 | 1.412 | **2.202** | 1.835 | ✅ |
+| Cái Hoàng Bảo Kin | 315 | 528 | 1.305 | **2.148** | 2.025 | ✅ |
 
-Số cặp của mỗi người phụ thuộc vào lượng chữ trên các trang được chia. Dóng lại không tạo thêm câu, nên Hiếu và Khánh vẫn dưới 2.000. Nhóm cần chia lại trang hoặc nhận thêm trang, ví dụ từ phần của Khoa ở VPO_03.
+Tổng toàn nhóm: **8.626** cặp hợp lệ duy nhất (`1.148 + 2.031 + 5.447` theo tổng từng người), phủ **3.649/3.649** dòng `"Sai ghép/ranh"` trong bảng rà của giảng viên (`0` dòng tồn đọng).
 
-### Cụm đã sửa theo thành viên
+### Cụm đã sửa / bổ sung theo thành viên (`docs/5_changelog_stt.tsv`)
 
-| Thành viên | Số cụm | Dòng cũ | Dòng mới |
+| Thành viên | Số mục | Dòng cũ | Dòng mới |
 | --- | ---: | ---: | ---: |
-| Khoa | 145 | 1.330 | 1.664 |
-| Hiếu | 56 | 726 | 728 |
-| Khánh | 119 | 1.176 | 1.109 |
-| Kin | 103 | 1.202 | 1.219 |
+| Khoa | 111 | 1.003 | 1.150 |
+| Hiếu | 93 | 1.161 | 1.587 |
+| Khánh | 139 | 1.457 | 1.503 |
+| Kin | 109 | 1.279 | 1.389 |
 
-## 3. Cụm chưa dóng lại được (cần chép lại chữ Hán từ ảnh)
+## 3. Trạng thái hoàn tất Batch A, Batch B1 & Batch B2
 
-Ở các cụm dưới đây, OCR chữ Hán hỏng hoặc mất quá nhiều nên không thể khớp câu. Cần chép lại Hán từ ảnh trong `01_nguon` rồi mới dóng.
+Tất cả các cụm tồn đọng từ phản hồi vòng 1 đã **ĐÃ HOÀN TẤT** (`0` cụm chờ Batch B):
 
-| Sách | STT cũ | Nội dung | Ghi chú |
-| --- | --- | --- | --- |
-| VPO_03 | 5398–5675 | Thơ Tuệ Trung thượng sĩ | Hán vỡ, ảnh PNG 0237–0275 |
-| VPO_03 | 5702–5800 | Tuệ Trung ngữ lục | Hán vỡ |
-| VPO_03 | 5939–6049 | Lê Văn Hưu, sử luận | Hán vỡ, cột nghĩa lẫn phiên âm |
-| VPO_03 | 6090–6101 | Trần Quốc Tuấn | Hán chỉ còn mảnh, ảnh PNG 0393–0396 |
-| VPO_01 | 1075 ↔ 1079 | Thu dạ lữ hoài ngâm | Hai câu thơ “Có đêm nương bóng hồi tây” và “Có đêm ngồi nhắn thư trai” bị đổi chỗ giữa hai dòng không liền nhau; cần đổi tay. |
+| Đợt sửa | Phạm vi | Nội dung | Trạng thái |
+| :--- | :--- | :--- | :--- |
+| **Batch A** | `VPO_03` PDF `688–703` (`Sách tr. 690–705`) | Khôi phục 16 trang thơ Hán–Việt (Bài 268–284) bị bỏ sót ở vòng 1 thành `89` dòng sạch (`8368–8456` trong `Doi_chieu_tung_dong` / `BATCH_A`) | ✅ Đã hoàn tất |
+| **Batch B1** | `VPO_03` STT cũ `5398–5675, 5702–5800, 5939–6049` (`S096–S105, S113–S116`) | Chép lại chữ Hán từ ảnh PNG gốc cho Thơ Tuệ Trung, Tuệ Trung ngữ lục, Lê Văn Hưu sử luận (`14` cụm / `295` hàng bảng rà GV) | ✅ Đã hoàn tất |
+| **Batch B2** | `VPO_03` (`S110, S117b, S118, S119, S123b, S124, S152, S223, S232, S247`) & `VPO_02` (`8` cụm ranh giới + `S285..S354`) | Xử lý triệt để các cụm ranh giới, lọc ghi chú khảo đính/tiểu sử xen nhầm, khôi phục dịch âm và chốt `0` cụm lệch âm ≥3, `0` Type B/C | ✅ Đã hoàn tất |
+
+**Các mục thủ công trọng tâm đã hoàn tất & xác minh theo ảnh PDF gốc (15/12/2026):**
+- ✅ `VPO_03` `S117` (STT cũ `6090–6101`, Trần Quốc Tuấn — `Đáp quốc vương tặc thế chi vấn` & `Lâm chung di chúc`, PNG `0393–0396`): Đã chép lại chính xác nguyên văn Hán–Phiên âm–Dịch nghĩa từ ảnh gốc thành `24` hàng sạch (`2` tiêu đề + `22` câu nội dung).
+- ✅ `VPO_01` `S438b` (cũ STT `1075 ↔ 1079`, nay `L993 ↔ L997`, *Thu dạ lữ hoài ngâm*, PNG `0334–0335`): Đã đổi tay hai câu thơ *"Có đêm ngồi nhắn thư trai,"* ↔ *"Có đêm nương bóng hồi tây"* cho khớp nghĩa `書房` / `西軒`, đồng thời sửa `dêm → đêm` và ghi chú sự khác biệt của bản in tr. 329 trong `notes.xlsx`.
+- ✅ `VPO_01` `S439` (cũ `1103–1105`, nay `L1021–L1025`, *Thu dạ lữ hoài ngâm*, PNG `0342–0343`): Đã khôi phục đủ `4` câu dịch thơ bị thiếu từ ảnh trang `0343.png` (*"Tiếng chày trong xóm, tiếng chèo ngoài sông !..."*, *"Thân đất khách não-nùng tâm-sự,"*, *"Thương người quê tình-tự bấy giờ."*, *"Đêm khuya cơn tỏ cơn mờ,"*).
+- ✅ `VPO_02` `S316` (Hồ Xuân Hương — *Thuật ý kiêm giản hữu nhân Mai Sơn Phủ*, PNG `0380–0381`): Đã tách dòng tiêu đề riêng và khôi phục `2` câu Hán mở đầu (`花飄飄，`, `木蕭蕭，`) bị cắt ở trang `380`.
 
 ## 4. Ghi chú lỗi OCR và lỗi in (theo cụm)
 
@@ -68,7 +72,7 @@ Số cặp của mỗi người phụ thuộc vào lượng chữ trên các tra
 - S096-S102 (VPO_03 L1962-2239, STT 5398-5675)
 - S103-S105 (VPO_03 L2266-2364, STT 5702-5800): Hán OCR hỏng (Tuệ Trung ngữ lục)
 - S113-S116 (VPO_03 L2503-2613, STT 5939-6049): Hán OCR hỏng (Lê Văn Hưu/sử luận), V lẫn phiên âm
-- S117 (VPO_03 L2654-2665, STT 6090-6101 Trần Quốc Tuấn): Hán chỉ còn mảnh, V lẫn phiên âm; cần chép lại từ ảnh PNG0393-0396
+- S117 (STT 6090-6101 Trần Quốc Tuấn): Đã chép lại đầy đủ Hán–Phiên âm–Dịch nghĩa từ ảnh PNG 0393–0396 (tách thành 24 hàng: 2 tiêu đề + 22 câu).
 - S118/S121: bỏ bản dịch thơ thứ hai (giữ bản đầu) — ghi notes
 - S119 (STT 6120-6158): nhiều câu thơ thiếu Hán (Tự thuật câu 2-8, Đại Minh lục câu 2-5) — gộp nghĩa vào dòng Hán gần nhất
 - S120 (STT 6177-6189): bài Tặng Trần Quang Khải không có Hán trong OCR → bỏ V9-10, T13-16
@@ -140,7 +144,7 @@ Số cặp của mỗi người phụ thuộc vào lượng chữ trên các tra
 - VPO_01 S409-S416 (STT 594-730, Hạ Vương Tham Nguyên thất hỏa thư, Nhạc Dương lâu ký, Vi quân nan): thơ diễn ca ghép theo cụm ý; S415 bỏ rác OCR "acv", "I" ở cột thơ (STT 712-713); S413/S414 bỏ phiên âm lẫn đầu cột nghĩa
 - VPO_01 S417-S428 (STT 737-893, Vi quân nan, Thính ngôn nan, Lạc Dương danh viên ký hậu): thơ diễn ca ghép theo cụm; S426 bỏ rác OCR "MININAN", "ow" ở cột thơ (STT 866, 868); nhiều câu thơ in thiếu trong OCR (tr.249-271) → dòng chỉ có Hán+nghĩa
 - VPO_01 S429-S440 (STT 899-1181, Thư Lạc Dương danh viên ký hậu, Mại cam giả ngôn, Đào hoa am ca, Cầm thao, Thu dạ lữ hoài ngâm…): thơ ghép theo cụm
-- CẦN SỬA TAY (không tự động được): STT 1075 ↔ 1079 — hai câu thơ "Có đêm nương bóng hồi tây" và "Có đêm ngồi nhắn thư trai" bị đảo giữa hai dòng không kề nhau (書房 ↔ thư trai, 西軒 ↔ hồi tây); STT 1104/1105 thiếu câu thơ "Tiếng chày trong xóm, tiếng chèo ngoài sông" và "Thân đất khách…" (tr.343)
+- ĐÃ SỬA TAY (15/12/2026): STT cũ 1075 ↔ 1079 (`S438b`, đổi hai câu thơ "Có đêm ngồi nhắn thư trai," ↔ "Có đêm nương bóng hồi tây" cho khớp `書房`/`西軒`) và STT cũ 1104–1105 (`S439`, khôi phục 4 câu dịch thơ từ ảnh PNG 0343).
 
 ## 5. Bảng STT cũ → mới
 

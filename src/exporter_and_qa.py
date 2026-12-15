@@ -313,10 +313,17 @@ def validate_pairs(pairs: list[tuple[str, ...]]) -> dict[str, Any]:
         "clean_pairs": total_pairs - num_error_pairs,
         "metric_scope": "automatic_rule_flags",
         "error_rate": round(error_rate, 6),
-        "passes_acceptance_threshold": passes_acceptance,
-        "passes_threshold_30pct": passes_acceptance,
-        "passes_internal_target": passes_internal,
-        "passes_target_20pct": passes_internal,
+        "heuristic_flag_rate": round(error_rate, 6),
+        "manual_audit_required": True,
+        "manual_audit_error_rate": None,
+        "passes_acceptance_threshold": None,
+        "passes_threshold_30pct": None,
+        "passes_internal_target": None,
+        "passes_target_20pct": None,
+        "acceptance_note": (
+            "Automatic rule flags only; manual sample audit required per "
+            "docs/4_KE_HOACH_SUA_BAI.md §1.3."
+        ),
         "is_valid": passes_acceptance
         and breakdown["MISSING"] == 0
         and breakdown["FORMAT_ERROR"] == 0,

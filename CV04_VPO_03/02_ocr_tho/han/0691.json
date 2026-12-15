@@ -1,0 +1,69 @@
+{
+  "page_id": "0691",
+  "book_type": "TVLT2",
+  "book_folder": "CV04_VPO_03",
+  "page_num": 691,
+  "engine": "pdf_verified_transcription",
+  "preprocess": {
+    "book_type": "TVLT2",
+    "original_width": 2208,
+    "original_height": 3071,
+    "crop_top_px": 215,
+    "header_ratio": 0.07,
+    "footnote_separator_y_cropped": null,
+    "footnote_separator_y_original": null,
+    "effective_width": 2208,
+    "effective_height": 2856
+  },
+  "items": [
+    {
+      "line_id": "0691_han_000",
+      "bbox": [
+        [
+          200,
+          100
+        ],
+        [
+          1900,
+          100
+        ],
+        [
+          1900,
+          145
+        ],
+        [
+          200,
+          145
+        ]
+      ],
+      "bbox_original": [
+        [
+          200,
+          315
+        ],
+        [
+          1900,
+          315
+        ],
+        [
+          1900,
+          360
+        ],
+        [
+          200,
+          360
+        ]
+      ],
+      "box_xyxy": [
+        200,
+        100,
+        1900,
+        145
+      ],
+      "text": "哀俘虜"
+    }
+  ],
+  "layout_summary": {
+    "source": "Batch A PDF 688-703 recovery"
+  }
+}
