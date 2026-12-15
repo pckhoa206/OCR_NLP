@@ -1651,6 +1651,12 @@ def run_corpus_from_ocr(
         json.loads((manifest_path.parent / print_review_file).read_text(encoding="utf-8"))
         if print_review_file and not pilot_only else {}
     )
+    realign_review_file = manifest.get("realign_review_file")
+    realign_reviews_by_book = (
+        json.loads((manifest_path.parent / realign_review_file).read_text(encoding="utf-8"))
+        if realign_review_file and not pilot_only
+        and (manifest_path.parent / realign_review_file).is_file() else {}
+    )
 
     for book_key in target_books:
         if book_key not in books_cfg:
@@ -1727,6 +1733,19 @@ def run_corpus_from_ocr(
             pairs, title_indices = apply_print_reviews(
                 pairs, title_indices, print_reviews, reviewed_body_indices=reviewed_body_indices
             )
+        # Round 2: re-alignment after instructor feedback (15/12). Spans are matched
+        # against the round-1 output, i.e. the rows of the first submission.
+        realign_reviews = [
+            review for review in realign_reviews_by_book.get(book_key, [])
+            if not is_mock_run and available_pages.issuperset(
+                review.get("ocr_pages", review["pdf_pages"])
+            )
+        ]
+        if realign_reviews:
+            pairs, title_indices = apply_print_reviews(
+                pairs, title_indices, realign_reviews, reviewed_body_indices=reviewed_body_indices
+            )
+            print_reviews = [*print_reviews, *realign_reviews]
 
         book_summary = _write_book_deliverables(
             book_key=book_key,

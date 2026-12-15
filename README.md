@@ -4,9 +4,6 @@
 
 Xây dựng kho ngữ liệu song ngữ văn học Hán – Việt (thơ ca & văn xuôi) cấp câu/đoạn (dóng hàng Hán - Việt).
 
-- **Mã đề tài**: `CV04` — Trần Trung Hiếu, Lê Gia Khánh, Phạm Chấn Khoa, Cái Hoàng Bảo Kin
-- **Hướng dẫn**: Chị **Lưu Như** | **Hạn nộp**: `30/11`
-
 ---
 
 ## 1. Kết quả bàn giao
@@ -15,18 +12,18 @@ Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – D
 
 | Bộ | Trang OCR | Trang nạp để dóng hàng | Cặp nội dung | Tiêu đề | Dòng Hán | Dòng Việt | Cờ QA ở thân bài |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.230 | 25 | 1.255 | 1.255 | 40/1.230 |
-| [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.006 | 175 | 2.181 | 2.181 | 57/2.006 |
-| [VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 4.805 | 289 | 5.094 | 5.094 | 264/4.805 |
-| **Tổng** | **1.584** | **1.555** | **8.041** | **489** | **8.530** | **8.530** | **361/8.041 (4,49%)** |
+| [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.147 | 25 | 1.172 | 1.172 | 29/1.147 |
+| [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.028 | 177 | 2.205 | 2.205 | 29/2.028 |
+| [VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 5.139 | 300 | 5.439 | 5.439 | 180/5.139 |
+| **Tổng** | **1.584** | **1.555** | **8.314** | **502** | **8.816** | **8.816** | **238/8.314 (2,86%)** |
 
-Số dòng Hán và Việt tính cả tiêu đề. Trong 8.041 dòng nội dung, 8.019 có dịch nghĩa hoặc dịch thơ và 22 chỉ có dịch âm ở vế Việt.
+Số dòng Hán và Việt tính cả tiêu đề. Trong 8.314 dòng nội dung, 8.304 có dịch nghĩa hoặc dịch thơ và 10 chỉ có dịch âm ở vế Việt.
 
 ### Kiểm tra toàn bộ và đối soát bản in
 
-Kiểm tra tự động trên **8.041 dòng nội dung** phát hiện **361 dòng có cờ QA** (4,49%). Các quy tắc xét cấu trúc, độ dài, ký hiệu và số đếm. Một danh sách riêng ghi **501 dòng nghi lệch Hán–âm**. Hai danh sách có thể trùng nhau.
+Kiểm tra tự động trên **8.314 dòng nội dung** phát hiện **238 dòng có cờ QA** (2,86%). Các quy tắc xét cấu trúc, độ dài, ký hiệu và số đếm. Một danh sách riêng ghi **689 dòng nghi lệch Hán–âm**. Danh sách này tăng sau vòng sửa 2, vì OCR chữ Hán sai hoặc thiếu chữ làm số âm tiết không khớp số chữ. Hai danh sách có thể trùng nhau.
 
-Đã hiệu đính **736 dòng nội dung trong 64 cụm** dựa trên các trang bản in. Số dòng TSV của các cụm này và danh sách ưu tiên đối soát nằm trong `source_review` ở báo cáo QA từng cuốn.
+Đã hiệu đính **736 dòng nội dung trong 64 cụm** dựa trên các trang bản in (vòng 1). Vòng 2 (15/12) dóng lại **423 cụm “sai ghép/ranh”** theo nhận xét của giảng viên: **4.434 dòng cũ thành 4.720 dòng mới**, có `config/realign_review.json` và bảng STT cũ → mới ở [docs/5_CHANGELOG_DONG_HANG.md](docs/5_CHANGELOG_DONG_HANG.md). Số dòng TSV của các cụm này và danh sách ưu tiên đối soát nằm trong `source_review` ở báo cáo QA từng cuốn.
 
 > **Phân công đóng góp**: Khoa `398` trang (`origin/khoa`), Hiếu `397` trang (`origin/hieu`), Khánh `396` trang (`khanh`), Kin `393` trang (`kin`). Chi tiết tại [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
 
@@ -121,7 +118,7 @@ CV04_VPO_0x/
 
 ### 5.4. Chỉ tiêu & quy tắc đóng gói
 
-- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản dữ liệu hiện có **8.530 dòng gồm tiêu đề** và **8.041 dòng nội dung**. Bảng phân công ghi số trang, chưa ghi số cặp theo người.
+- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản dữ liệu hiện có **8.816 dòng gồm tiêu đề** và **8.314 dòng nội dung**. Bỏ 71 dòng nội dung trùng thì còn **8.243 cặp hợp lệ**. Số cặp theo người xem ở [docs/5_CHANGELOG_DONG_HANG.md](docs/5_CHANGELOG_DONG_HANG.md).
 - **Chất lượng**: Khi đối soát, tính tỷ lệ trên các cặp đã kiểm tra hợp lệ. Theo đề, ngưỡng nghiệm thu là không quá 30%, mục tiêu nội bộ không quá 20%. Các lỗi phát hiện phải được sửa và rà trường hợp tương tự. Tỷ lệ cờ tự động và số dòng tiêu đề được báo trong sheet THONG_KE và qa_report.json.
 - **Không chứa**: mật khẩu, token/API key (`kaggle.json`, `.env`), thư mục tạm (`.venv/`, `staging/`, `__pycache__/`).
 - **Không đặt tên** kiểu `final`, `final2`, `final_new`.

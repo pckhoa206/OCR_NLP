@@ -40,15 +40,15 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **2.006** |
-| Dòng tiêu đề bài | 175 |
-| Tổng dòng trong TSV và dữ liệu Excel | 2.181 |
-| Dòng Hán trong han.txt, gồm tiêu đề | 2.181 |
-| Dòng Việt trong viet.txt, gồm tiêu đề | 2.181 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.006 |
-| Dòng nội dung có cờ QA tự động | 57/2.006 (2,84%) |
+| Cặp nội dung, không tính tiêu đề | **2.028** |
+| Dòng tiêu đề bài | 177 |
+| Tổng dòng trong TSV và dữ liệu Excel | 2.205 |
+| Dòng Hán trong han.txt, gồm tiêu đề | 2.205 |
+| Dòng Việt trong viet.txt, gồm tiêu đề | 2.205 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.028 |
+| Dòng nội dung có cờ QA tự động | 29/2.028 (1,43%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 87/2.181 (3,99%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 44/2.205 (2,00%) dòng được gắn cờ tự động.
 
 ## 3. Phương pháp dóng hàng
 
