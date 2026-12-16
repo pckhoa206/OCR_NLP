@@ -2,6 +2,7 @@
   "project": "Hán-Việt Parallel Corpus - Nhóm CV04",
   "group_code": "CV04",
   "print_review_file": "print_review.json",
+  "realign_review_file": "realign_review.json",
   "version": "2.0.0",
   "aliases": {
     "VPO_01": "VPO_01",
@@ -32,7 +33,12 @@
       "total_pdf_pages": 386,
       "format": "PDF Scan",
       "layout": "interlinear_4col_even_odd_pages",
-      "columns": ["Hán", "Dịch âm", "Dịch nghĩa", "Dịch thơ"],
+      "columns": [
+        "Hán",
+        "Dịch âm",
+        "Dịch nghĩa",
+        "Dịch thơ"
+      ],
       "layout_description": "Trang chẵn sách (PDF trang chẵn 8..380) in từng câu: Chữ Hán + Dịch âm + Dịch nghĩa (riêng bài cuối PDF 368..380 và 4 bài thơ cổ chỉ có Chữ Hán + Dịch âm, cột Dịch nghĩa để trống). Trang lẻ đối diện chứa phần Dịch thơ.",
       "offset_formula": "pdf_page = book_page + 6",
       "book_to_pdf_offset": 6,
@@ -63,8 +69,36 @@
           "reason": "Mục lục cuối sách."
         }
       ],
-      "pilot_pages": [7, 8, 9, 10, 11, 12, 13, 50, 312, 326, 367, 368, 369],
-      "pilot_book_pages": [1, 2, 3, 4, 5, 6, 7, 44, 306, 320, 361, 362, 363],
+      "pilot_pages": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        50,
+        312,
+        326,
+        367,
+        368,
+        369
+      ],
+      "pilot_book_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        44,
+        306,
+        320,
+        361,
+        362,
+        363
+      ],
       "reviewed_pages": {
         "208": {
           "viet_ocr_edits": {
@@ -90,12 +124,20 @@
       "total_pdf_pages": 645,
       "format": "PDF Scan",
       "layout": "sequential_section_blocks",
-      "columns": ["Hán", "Dịch âm", "Dịch nghĩa", "Dịch thơ"],
+      "columns": [
+        "Hán",
+        "Dịch âm",
+        "Dịch nghĩa",
+        "Dịch thơ"
+      ],
       "layout_description": "Phần Ba (Tuyển dịch): mỗi bài từ gồm Nguyên chữ Hán -> Phiên âm -> Dịch nghĩa -> Dịch theo nguyên điệu (Dịch thơ) -> Chú thích.",
       "offset_formula": "pdf_page = book_page + 7 (for book pages 1..593)",
       "book_to_pdf_offset": 7,
       "pdf_to_book_offset": -7,
-      "offset_applicable_book_page_range": [1, 593],
+      "offset_applicable_book_page_range": [
+        1,
+        593
+      ],
       "valid_range": {
         "section": "Phần Ba: Tuyển tập từ Việt Nam thời trung đại",
         "book_page_start": 127,
@@ -131,9 +173,32 @@
           "reason": "Phụ lục tra cứu từ điệu, bảng thống kê, ảnh chụp chữ Hán và tài liệu tham khảo."
         }
       ],
-      "excluded_pdf_pages_in_valid_range": [378, 379, 380, 545, 546, 547],
-      "pilot_pages": [134, 135, 136, 137, 138, 200, 300],
-      "pilot_book_pages": [127, 128, 129, 130, 131, 193, 293]
+      "excluded_pdf_pages_in_valid_range": [
+        378,
+        379,
+        380,
+        545,
+        546,
+        547
+      ],
+      "pilot_pages": [
+        134,
+        135,
+        136,
+        137,
+        138,
+        200,
+        300
+      ],
+      "pilot_book_pages": [
+        127,
+        128,
+        129,
+        130,
+        131,
+        193,
+        293
+      ]
     },
     "VPO_03": {
       "book_id": "VPO_03",
@@ -152,7 +217,12 @@
       "total_pdf_pages": 965,
       "format": "PDF Scan",
       "layout": "sequential_section_blocks",
-      "columns": ["Hán", "Dịch âm", "Dịch nghĩa", "Dịch thơ"],
+      "columns": [
+        "Hán",
+        "Dịch âm",
+        "Dịch nghĩa",
+        "Dịch thơ"
+      ],
       "layout_description": "Mỗi tác phẩm trình bày lần lượt theo khối: Nguyên tác chữ Hán -> Phiên âm Hán-Việt -> Dịch nghĩa -> Dịch thơ (đối với thơ/kệ; để trống nếu là văn xuôi) -> Chú thích.",
       "offset_formula": "book_page = pdf_page + 2 (for PDF pages >= 7)",
       "book_to_pdf_offset": -2,
@@ -165,8 +235,8 @@
         "pdf_page_end": 861,
         "step": 1,
         "parity": "all",
-        "valid_pdf_page_count": 795,
-        "description": "Book pages 19..863 (PDF pages 17..861), excluding blank scan page (PDF p.25) and Chữ Nôm works (PDF p.493..525, p.688..703)."
+        "valid_pdf_page_count": 811,
+        "description": "Book pages 19..863 (PDF pages 17..861), excluding blank scan page (PDF p.25), KHẢO ĐÍNH/CHÚ THÍCH pages (323..324, 526..535), and Chữ Nôm works (PDF p.493..525, p.704..714, p.716); includes recovered Hán–Việt poetry PDF p.688..703 (Bài 268..284)."
       },
       "excluded_ranges": [
         {
@@ -199,12 +269,20 @@
           "reason": "Tác phẩm viết bằng Chữ Nôm (Trần Nhân Tông), không thuộc phạm vi Hán-Việt."
         },
         {
-          "pdf_page_start": 688,
-          "pdf_page_end": 703,
-          "book_page_start": 690,
-          "book_page_end": 705,
+          "pdf_page_start": 704,
+          "pdf_page_end": 714,
+          "book_page_start": 706,
+          "book_page_end": 716,
           "work_title": "Vịnh Vân-yên tự phú",
           "reason": "Tác phẩm viết bằng Chữ Nôm (Huyền Quang), không thuộc phạm vi Hán-Việt."
+        },
+        {
+          "pdf_page_start": 716,
+          "pdf_page_end": 716,
+          "book_page_start": 718,
+          "book_page_end": 718,
+          "work_title": "Tức cảnh (Nguyễn Thị Điểm Bích)",
+          "reason": "Bài thơ Nôm thuần túy (Vằng vặc trăng mai ánh nước...), không có phiên âm hay dịch nghĩa Hán–Việt."
         },
         {
           "pdf_page_start": 862,
@@ -224,10 +302,63 @@
       ],
       "excluded_pdf_pages_in_valid_range": [
         25,
-        323, 324,
-        493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518,
-        519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535,
-        688, 689, 690, 691, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714
+        323,
+        324,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        716
       ],
       "supplemental_files": {
         "work_03_dich_nghia": "CV04_VPO_03/01_nguon/bai_03_thien_tong_chi_nam_tu_dich_nghia.txt"
@@ -237,12 +368,37 @@
         "19": {
           "alignment": {
             "ocr_title": "寄清風庵僧德山",
-            "title": ["寄清風庵僧德山", "KÝ THANH-PHONG AM TĂNG ĐỨC SƠN", "GỬI NHÀ SƯ ĐỨC SƠN Ở AM THANH-PHONG", ""],
+            "title": [
+              "寄清風庵僧德山",
+              "KÝ THANH-PHONG AM TĂNG ĐỨC SƠN",
+              "GỬI NHÀ SƯ ĐỨC SƠN Ở AM THANH-PHONG",
+              ""
+            ],
             "body": [
-              ["風打松關月照庭", "Phong đả tùng quan nguyệt chiếu đình.", "Gió đập cổng thông, trăng sáng trước sân,", "Gió đập cửa thông, trăng lấp loáng,"],
-              ["心期風景共淒清", "Tâm kỳ phong cảnh cộng thê thanh.", "Lòng hẹn với phong cảnh cùng trong sạch lặng lẽ.", "Lòng đây, cảnh đấy cùng thanh sảng."],
-              ["箇中滋味無人識", "Cá trung tư vị vô nhân thức.", "Bao nhiêu thú vị trong đó không ai hay,", "Bao nhiêu thú vị chẳng ai hay,"],
-              ["付與山僧樂到明", "Phó dữ sơn tăng lạc đáo minh.", "Mặc cho nhà sư trong núi vui đến sáng.", "Mặc kệ cho sư vui đến sáng."]
+              [
+                "風打松關月照庭",
+                "Phong đả tùng quan nguyệt chiếu đình.",
+                "Gió đập cổng thông, trăng sáng trước sân,",
+                "Gió đập cửa thông, trăng lấp loáng,"
+              ],
+              [
+                "心期風景共淒清",
+                "Tâm kỳ phong cảnh cộng thê thanh.",
+                "Lòng hẹn với phong cảnh cùng trong sạch lặng lẽ.",
+                "Lòng đây, cảnh đấy cùng thanh sảng."
+              ],
+              [
+                "箇中滋味無人識",
+                "Cá trung tư vị vô nhân thức.",
+                "Bao nhiêu thú vị trong đó không ai hay,",
+                "Bao nhiêu thú vị chẳng ai hay,"
+              ],
+              [
+                "付與山僧樂到明",
+                "Phó dữ sơn tăng lạc đáo minh.",
+                "Mặc cho nhà sư trong núi vui đến sáng.",
+                "Mặc kệ cho sư vui đến sáng."
+              ]
             ]
           }
         },
@@ -254,36 +410,280 @@
             "pa_title": "TỤNG CỔ",
             "dn_title": "TỤNG CỔ",
             "section_starts": [
-              [[325, 1640], [332, 180], [338, 295]],
-              [[326, 815], [332, 1300], [338, 1670]],
-              [[327, 25], [333, 590], [339, 1215]],
-              [[327, 1110], [333, 1630], [340, 650]],
-              [[328, 215], [334, 785], [340, 1780]],
-              [[328, 975], [334, 1625], [341, 855]],
-              [[328, 1635], [335, 455], [341, 1710]],
-              [[329, 360], [335, 1180], [342, 735]],
-              [[329, 1135], [336, 88], [342, 1700]],
-              [[329, 1715], [336, 695], [343, 660]],
-              [[330, 610], [336, 1400], [343, 1540]],
-              [[330, 1310], [337, 85], [344, 725]],
-              [[331, 935], [337, 1245], [345, 80]]
+              [
+                [
+                  325,
+                  1640
+                ],
+                [
+                  332,
+                  180
+                ],
+                [
+                  338,
+                  295
+                ]
+              ],
+              [
+                [
+                  326,
+                  815
+                ],
+                [
+                  332,
+                  1300
+                ],
+                [
+                  338,
+                  1670
+                ]
+              ],
+              [
+                [
+                  327,
+                  25
+                ],
+                [
+                  333,
+                  590
+                ],
+                [
+                  339,
+                  1215
+                ]
+              ],
+              [
+                [
+                  327,
+                  1110
+                ],
+                [
+                  333,
+                  1630
+                ],
+                [
+                  340,
+                  650
+                ]
+              ],
+              [
+                [
+                  328,
+                  215
+                ],
+                [
+                  334,
+                  785
+                ],
+                [
+                  340,
+                  1780
+                ]
+              ],
+              [
+                [
+                  328,
+                  975
+                ],
+                [
+                  334,
+                  1625
+                ],
+                [
+                  341,
+                  855
+                ]
+              ],
+              [
+                [
+                  328,
+                  1635
+                ],
+                [
+                  335,
+                  455
+                ],
+                [
+                  341,
+                  1710
+                ]
+              ],
+              [
+                [
+                  329,
+                  360
+                ],
+                [
+                  335,
+                  1180
+                ],
+                [
+                  342,
+                  735
+                ]
+              ],
+              [
+                [
+                  329,
+                  1135
+                ],
+                [
+                  336,
+                  88
+                ],
+                [
+                  342,
+                  1700
+                ]
+              ],
+              [
+                [
+                  329,
+                  1715
+                ],
+                [
+                  336,
+                  695
+                ],
+                [
+                  343,
+                  660
+                ]
+              ],
+              [
+                [
+                  330,
+                  610
+                ],
+                [
+                  336,
+                  1400
+                ],
+                [
+                  343,
+                  1540
+                ]
+              ],
+              [
+                [
+                  330,
+                  1310
+                ],
+                [
+                  337,
+                  85
+                ],
+                [
+                  344,
+                  725
+                ]
+              ],
+              [
+                [
+                  331,
+                  935
+                ],
+                [
+                  337,
+                  1245
+                ],
+                [
+                  345,
+                  80
+                ]
+              ]
             ],
             "reviewed_opening": [
-              ["舉：涅槃經云：", "Cử: Niết bàn kinh vân:", "Nêu: Kinh Niết-bàn nói:", ""],
-              ["諸行無常，", "Chư hành vô thường,", "Muôn vật vô thường,", ""],
-              ["是生滅法。", "Thị sinh diệt pháp.", "Ấy sinh diệt pháp.", ""],
-              ["師云：誰生滅？", "Sư vân: Thủy sinh diệt?", "Sư hỏi: Ai sinh diệt?", ""],
-              ["頌曰：諸行無常，", "Tụng viết: Chư hành vô thường,", "Tụng rằng: Muôn vật vô thường,", ""],
-              ["是生滅法。", "Thị sinh diệt pháp.", "Ấy sinh diệt pháp.", ""],
-              ["三界雨濛濛，", "Tam giới vũ mông mông,", "Ba cõi mưa sa,", ""],
-              ["十方風颯颯。", "Thập phương phong táp táp.", "Mười phương gió táp.", ""],
-              ["凡聖不同居，", "Phàm thánh bất đồng cư,", "Phàm thánh chẳng chung nơi,", ""],
-              ["龍蛇非混雜。", "Long xà phi hỗn tạp.", "Rắn rồng không hỗn tạp.", ""],
-              ["諸行無常一切空，", "Chư hành vô thường nhất thiết không,", "Muôn vật vô thường thảy thảy không,", ""],
-              ["生滅之心誰問答？", "Sinh diệt chi tâm thùy vấn đáp?", "Sinh diệt tâm kia ai hỏi đáp?", ""],
-              ["若逢凍膿老瞿曇，", "Nhược phùng đống nùng lão Cồ-đàm,", "Ví gặp Cồ-đàm quen cóng lạnh,", ""],
-              ["未免攔胸踏。", "Vị miễn lan hung đạp.", "Tránh sao khỏi ngang hông một đạp,", ""],
-              ["咄！不見陽和色，能看桃李開。", "Đốt! Bất kiến dương hòa sắc, năng khan đào lý khai.", "Ối! Chưa thấy mùa xuân ấm áp, nào hay đào lý đơm bông?", ""]
+              [
+                "舉：涅槃經云：",
+                "Cử: Niết bàn kinh vân:",
+                "Nêu: Kinh Niết-bàn nói:",
+                ""
+              ],
+              [
+                "諸行無常，",
+                "Chư hành vô thường,",
+                "Muôn vật vô thường,",
+                ""
+              ],
+              [
+                "是生滅法。",
+                "Thị sinh diệt pháp.",
+                "Ấy sinh diệt pháp.",
+                ""
+              ],
+              [
+                "師云：誰生滅？",
+                "Sư vân: Thủy sinh diệt?",
+                "Sư hỏi: Ai sinh diệt?",
+                ""
+              ],
+              [
+                "頌曰：諸行無常，",
+                "Tụng viết: Chư hành vô thường,",
+                "Tụng rằng: Muôn vật vô thường,",
+                ""
+              ],
+              [
+                "是生滅法。",
+                "Thị sinh diệt pháp.",
+                "Ấy sinh diệt pháp.",
+                ""
+              ],
+              [
+                "三界雨濛濛，",
+                "Tam giới vũ mông mông,",
+                "Ba cõi mưa sa,",
+                ""
+              ],
+              [
+                "十方風颯颯。",
+                "Thập phương phong táp táp.",
+                "Mười phương gió táp.",
+                ""
+              ],
+              [
+                "凡聖不同居，",
+                "Phàm thánh bất đồng cư,",
+                "Phàm thánh chẳng chung nơi,",
+                ""
+              ],
+              [
+                "龍蛇非混雜。",
+                "Long xà phi hỗn tạp.",
+                "Rắn rồng không hỗn tạp.",
+                ""
+              ],
+              [
+                "諸行無常一切空，",
+                "Chư hành vô thường nhất thiết không,",
+                "Muôn vật vô thường thảy thảy không,",
+                ""
+              ],
+              [
+                "生滅之心誰問答？",
+                "Sinh diệt chi tâm thùy vấn đáp?",
+                "Sinh diệt tâm kia ai hỏi đáp?",
+                ""
+              ],
+              [
+                "若逢凍膿老瞿曇，",
+                "Nhược phùng đống nùng lão Cồ-đàm,",
+                "Ví gặp Cồ-đàm quen cóng lạnh,",
+                ""
+              ],
+              [
+                "未免攔胸踏。",
+                "Vị miễn lan hung đạp.",
+                "Tránh sao khỏi ngang hông một đạp,",
+                ""
+              ],
+              [
+                "咄！不見陽和色，能看桃李開。",
+                "Đốt! Bất kiến dương hòa sắc, năng khan đào lý khai.",
+                "Ối! Chưa thấy mùa xuân ấm áp, nào hay đào lý đơm bông?",
+                ""
+              ]
             ]
           },
           "viet_ocr_edits": {
@@ -300,17 +700,57 @@
         "861": {
           "alignment": {
             "ocr_title": "附錄",
-            "title": ["扇銘", "PHIẾN MINH", "BÀI MINH ĐỀ QUẠT", ""],
+            "title": [
+              "扇銘",
+              "PHIẾN MINH",
+              "BÀI MINH ĐỀ QUẠT",
+              ""
+            ],
             "body": [
-              ["流金爍石。天地為爐。尔於斯時兮。伊周巨儒。", "Lưu kim thước thạch, thiên địa vi lô, nhĩ ư tư thời hề, Y Chu cự nho.", "Chảy vàng tan đá, trời đất như lò, ngươi trong lúc ấy, ngang hàng Y Chu.", ""],
-              ["北風其涼。雨雪載途。尔於斯時兮。夷齊餓殍。", "Bắc phong kỳ lương, vũ tuyết tải đồ, nhĩ ư tư thời hề, Di Tề ngã phu.", "Gió bấc lạnh lùng, mưa tuyết mịt mù, ngươi trong lúc ấy, Di Tề đói xo.", ""],
-              ["噫。用之則行。舍之則藏。唯我與爾有如是夫。", "Y! Dụng chi tắc hành, xả chi tắc tàng, duy ngã dữ nhĩ, hữu như thị phù!", "Ôi! Dùng thì làm việc, bỏ thì nằm co, chỉ ta với ngươi là như thế rư.", ""]
+              [
+                "流金爍石。天地為爐。尔於斯時兮。伊周巨儒。",
+                "Lưu kim thước thạch, thiên địa vi lô, nhĩ ư tư thời hề, Y Chu cự nho.",
+                "Chảy vàng tan đá, trời đất như lò, ngươi trong lúc ấy, ngang hàng Y Chu.",
+                ""
+              ],
+              [
+                "北風其涼。雨雪載途。尔於斯時兮。夷齊餓殍。",
+                "Bắc phong kỳ lương, vũ tuyết tải đồ, nhĩ ư tư thời hề, Di Tề ngã phu.",
+                "Gió bấc lạnh lùng, mưa tuyết mịt mù, ngươi trong lúc ấy, Di Tề đói xo.",
+                ""
+              ],
+              [
+                "噫。用之則行。舍之則藏。唯我與爾有如是夫。",
+                "Y! Dụng chi tắc hành, xả chi tắc tàng, duy ngã dữ nhĩ, hữu như thị phù!",
+                "Ôi! Dùng thì làm việc, bỏ thì nằm co, chỉ ta với ngươi là như thế rư.",
+                ""
+              ]
             ]
           }
         }
       },
-      "pilot_pages": [19, 20, 22, 23, 24, 26, 38, 40, 42],
-      "pilot_book_pages": [21, 22, 24, 25, 26, 28, 40, 42, 44]
+      "pilot_pages": [
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        38,
+        40,
+        42
+      ],
+      "pilot_book_pages": [
+        21,
+        22,
+        24,
+        25,
+        26,
+        28,
+        40,
+        42,
+        44
+      ]
     }
   }
 }

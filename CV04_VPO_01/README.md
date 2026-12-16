@@ -10,15 +10,15 @@
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **1.230** |
+| Cặp nội dung, không tính tiêu đề | **1.147** |
 | Dòng tiêu đề bài | 25 |
-| Tổng dòng trong TSV và dữ liệu Excel | 1.255 |
-| Dòng Hán trong han.txt, gồm tiêu đề | 1.255 |
-| Dòng Việt trong viet.txt, gồm tiêu đề | 1.255 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.223 |
-| Dòng nội dung có cờ QA tự động | 40/1.230 (3,25%) |
+| Tổng dòng trong TSV và dữ liệu Excel | 1.172 |
+| Dòng Hán trong han.txt, gồm tiêu đề | 1.172 |
+| Dòng Việt trong viet.txt, gồm tiêu đề | 1.172 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.141 |
+| Dòng nội dung có cờ QA tự động | 29/1.147 (2,53%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 41/1.255 (3,27%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 30/1.172 (2,56%) dòng được gắn cờ tự động.
 
 ## 3. Phương pháp dóng hàng
 

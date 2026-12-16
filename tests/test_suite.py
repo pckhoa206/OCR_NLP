@@ -14,7 +14,10 @@ import json
 import shutil
 import sys
 import tempfile
+import unicodedata
 import unittest
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -30,6 +33,7 @@ from src.aligner import (
 from src.corpus_pipeline import (
     _align_sequential_book_from_ocr,
     _recover_interlinear_reading,
+    _write_book_deliverables,
     run_corpus_from_ocr,
 )
 from src.exporter_and_qa import (
@@ -50,10 +54,12 @@ from src.phonetic_verifier import (
     project_punctuation_from_phien_am,
     verify_han_phien_am_pair,
 )
-from src.pipeline_runner import run_pipeline
+from src.pipeline_runner import run_pipeline, write_clean_text_files
 from src.print_review import apply_print_reviews, find_phonetic_review_candidates
+from src.provenance import build_book_provenance, summarize_member_counts, write_provenance_tsv
 from src.text_cleaner import clean_han_text, clean_viet_text
 from src.work_segmenter import WorkRecord, segment_book_works
+from tools.detect_drift import audit_all_books, scan_book_drift
 
 
 class TestCV04PipelineSuite(unittest.TestCase):
@@ -277,14 +283,23 @@ class TestCV04PipelineSuite(unittest.TestCase):
                 self.assertTrue(info["tsv_xlsx_identical"])
 
     def test_mac_merged_modules_and_khanh_member_split(self) -> None:
-        # 1. Verify Khánh's exact 396-page split in config/member_splits.json
+        # 1. Verify rebalanced splits in config/member_splits.json (4/4 >= 2,000, VPO_03 covers 811 OCR pages)
         splits = load_member_splits(ROOT_DIR)
         self.assertIn("khanh", splits["members"])
         khanh_info = splits["members"]["khanh"]
-        self.assertEqual(khanh_info["total_pages"], 396)
+        self.assertEqual(khanh_info["total_pages"], 489)
         self.assertEqual(khanh_info["books"]["VPO_01"]["page_count"], 94)
         self.assertEqual(khanh_info["books"]["VPO_02"]["page_count"], 103)
-        self.assertEqual(khanh_info["books"]["VPO_03"]["page_count"], 199)
+        self.assertEqual(khanh_info["books"]["VPO_03"]["page_count"], 292)
+
+        v3_sets = [
+            set(splits["members"][m]["books"]["VPO_03"]["pdf_pages"])
+            for m in ("khoa", "hieu", "khanh", "kin")
+        ]
+        for i in range(len(v3_sets)):
+            for j in range(i + 1, len(v3_sets)):
+                self.assertEqual(v3_sets[i] & v3_sets[j], set())
+        self.assertEqual(sum(len(s) for s in v3_sets), 811)
 
         # 2. Verify align_hvtt_facing_dich_tho & align_phien_am_to_han_chunks from origin/mac
         dt_aligned = align_hvtt_facing_dich_tho(
@@ -316,6 +331,217 @@ class TestCV04PipelineSuite(unittest.TestCase):
             )
             self.assertIn("VPO_01", ocr_summary["books"])
             self.assertGreater(ocr_summary["total_pairs"], 0)
+
+    def test_clean_text_split_4_files_no_viet_txt(self) -> None:
+        rows = [
+            ("子產授政太叔", "TỬ-SẢN THỤ CHÍNH THÁI-THÚC", "TỬ SẢN DẶN CON", ""),
+            ("鄭子產有疾。", "Trịnh Tử-Sản hữu tật.", "Trịnh Tử-Sản bệnh nặng.", "Tử-Sản bệnh nặng,"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            clean_dir = tmp_root / "CV04_VPO_01" / "03_text_sach"
+            clean_dir.mkdir(parents=True, exist_ok=True)
+            stale_viet = clean_dir / "viet.txt"
+            stale_viet.write_text("stale merged text\n", encoding="utf-8")
+
+            _write_book_deliverables(
+                book_key="VPO_01",
+                book_cfg={
+                    "code": "CV04_VPO_01",
+                    "work_code": "VPO_01",
+                    "clean_text_dir": "CV04_VPO_01/03_text_sach",
+                    "alignment_dir": "CV04_VPO_01/04_dong_hang",
+                },
+                pairs=rows,
+                phonetic_checks=[],
+                workspace_root=tmp_root,
+                title_indices=[0],
+            )
+            self.assertFalse(stale_viet.exists())
+            for fname in ("han.txt", "phien_am.txt", "dich_nghia.txt", "dich_tho.txt"):
+                fpath = clean_dir / fname
+                self.assertTrue(fpath.is_file(), fname)
+                self.assertEqual(len(fpath.read_text(encoding="utf-8").splitlines()), len(rows))
+            self.assertEqual((clean_dir / "dich_tho.txt").read_text(encoding="utf-8").splitlines(), ["", "Tử-Sản bệnh nặng,"])
+
+            # Also verify write_clean_text_files removes stale viet.txt and splits 4 files
+            clean_dir_2 = tmp_root / "runner_clean"
+            clean_dir_2.mkdir(parents=True, exist_ok=True)
+            (clean_dir_2 / "viet.txt").write_text("stale\n", encoding="utf-8")
+            write_clean_text_files(clean_dir_2, rows, ["Bài 1", "Bài 1"])
+            self.assertFalse((clean_dir_2 / "viet.txt").exists())
+            for fname in ("han.txt", "phien_am.txt", "dich_nghia.txt", "dich_tho.txt"):
+                self.assertTrue((clean_dir_2 / fname).is_file())
+
+    def test_provenance_tsv_and_member_counts(self) -> None:
+        pages = [
+            {
+                "page_num": 8,
+                "han_items": [{"text": "鄭子產有疾"}, {"text": "我死子必為政"}],
+                "viet_items": [{"text": "Trịnh Tử-Sản hữu tật"}],
+                "layout": {},
+            },
+            {
+                "page_num": 102,
+                "han_items": [{"text": "風打松關月照庭"}],
+                "viet_items": [{"text": "Phong đả tùng quan nguyệt chiếu đình"}],
+                "layout": {},
+            },
+        ]
+        pairs = [
+            ("子產授政太叔", "TỬ SẢN THỤ CHÍNH THÁI THÚC", "TỬ SẢN DẶN CON", ""),
+            ("鄭子產有疾，", "Trịnh Tử-Sản hữu tật,", "Trịnh Tử-Sản bệnh nặng.", ""),
+            ("鄭子產有疾，", "Trịnh Tử-Sản hữu tật,", "Trịnh Tử-Sản bệnh nặng.", ""),
+            ("風打松關月照庭。", "Phong đả tùng quan nguyệt chiếu đình.", "Gió đập cửa tùng trăng soi sân.", ""),
+        ]
+        splits = {
+            "members": {
+                "khoa": {"books": {"VPO_01": {"pdf_pages": [8]}}},
+                "hieu": {"books": {"VPO_01": {"pdf_pages": [102]}}},
+            }
+        }
+        prov = build_book_provenance("VPO_01", pages, pairs, [0], splits)
+        self.assertEqual(len(prov), len(pairs))
+        self.assertEqual([r["member"] for r in prov], ["khoa", "khoa", "khoa", "hieu"])
+        self.assertEqual([r["is_title"] for r in prov], [1, 0, 0, 0])
+
+        counts = summarize_member_counts(prov, pairs)
+        self.assertEqual(counts["khoa"]["body_rows"], 2)
+        self.assertEqual(counts["khoa"]["valid_unique_pairs"], 1)
+        self.assertEqual(counts["hieu"]["valid_unique_pairs"], 1)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_tsv = Path(tmp) / "VPO_01_provenance.tsv"
+            write_provenance_tsv(prov, p_tsv)
+            lines = p_tsv.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(lines[0], "stt\tpage_han\tpage_viet\tmember\twork_id\tis_title")
+            self.assertEqual(len(lines), len(pairs) + 1)
+
+    def test_qa_validator_honest_manual_audit_flags(self) -> None:
+        report = validate_pairs([
+            ("學而時習之。", "Học nhi thời tập chi.", "Học mà thường ôn tập lại.", ""),
+        ])
+        self.assertTrue(report["is_valid"])
+        self.assertIsNone(report["passes_acceptance_threshold"])
+        self.assertIsNone(report["passes_threshold_30pct"])
+        self.assertIsNone(report["passes_internal_target"])
+        self.assertIsNone(report["passes_target_20pct"])
+        self.assertTrue(report["manual_audit_required"])
+        self.assertIsNone(report["manual_audit_error_rate"])
+        self.assertEqual(report["heuristic_flag_rate"], report["error_rate"])
+
+    def test_detect_drift_flags_all_categories(self) -> None:
+        rows = [
+            # 1. Title row (excluded from body scan)
+            ("標題", "TIÊU ĐỀ", "TIÊU ĐỀ", ""),
+            # 2-4. 3 consecutive phonetic drift rows (wrong readings vs Hán)
+            ("學而時習之乎。", "Sơn thủy phong nguyệt thanh dạ quang hà như.", "Học mà ôn tập.", ""),
+            ("有朋自遠方來。", "Thiên địa huyền hoàng vũ trụ hồng hoang dã.", "Có bạn từ phương xa.", ""),
+            ("人不知而不慍。", "Xuân hoa thu nguyệt giang sơn vạn cổ tình.", "Người không biết mà chẳng giận.", ""),
+            # 5. Type B leakage + empty/predecessor to Type C dump
+            ("吾道一以貫之。", "", "", ""),
+            ("參乎吾道一以貫。", "Tác phẩm: Khảo bình tác giả năm 1300 ông mất tại quê.", "Tất cả bình chú dài hơn nhiều câu bình thường của sách để kiểm tra cờ dồn đoạn tự động trong bài thơ này và thêm nữa.", "Dài dòng một / Dài dòng hai / Dài dòng ba để đủ ngưỡng kiểm tra cờ dồn vần thơ."),
+            # 7. Tiny Hán paired with long Việt
+            ("之。", "Chi.", "Một câu dịch nghĩa rất dài không tương ứng với một chữ Hán duy nhất.", ""),
+        ]
+        prov = [
+            {"stt": i + 1, "page_han": 10, "page_viet": 10, "member": "khoa", "work_id": 1, "is_title": 1 if i == 0 else 0}
+            for i in range(len(rows))
+        ]
+        res = scan_book_drift("VPO_03", rows, prov)
+        self.assertGreaterEqual(res["counts"]["phonetic_drift_runs_ge3"], 1)
+        self.assertGreaterEqual(res["counts"]["type_b_leakages"], 1)
+        self.assertGreaterEqual(res["counts"]["type_c_dumps"], 1)
+        self.assertGreaterEqual(res["counts"]["tiny_han_long_viet"], 1)
+
+    def test_round2_batch_a_and_nom_exclusions(self) -> None:
+        prov_lines = (ROOT_DIR / "CV04_VPO_03" / "04_dong_hang" / "VPO_03_provenance.tsv").read_text(encoding="utf-8").splitlines()[1:]
+        pages_han = [int(ln.split("\t")[1]) for ln in prov_lines]
+        batch_a_rows = sum(1 for p in pages_han if 688 <= p <= 703)
+        self.assertGreaterEqual(batch_a_rows, 80)
+        excluded_nom = set(range(496, 526)) | set(range(704, 715)) | {716}
+        self.assertEqual(set(pages_han) & excluded_nom, set())
+
+    def test_round2_member_rebalance_all_ge_2000(self) -> None:
+        unique_by_member = {m: 0 for m in ("khoa", "hieu", "khanh", "kin")}
+        for b in ("VPO_01", "VPO_02", "VPO_03"):
+            rows = read_tsv(str(ROOT_DIR / f"CV04_{b}" / "04_dong_hang" / f"{b}_parallel.tsv"))
+            prov_lines = (ROOT_DIR / f"CV04_{b}" / "04_dong_hang" / f"{b}_provenance.tsv").read_text(encoding="utf-8").splitlines()[1:]
+            seen_body: set[tuple[str, ...]] = set()
+            for r, pl in zip(rows, prov_lines):
+                pcols = pl.split("\t")
+                member, is_title = pcols[3], pcols[5]
+                if is_title == "1":
+                    continue
+                sig = tuple(unicodedata.normalize("NFC", str(c or "").strip()) for c in r)
+                if sig not in seen_body:
+                    seen_body.add(sig)
+                    unique_by_member[member] += 1
+
+        for m, cnt in unique_by_member.items():
+            self.assertGreaterEqual(cnt, 2000, f"{m} has only {cnt} valid unique pairs")
+        self.assertGreaterEqual(sum(unique_by_member.values()), 8000)
+
+    def test_round2_submission_spreadsheets_and_zero_pending(self) -> None:
+        docs_dir = ROOT_DIR / "docs"
+        for fname in (
+            "CHANGELOG_STT.xlsx",
+            "SAN_LUONG_THANH_VIEN.xlsx",
+            "notes.xlsx",
+            "Doi_chieu_tung_dong.xlsx",
+        ):
+            p = docs_dir / fname
+            self.assertTrue(p.is_file(), fname)
+            rows = read_xlsx_zero_dep(str(p), sheet_name="DONG_HANG", include_header=True)
+            self.assertGreater(len(rows), 1, fname)
+
+        # Full 12-column check on Doi_chieu_tung_dong.xlsx
+        ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+        m_t = f"{{{ns['m']}}}t"
+        r_id = f"{{{ns['r']}}}id"
+        with zipfile.ZipFile(docs_dir / "Doi_chieu_tung_dong.xlsx") as z:
+            ss = []
+            if "xl/sharedStrings.xml" in z.namelist():
+                ss = [
+                    "".join(t.text or "" for t in si.iter(m_t))
+                    for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns)
+                ]
+            wb = ET.fromstring(z.read("xl/workbook.xml"))
+            rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+            rmap = {rel.attrib["Id"]: rel.attrib["Target"] for rel in rels}
+            target = next(
+                "xl/" + rmap[sh.attrib[r_id]].lstrip("/")
+                for sh in wb.findall(".//m:sheet", ns)
+                if sh.attrib["name"] == "DONG_HANG"
+            )
+            if target.startswith("xl/xl/"):
+                target = target[3:]
+            xml_rows = ET.fromstring(z.read(target)).findall(".//m:sheetData/m:row", ns)
+            self.assertEqual(len(xml_rows), 8531)
+            pending_count = 0
+            for r in xml_rows[1:]:
+                for c in r.findall("m:c", ns):
+                    t, v = c.attrib.get("t"), c.find("m:v", ns)
+                    if t == "s" and v is not None:
+                        val = ss[int(v.text)]
+                    elif t == "inlineStr":
+                        val = "".join(x.text or "" for x in c.iter(m_t))
+                    elif v is not None:
+                        val = v.text or ""
+                    else:
+                        val = ""
+                    if "Chờ Batch B" in val:
+                        pending_count += 1
+            self.assertEqual(pending_count, 0)
+
+    def test_round2_drift_audit_zero_regressions(self) -> None:
+        report = audit_all_books(ROOT_DIR)
+        for book in ("VPO_01", "VPO_02", "VPO_03"):
+            counts = report["books"][book]["counts"]
+            self.assertEqual(counts["phonetic_drift_runs_ge3"], 0, book)
+            self.assertEqual(counts["type_b_leakages"], 0, book)
+            self.assertEqual(counts["type_c_dumps"], 0, book)
+        self.assertEqual(report["books"]["VPO_02"]["counts"]["page_boundary_issues"], 0)
 
 
 if __name__ == "__main__":

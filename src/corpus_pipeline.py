@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
@@ -34,6 +35,7 @@ from src.exporter_and_qa import (
     validate_pairs,
 )
 from src.ocr_disambiguator import correct_han_line_with_phien_am
+from src.pdf_extractor import load_member_splits
 from src.phonetic_verifier import (
     CORE_HAN_VIET_DICT,
     normalize_viet_syllable,
@@ -42,6 +44,11 @@ from src.phonetic_verifier import (
     verify_han_phien_am_pair,
 )
 from src.print_review import apply_print_reviews, find_phonetic_review_candidates
+from src.provenance import (
+    build_book_provenance,
+    summarize_member_counts,
+    write_provenance_tsv,
+)
 from src.text_cleaner import (
     clean_han_text,
     clean_viet_text,
@@ -1275,7 +1282,20 @@ def _align_sequential_book_from_ocr(
     phonetic_checks: List[Dict[str, Any]] = []
     title_indices: List[int] = []
     reviewed_by_source = {}
+    range_replacements: List[Dict[str, Any]] = []
     for entry in reviewed_works:
+        if entry.get("replace_page_range"):
+            r_start, r_end = int(entry["replace_page_range"][0]), int(entry["replace_page_range"][1])
+            if any(page in pages_by_num for page in range(r_start, r_end + 1)):
+                range_replacements.append(
+                    {
+                        "start": r_start,
+                        "end": r_end,
+                        "works": entry["works"],
+                        "emitted": False,
+                    }
+                )
+            continue
         first, last = entry["ocr_start_page"], entry["ocr_end_page"]
         if all(page in pages_by_num for page in range(first, last + 1)):
             key = (first, last, entry["ocr_han_title"])
@@ -1283,15 +1303,30 @@ def _align_sequential_book_from_ocr(
                 raise ValueError(f"Duplicate reviewed work source: {key}")
             reviewed_by_source[key] = entry
 
+    def _emit_verified_work_list(verified_works: Sequence[Dict[str, Any]]) -> None:
+        for verified in verified_works:
+            title_row = tuple(verified["title"])
+            if any(title_row):
+                title_indices.append(len(all_pairs))
+                all_pairs.append(title_row)
+            all_pairs.extend(tuple(row) for row in verified["body"])
+
     for work in works:
         if work.source_pages:
+            first_pg = min(work.source_pages)
+            skip_for_range = False
+            for rr_entry in range_replacements:
+                if not rr_entry["emitted"] and first_pg >= rr_entry["start"]:
+                    _emit_verified_work_list(rr_entry["works"])
+                    rr_entry["emitted"] = True
+                if all(rr_entry["start"] <= p <= rr_entry["end"] for p in work.source_pages):
+                    skip_for_range = True
+            if skip_for_range:
+                continue
             key = (work.source_pages[0], work.source_pages[-1], work.han_title)
             review = reviewed_by_source.get(key)
             if review and work.dn_title == review.get("ocr_dn_title", work.dn_title):
-                for verified in review["works"]:
-                    title_indices.append(len(all_pairs))
-                    all_pairs.append(tuple(verified["title"]))
-                    all_pairs.extend(tuple(row) for row in verified["body"])
+                _emit_verified_work_list(review["works"])
                 del reviewed_by_source[key]
                 continue
 
@@ -1489,6 +1524,11 @@ def _align_sequential_book_from_ocr(
             else:
                 all_pairs.extend(_align_verse_unit(h_p, pa_p, dn_p, dt_p, phonetic_checks))
 
+    for rr_entry in range_replacements:
+        if not rr_entry["emitted"]:
+            _emit_verified_work_list(rr_entry["works"])
+            rr_entry["emitted"] = True
+
     if stats_out is not None:
         stats_out["title_indices"] = title_indices
     return all_pairs, phonetic_checks
@@ -1503,8 +1543,10 @@ def _write_book_deliverables(
     title_indices: Sequence[int] = (),
     print_reviews: Sequence[Dict[str, Any]] = (),
     reviewed_body_indices: Sequence[int] = (),
+    pages: Sequence[Dict[str, Any]] = (),
+    member_splits: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Write `03_text_sach` and `04_dong_hang` files and verify TSV == XLSX."""
+    """Write split `03_text_sach/` files and `04_dong_hang/` artifacts, verifying TSV == XLSX."""
     code = book_cfg.get("work_code") or book_cfg.get("code") or BOOK_DELIVERABLE_DIRS[book_key]
     folder_code = book_cfg.get("code") or code
     clean_dir = workspace_root / book_cfg.get("clean_text_dir", f"{folder_code}/03_text_sach")
@@ -1513,26 +1555,64 @@ def _write_book_deliverables(
     align_dir.mkdir(parents=True, exist_ok=True)
 
     # Remove stale duplicate short filenames (HVTT_parallel.*, TVLT2_parallel.*, TLTVN_parallel.*)
-    for ext in ("tsv", "xlsx"):
-        stale_short = align_dir / f"{book_key}_parallel.{ext}"
-        canonical_target = align_dir / f"{code}_parallel.{ext}"
+    for ext in ("tsv", "xlsx", "provenance.tsv"):
+        stale_short = align_dir / (
+            f"{book_key}_provenance.tsv" if ext == "provenance.tsv" else f"{book_key}_parallel.{ext}"
+        )
+        canonical_target = align_dir / (
+            f"{code}_provenance.tsv" if ext == "provenance.tsv" else f"{code}_parallel.{ext}"
+        )
         if stale_short != canonical_target and (stale_short.exists() or stale_short.is_symlink()):
             stale_short.unlink()
 
-    han_txt = clean_dir / "han.txt"
-    viet_txt = clean_dir / "viet.txt"
+    # Việc 3: split 03_text_sach into 4 synchronized UTF-8 NFC text layers (no merged viet.txt)
+    stale_viet_txt = clean_dir / "viet.txt"
+    if stale_viet_txt.exists() or stale_viet_txt.is_symlink():
+        stale_viet_txt.unlink()
+
     han_lines: List[str] = []
-    viet_lines: List[str] = []
+    pa_lines: List[str] = []
+    dn_lines: List[str] = []
+    dt_lines: List[str] = []
     for row in pairs:
-        han_lines.append(row[0])
+        han_lines.append(unicodedata.normalize("NFC", str(row[0] or "")))
         if len(row) >= 4:
-            viet_lines.append(
-                row[2] if row[2].strip() else (row[3] if row[3].strip() else row[1])
-            )
+            pa_lines.append(unicodedata.normalize("NFC", str(row[1] or "")))
+            dn_lines.append(unicodedata.normalize("NFC", str(row[2] or "")))
+            dt_lines.append(unicodedata.normalize("NFC", str(row[3] or "")))
         else:
-            viet_lines.append(row[1])
-    han_txt.write_text(("\n".join(han_lines) + "\n") if han_lines else "", encoding="utf-8")
-    viet_txt.write_text(("\n".join(viet_lines) + "\n") if viet_lines else "", encoding="utf-8")
+            pa_lines.append("")
+            dn_lines.append(unicodedata.normalize("NFC", str(row[1] or "")))
+            dt_lines.append("")
+
+    for fname, lines in (
+        ("han.txt", han_lines),
+        ("phien_am.txt", pa_lines),
+        ("dich_nghia.txt", dn_lines),
+        ("dich_tho.txt", dt_lines),
+    ):
+        (clean_dir / fname).write_text(
+            ("\n".join(lines) + "\n") if lines else "",
+            encoding="utf-8",
+        )
+
+    # Việc 0: exact row -> PDF page -> member provenance TSV
+    effective_splits = member_splits
+    if effective_splits is None:
+        try:
+            effective_splits = load_member_splits(workspace_root)
+        except Exception:
+            effective_splits = {}
+    provenance_rows = build_book_provenance(
+        book_key=book_key,
+        pages=pages,
+        pairs=pairs,
+        title_indices=title_indices,
+        member_splits=effective_splits,
+    )
+    provenance_path = align_dir / f"{code}_provenance.tsv"
+    write_provenance_tsv(provenance_rows, provenance_path)
+    member_counts = summarize_member_counts(provenance_rows, pairs)
 
     qa_report = validate_pairs(pairs)
     title_index_set = set(title_indices)
@@ -1581,21 +1661,27 @@ def _write_book_deliverables(
 
     explicit_headers = ("Hán", "Dịch âm", "Dịch nghĩa", "Dịch thơ")
     export_tsv(pairs, str(tsv_path))
+    xlsx_stats: Dict[str, Any] = {
+        "Mã tài liệu": code,
+        "Tổng số dòng dóng hàng": len(pairs),
+        "Số dòng tiêu đề": len(title_indices),
+        "Số dòng nội dung": len(body_rows),
+        "Dòng nội dung có dịch nghĩa hoặc dịch thơ": section_stats["body_rows_with_translation"],
+        "Dòng nội dung không lỗi cấu trúc": section_stats["body_rows_without_structural_errors"],
+        "Số dòng có Dịch thơ": sum(1 for r in pairs if len(r) >= 4 and r[3].strip()),
+        "Dòng nội dung có cờ QA tự động": flagged_body_rows,
+        "Tỷ lệ dòng nội dung có cờ QA tự động": section_stats["body_qa_flag_rate"],
+    }
+    for m_id in ("khoa", "hieu", "khanh", "kin", "unassigned"):
+        if m_id in member_counts:
+            mc = member_counts[m_id]
+            xlsx_stats[f"Cặp hợp lệ ({m_id})"] = mc["valid_unique_pairs"]
+            xlsx_stats[f"Dòng nội dung ({m_id})"] = mc["body_rows"]
     export_xlsx_zero_dep(
         pairs,
         str(xlsx_path),
         headers=explicit_headers,
-        stats={
-            "Mã tài liệu": code,
-            "Tổng số dòng dóng hàng": len(pairs),
-            "Số dòng tiêu đề": len(title_indices),
-            "Số dòng nội dung": len(body_rows),
-            "Dòng nội dung có dịch nghĩa hoặc dịch thơ": section_stats["body_rows_with_translation"],
-            "Dòng nội dung không lỗi cấu trúc": section_stats["body_rows_without_structural_errors"],
-            "Số dòng có Dịch thơ": sum(1 for r in pairs if len(r) >= 4 and r[3].strip()),
-            "Dòng nội dung có cờ QA tự động": flagged_body_rows,
-            "Tỷ lệ dòng nội dung có cờ QA tự động": section_stats["body_qa_flag_rate"],
-        },
+        stats=xlsx_stats,
     )
     qa_json_path.write_text(json.dumps(qa_report, ensure_ascii=False, indent=2), encoding="utf-8")
     cov_json_path.write_text(json.dumps(word_cov, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1627,6 +1713,8 @@ def _write_book_deliverables(
         "tsv_xlsx_identical": True,
         "tsv_path": str(tsv_path),
         "xlsx_path": str(xlsx_path),
+        "provenance_path": str(provenance_path),
+        "member_counts": member_counts,
     }
 
 
@@ -1651,6 +1739,17 @@ def run_corpus_from_ocr(
         json.loads((manifest_path.parent / print_review_file).read_text(encoding="utf-8"))
         if print_review_file and not pilot_only else {}
     )
+    realign_review_file = manifest.get("realign_review_file")
+    realign_reviews_by_book = (
+        json.loads((manifest_path.parent / realign_review_file).read_text(encoding="utf-8"))
+        if realign_review_file and not pilot_only
+        and (manifest_path.parent / realign_review_file).is_file() else {}
+    )
+
+    try:
+        member_splits = load_member_splits(workspace_root)
+    except Exception:
+        member_splits = {}
 
     for book_key in target_books:
         if book_key not in books_cfg:
@@ -1727,6 +1826,19 @@ def run_corpus_from_ocr(
             pairs, title_indices = apply_print_reviews(
                 pairs, title_indices, print_reviews, reviewed_body_indices=reviewed_body_indices
             )
+        # Round 2: re-alignment after instructor feedback (15/12). Spans are matched
+        # against the round-1 output, i.e. the rows of the first submission.
+        realign_reviews = [
+            review for review in realign_reviews_by_book.get(book_key, [])
+            if not is_mock_run and available_pages.issuperset(
+                review.get("ocr_pages", review["pdf_pages"])
+            )
+        ]
+        if realign_reviews:
+            pairs, title_indices = apply_print_reviews(
+                pairs, title_indices, realign_reviews, reviewed_body_indices=reviewed_body_indices
+            )
+            print_reviews = [*print_reviews, *realign_reviews]
 
         book_summary = _write_book_deliverables(
             book_key=book_key,
@@ -1737,6 +1849,8 @@ def run_corpus_from_ocr(
             title_indices=title_indices,
             print_reviews=print_reviews,
             reviewed_body_indices=reviewed_body_indices,
+            pages=pages,
+            member_splits=member_splits,
         )
         book_summary["ocr_pages_loaded"] = len(pages)
         book_summary["ocr_mode"] = "mock" if is_mock_run else "kaggle_gpu"

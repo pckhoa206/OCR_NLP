@@ -507,12 +507,23 @@ def write_clean_text_files(
     pairs: List[Tuple[str, ...]],
     work_titles: Optional[List[str]] = None,
 ) -> Tuple[Path, Path]:
-    """Write `03_text_sach/han.txt` and `03_text_sach/viet.txt` with work title separators."""
+    """Write split `03_text_sach/` files (`han.txt`, `phien_am.txt`, `dich_nghia.txt`, `dich_tho.txt`)."""
+    import unicodedata
+
     clean_dir.mkdir(parents=True, exist_ok=True)
+    stale_viet = clean_dir / "viet.txt"
+    if stale_viet.exists() or stale_viet.is_symlink():
+        stale_viet.unlink()
+
     han_txt = clean_dir / "han.txt"
-    viet_txt = clean_dir / "viet.txt"
+    pa_txt = clean_dir / "phien_am.txt"
+    dn_txt = clean_dir / "dich_nghia.txt"
+    dt_txt = clean_dir / "dich_tho.txt"
+
     han_lines: List[str] = []
-    viet_lines: List[str] = []
+    pa_lines: List[str] = []
+    dn_lines: List[str] = []
+    dt_lines: List[str] = []
     last_title = None
 
     for idx, row in enumerate(pairs):
@@ -520,20 +531,34 @@ def write_clean_text_files(
         if title and title != last_title:
             if han_lines:
                 han_lines.append("")
-                viet_lines.append("")
-            han_lines.append(f"=== {title} ===")
-            viet_lines.append(f"=== {title} ===")
+                pa_lines.append("")
+                dn_lines.append("")
+                dt_lines.append("")
+            marker = unicodedata.normalize("NFC", f"=== {title} ===")
+            han_lines.append(marker)
+            pa_lines.append(marker)
+            dn_lines.append(marker)
+            dt_lines.append(marker)
             last_title = title
 
-        han_lines.append(row[0])
+        han_lines.append(unicodedata.normalize("NFC", str(row[0] or "")))
         if len(row) >= 4:
-            viet_lines.append(row[2] if row[2].strip() else row[3])
+            pa_lines.append(unicodedata.normalize("NFC", str(row[1] or "")))
+            dn_lines.append(unicodedata.normalize("NFC", str(row[2] or "")))
+            dt_lines.append(unicodedata.normalize("NFC", str(row[3] or "")))
         else:
-            viet_lines.append(row[1])
+            pa_lines.append("")
+            dn_lines.append(unicodedata.normalize("NFC", str(row[1] or "")))
+            dt_lines.append("")
 
-    han_txt.write_text("\n".join(han_lines) + "\n", encoding="utf-8")
-    viet_txt.write_text("\n".join(viet_lines) + "\n", encoding="utf-8")
-    return han_txt, viet_txt
+    for path, lines in (
+        (han_txt, han_lines),
+        (pa_txt, pa_lines),
+        (dn_txt, dn_lines),
+        (dt_txt, dt_lines),
+    ):
+        path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    return han_txt, dn_txt
 
 
 def write_book_readme(
@@ -743,8 +768,8 @@ def run_pipeline(
                 "Tỷ lệ dòng có cờ QA tự động": f"{qa_report['error_rate'] * 100:.2f}%",
                 "Độ phủ từ vựng chữ Hán": f"{coverage_report['avg_han_coverage_pct']:.1f}%",
                 "Điểm tin cậy trung bình": f"{coverage_report['avg_confidence']:.2f}",
-                "Đạt ngưỡng <= 20%": qa_report["passes_target_20pct"],
-                "Tỷ lệ cờ QA không quá 30%": qa_report["passes_threshold_30pct"],
+                "Đạt ngưỡng <= 20%": qa_report["passes_target_20pct"] if qa_report["passes_target_20pct"] is not None else "Cần rà tay",
+                "Tỷ lệ cờ QA không quá 30%": qa_report["passes_threshold_30pct"] if qa_report["passes_threshold_30pct"] is not None else "Cần rà tay",
             },
         )
         qa_json_path.write_text(
