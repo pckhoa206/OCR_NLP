@@ -222,8 +222,8 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         ("VPO_03", "PDF 688–703 (Sách tr. 690–705)", "Đã khôi phục (Batch A)", "Đã bổ sung OCR/phiên tả và dóng lại toàn bộ 16 trang thơ Hán–Việt thuần túy (Bài 268 Mai hoa đến hết Bài 284, gồm 89 dòng sạch tính cả tiêu đề) thuộc phân công của Kin."),
         ("VPO_03", "PDF 393–396 (S117, Trần Quốc Tuấn)", "Đã chép tay & dóng lại", "Đã chép lại nguyên văn Hán–Phiên âm–Dịch nghĩa hai bài Đáp quốc vương tặc thế chi vấn (Bài 140) và Lâm chung di chúc (Bài 141) trực tiếp từ ảnh 0393–0395.png."),
         ("VPO_03", "STT cũ 5398–5675, 5702–5800, 5939–6049 (S096–S105, S113–S116)", "Đã chép tay & dóng lại (Batch B1)", "Đã hoàn tất đối chiếu ảnh PNG gốc và dóng lại cả 3 khối Hán hỏng (Thơ Tuệ Trung, Tuệ Trung ngữ lục, Lê Văn Hưu sử luận — 14 cụm / 295 hàng trong bảng rà của giảng viên); còn 0 cụm chờ Batch B."),
-        ("VPO_03", f"PDF 640–642 / Sách tr. 642–644 (S182, STT cũ 7211–7258, nay {s182_range})", "Cụm mẫu 48h (Văn bia Trường Tân)", "Đã loại toàn bộ phần tiểu sử Pháp Loa bị lọt vào cột Việt và dóng lại đúng 25 hàng Hán–Âm–Nghĩa (1 tiêu đề + 24 câu) khớp bản in gốc. Sửa lỗi OCR Hán 乃迹 → 乃逓 (= 遞, phiên âm 'đệ') theo ảnh PDF 640."),
-        ("VPO_03", "PDF 640–642 (Văn bia Trường Tân, câu 嗣德元年… và 粵庚申春…)", "Khác biệt bản in (giữ nguyên)", "Hán in 峽塏 nhưng phiên âm 'sảng khải' (爽塏); Hán in 以青其傳 nhưng phiên âm 'thọ' (壽); bản dịch nghĩa in bỏ 'hương mục Lê Trọng Tiến', ghi 'Hoàng Trọng Tiến' (Hán 黃重信, âm 'Tín'), và lược vế 立于址之右。永爲祀事. Giữ nguyên bản in, chỉ ghi chú."),
+        ("VPO_03", f"PDF 640–642 / Sách tr. 642–644 (S182, STT cũ 7211–7258, nay {s182_range})", "Cụm mẫu 48h (Văn bia Trường Tân)", "Đã loại toàn bộ phần tiểu sử Pháp Loa bị lọt vào cột Việt và dóng lại đúng 25 hàng Hán–Âm–Nghĩa (1 tiêu đề + 24 câu) khớp bản in gốc. Sửa lỗi OCR theo ảnh PDF 640–641: 乃迹 → 乃逓 (= 遞, đọc 'đệ'), 以青 → 以壽, 峽塏 → 爽塏, an chỉ → an chi."),
+        ("VPO_03", "PDF 640–642 (Văn bia Trường Tân, câu 嗣德元年…, 粵庚申春…, 乃逓原碑…)", "Khác biệt bản in (giữ nguyên)", "Câu 粵庚申春…: bản chép bia viết dị thể thêm bộ 山 bên trái cho cả hai chữ của cụm 爽塏 (đọc 'sảng khải'); bản dịch nghĩa ở câu 嗣德元年… bỏ 'hương mục Lê Trọng Tiến' và ghi 'Hoàng Trọng Tiến' (Hán 黃重信, âm 'Tín'), còn câu 乃逓原碑… lược vế 立于址之右。永爲祀事. Giữ nguyên bản in, chỉ ghi chú."),
     ]
     out_path = workspace_root / "docs" / "notes.xlsx"
     export_xlsx_zero_dep(
@@ -491,12 +491,11 @@ def export_48h_sample_md(workspace_root: Path = ROOT_DIR) -> Path:
         "  1. Dò ngược lên đầu bài bia (`STT cũ 7211`) thay vì chỉ sửa cục bộ tại `7242–7253`.",
         "  2. Loại bỏ hoàn toàn phần tiểu sử và thư mục tác phẩm của **Pháp Loa** bị OCR trộn nhầm vào cột Dịch nghĩa (phần này thuộc bài sau, không thuộc bài bia).",
         "  3. Dóng lại đúng từng câu/mệnh đề Hán–Phiên âm–Dịch nghĩa theo nguyên bản chữ in (không sửa văn phong bản dịch).",
-        "  4. Sửa lỗi OCR chữ Hán `乃迹` → `乃逓` (dị thể của 遞, phiên âm “đệ”) theo ảnh PDF 640.",
+        "  4. Sửa các lỗi OCR theo ảnh PDF 640–641: Hán `乃迹` → `乃逓` (dị thể của 遞, phiên âm “đệ”), `以青` → `以壽` (đọc “thọ”), `峽塏` → `爽塏` (bia viết dị thể thêm bộ `山` bên trái cả hai chữ), và phiên âm `an chỉ` → `an chi`.",
         "",
         "## Ghi chú bản in (giữ nguyên, không sửa)",
         "",
-        "- Câu `粵庚申春…`: Hán in `峽塏`, phiên âm đọc “sảng khải” (爽塏).",
-        "- Câu `遂追刻于石。以青其傳云。`: Hán in `青`, phiên âm đọc “thọ” (壽).",
+        "- Câu `粵庚申春…`: bản chép bia viết dị thể thêm bộ `山` bên trái cho cả hai chữ của cụm `爽塏` (phiên âm đọc “sảng khải”).",
         "- Câu `嗣德元年…`: bản dịch nghĩa in bỏ “hương mục Lê Trọng Tiến” và ghi “Lý trưởng Hoàng Trọng Tiến” (Hán `黃重信`, phiên âm “Tín”).",
         "- Câu `乃逓原碑…`: bản dịch nghĩa in lược vế `立于址之右。永爲祀事` (dựng ở bên phải nền, mãi làm việc thờ).",
         "- Câu `間副總杜名冠披開碑記。□□…`: bản in để trống 2 chữ Hán (3 ô ở phiên âm), giữ bằng `[MASK]`.",
