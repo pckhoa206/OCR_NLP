@@ -17,7 +17,9 @@ Produces:
 
 from __future__ import annotations
 
+import difflib
 import json
+import re
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -220,7 +222,8 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         ("VPO_03", "PDF 688–703 (Sách tr. 690–705)", "Đã khôi phục (Batch A)", "Đã bổ sung OCR/phiên tả và dóng lại toàn bộ 16 trang thơ Hán–Việt thuần túy (Bài 268 Mai hoa đến hết Bài 284, gồm 89 dòng sạch tính cả tiêu đề) thuộc phân công của Kin."),
         ("VPO_03", "PDF 393–396 (S117, Trần Quốc Tuấn)", "Đã chép tay & dóng lại", "Đã chép lại nguyên văn Hán–Phiên âm–Dịch nghĩa hai bài Đáp quốc vương tặc thế chi vấn (Bài 140) và Lâm chung di chúc (Bài 141) trực tiếp từ ảnh 0393–0395.png."),
         ("VPO_03", "STT cũ 5398–5675, 5702–5800, 5939–6049 (S096–S105, S113–S116)", "Đã chép tay & dóng lại (Batch B1)", "Đã hoàn tất đối chiếu ảnh PNG gốc và dóng lại cả 3 khối Hán hỏng (Thơ Tuệ Trung, Tuệ Trung ngữ lục, Lê Văn Hưu sử luận — 14 cụm / 295 hàng trong bảng rà của giảng viên); còn 0 cụm chờ Batch B."),
-        ("VPO_03", f"PDF 640–644 (S182, STT cũ 7211–7258, nay {s182_range})", "Cụm mẫu 48h (Văn bia Trường Tân)", "Đã loại toàn bộ phần tiểu sử Pháp Loa bị lọt vào cột Việt và dóng lại đúng 25 hàng Hán–Âm–Nghĩa (1 tiêu đề + 24 câu) khớp bản in gốc."),
+        ("VPO_03", f"PDF 640–642 / Sách tr. 642–644 (S182, STT cũ 7211–7258, nay {s182_range})", "Cụm mẫu 48h (Văn bia Trường Tân)", "Đã loại toàn bộ phần tiểu sử Pháp Loa bị lọt vào cột Việt và dóng lại đúng 25 hàng Hán–Âm–Nghĩa (1 tiêu đề + 24 câu) khớp bản in gốc. Sửa lỗi OCR Hán 乃迹 → 乃逓 (= 遞, phiên âm 'đệ') theo ảnh PDF 640."),
+        ("VPO_03", "PDF 640–642 (Văn bia Trường Tân, câu 嗣德元年… và 粵庚申春…)", "Khác biệt bản in (giữ nguyên)", "Hán in 峽塏 nhưng phiên âm 'sảng khải' (爽塏); Hán in 以青其傳 nhưng phiên âm 'thọ' (壽); bản dịch nghĩa in bỏ 'hương mục Lê Trọng Tiến', ghi 'Hoàng Trọng Tiến' (Hán 黃重信, âm 'Tín'), và lược vế 立于址之右。永爲祀事. Giữ nguyên bản in, chỉ ghi chú."),
     ]
     out_path = workspace_root / "docs" / "notes.xlsx"
     export_xlsx_zero_dep(
@@ -275,6 +278,7 @@ def export_doi_chieu_xlsx(
                         "cid": cid,
                         "work": it["work"],
                         "pages": pages_s,
+                        "rows": [unicodedata.normalize("NFC", str(r[0] or "").strip()) for r in it.get("rows", [])],
                     }
 
     # Build lookup from exact current rows -> (local_line, page_han, member)
@@ -351,6 +355,57 @@ def export_doi_chieu_xlsx(
             source_ref = vals.get(col_offset + 9, "").strip()
             base_rows.append((stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref))
 
+    # Locate each re-aligned cluster in the current TSV, so a split or merged
+    # source row can still be pointed at the row(s) that now hold its clauses.
+    cur_rows = {
+        b: [unicodedata.normalize("NFC", str(r[0] or "").strip())
+            for r in read_tsv(str(workspace_root / f"CV04_{b}" / "04_dong_hang" / f"{b}_parallel.tsv"))]
+        for b in ("VPO_01", "VPO_02", "VPO_03")
+    }
+    cur_provs = {
+        b: _load_provenance(workspace_root / f"CV04_{b}" / "04_dong_hang" / f"{b}_provenance.tsv")
+        for b in ("VPO_01", "VPO_02", "VPO_03")
+    }
+    cluster_start: Dict[Tuple[str, str], int] = {}
+    cjk_only = lambda s: "".join(ch for ch in s if "\u3400" <= ch <= "\u9fff" or "\uf900" <= ch <= "\ufaff")
+
+    def _locate_in_cluster(b: str, cl: Dict[str, Any], han_old: str) -> str:
+        key = (b, cl["cid"])
+        if key not in cluster_start:
+            rows_new, cur = cl["rows"], cur_rows[b]
+            cluster_start[key] = next(
+                (i for i in range(len(cur) - len(rows_new) + 1) if cur[i:i + len(rows_new)] == rows_new), -1)
+        start = cluster_start[key]
+        if start < 0:
+            return ""
+        hits: List[int] = []
+        for piece in re.split(r"[。，、；：！？,.;:!?]", han_old):
+            piece = cjk_only(piece)
+            if len(piece) < 2:
+                continue
+            # Exact clause first; else the row sharing most of its characters
+            # (old OCR variants such as 乡/亥, 粤/粵, 傅/傳 differ by one glyph).
+            best, best_score = None, 0.0
+            for j, row in enumerate(cl["rows"]):
+                rc = cjk_only(row)
+                if piece in rc:
+                    score = 1.0
+                else:
+                    blocks = difflib.SequenceMatcher(None, piece, rc, autojunk=False).get_matching_blocks()
+                    longest = max((blk.size for blk in blocks), default=0)
+                    score = sum(blk.size for blk in blocks) / len(piece) if longest >= 3 else 0.0
+                if score > best_score:
+                    best, best_score = j, score
+            if best is not None and best_score >= 0.75 and best not in hits:
+                hits.append(best)
+        if not hits:
+            return ""
+        hits.sort()
+        lines = [start + j + 1 for j in hits]
+        p = cur_provs[b][lines[0] - 1]
+        span = str(lines[0]) if len(lines) == 1 else f"{lines[0]}–{lines[-1]}"
+        return f"PDF {p['page_han']} ({p['member']}, TSV {span})"
+
     out_rows: List[Tuple[str, ...]] = []
     counts = Counter()
     for stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref in base_rows:
@@ -370,6 +425,8 @@ def export_doi_chieu_xlsx(
             cl = han_to_cluster.get(b, {}).get(han_norm)
             if cl:
                 reply = f"Đã dóng lại theo {cl['cid']} (realign_review.json)"
+                if not page_str:
+                    page_str = _locate_in_cluster(b, cl, han_norm)
                 if cl["pages"] and not page_str:
                     page_str = f"PDF {cl['pages']}"
                 counts["fixed_in_round2"] += 1
@@ -427,26 +484,39 @@ def export_48h_sample_md(workspace_root: Path = ROOT_DIR) -> Path:
     lines = [
         "# Mẫu kiểm tra 48 giờ — Cụm `VPO_03` STT cũ `7211–7258` (bao gồm `7242–7253`)",
         "",
-        "- **Tác phẩm**: *Trường Tân thôn Vũ hội trùng thuyên tướng công bi ký* (*Văn bia chùa Hưng-Phúc / thôn Trường-Tân*)",
-        f"- **Trang PDF gốc**: `640–644` (thuộc phần phân công {member_name} — `{member_code}`)",
+        "- **Tác phẩm**: *Trường Tân thôn Vũ hội trùng thuyên tướng công bi ký* (*Bài ký về việc khắc lại bia tướng công của Vũ hội thôn Trường-Tân*)",
+        f"- **Trang PDF gốc**: Hán `PDF 640` (sách tr. 642) · Phiên âm `PDF 641` (tr. 643) · Dịch nghĩa `PDF 641–642` (tr. 643–644); bài bia không có dịch thơ (thuộc phần phân công {member_name} — `{member_code}`)",
         f"- **Vị trí sau khi sửa (`VPO_03_parallel.tsv`)**: dòng `{start_idx + 1}–{end_idx + 1}` (STT toàn cục `{v1_len + v2_len + start_idx + 1}–{v1_len + v2_len + end_idx + 1}`, tổng `{end_idx - start_idx + 1}` hàng = `1` tiêu đề + `{end_idx - start_idx}` câu nội dung)",
         "- **Nội dung đã sửa theo phản hồi 15/12**:",
         "  1. Dò ngược lên đầu bài bia (`STT cũ 7211`) thay vì chỉ sửa cục bộ tại `7242–7253`.",
-        "  2. Loại bỏ hoàn toàn phần tiểu sử và thư mục tác phẩm của **Pháp Loa** bị OCR trộn nhầm vào cột Dịch nghĩa từ trang `643–644`.",
+        "  2. Loại bỏ hoàn toàn phần tiểu sử và thư mục tác phẩm của **Pháp Loa** bị OCR trộn nhầm vào cột Dịch nghĩa (phần này thuộc bài sau, không thuộc bài bia).",
         "  3. Dóng lại đúng từng câu/mệnh đề Hán–Phiên âm–Dịch nghĩa theo nguyên bản chữ in (không sửa văn phong bản dịch).",
+        "  4. Sửa lỗi OCR chữ Hán `乃迹` → `乃逓` (dị thể của 遞, phiên âm “đệ”) theo ảnh PDF 640.",
+        "",
+        "## Ghi chú bản in (giữ nguyên, không sửa)",
+        "",
+        "- Câu `粵庚申春…`: Hán in `峽塏`, phiên âm đọc “sảng khải” (爽塏).",
+        "- Câu `遂追刻于石。以青其傳云。`: Hán in `青`, phiên âm đọc “thọ” (壽).",
+        "- Câu `嗣德元年…`: bản dịch nghĩa in bỏ “hương mục Lê Trọng Tiến” và ghi “Lý trưởng Hoàng Trọng Tiến” (Hán `黃重信`, phiên âm “Tín”).",
+        "- Câu `乃逓原碑…`: bản dịch nghĩa in lược vế `立于址之右。永爲祀事` (dựng ở bên phải nền, mãi làm việc thờ).",
+        "- Câu `間副總杜名冠披開碑記。□□…`: bản in để trống 2 chữ Hán (3 ô ở phiên âm), giữ bằng `[MASK]`.",
         "",
         "## Bảng đối chiếu chi tiết sau sửa",
         "",
-        "| Dòng `VPO_03` | STT toàn cục | PDF | Loại | Hán | Dịch âm | Dịch nghĩa |",
+        "| Dòng `VPO_03` | STT toàn cục | PDF (Hán · Âm · Nghĩa) | Loại | Hán | Dịch âm | Dịch nghĩa |",
         "| ---: | ---: | :---: | :---: | :--- | :--- | :--- |",
     ]
+    # Pages verified against the scans: Hán on PDF 640, phiên âm on 641; the dịch nghĩa
+    # runs on 641 up to 欣然如有得之 and continues on 642 from 嗣德元年.
+    nghia_642 = next(i for i in range(start_idx, end_idx + 1) if v3_rows[i][0].startswith("嗣德元年"))
     for i in range(start_idx, end_idx + 1):
         r = v3_rows[i]
         p = provs[i]
+        pages = f"640 · 641 · {'642' if i >= nghia_642 else '641'}"
         g_stt = v1_len + v2_len + i + 1
         kind = "Tiêu đề" if p["is_title"] == "1" else "Nội dung"
         lines.append(
-            f"| {i + 1} | {g_stt} | {p['page_han']}→{p['page_viet']} | {kind} | {r[0]} | {r[1]} | {r[2]} |"
+            f"| {i + 1} | {g_stt} | {pages} | {kind} | {r[0]} | {r[1]} | {r[2]} |"
         )
 
     out_path = workspace_root / "docs" / "MAU_48H_VPO_03_7242_7253.md"
