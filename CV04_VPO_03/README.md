@@ -3,66 +3,43 @@
 ## 1. Kiểm kê nguồn
 
 - **Ấn bản và tệp nguồn.** *Thơ văn Lý–Trần*, Tập II, Quyển Thượng, do Nguyễn Huệ Chi chủ biên. Tài liệu môn học cấp là bản PDF scan 965 trang, tên tệp “Thơ văn Lý-Trần tập 2 - Nguyễn Huệ Chi.pdf”.
-- **Ánh xạ và phạm vi.** Từ PDF 7, số trang sách = số trang PDF + 2. Khoảng xét là trang sách 19–863 (PDF 17–861), có 845 trang. Sau các loại trừ bên dưới còn **795 trang OCR** và **772 trang nạp để dóng hàng**. Bài *Phiến minh* ở PDF 861 vẫn được giữ.
-- **Nguồn bổ sung.** PDF 25 (trang sách 27) bị trắng. Nhóm dùng bản dịch nghĩa bài 3 *Thiền tông chỉ nam tự* do chị Lưu Như cung cấp qua Google Drive để bù phần dịch bị thiếu.
+- **Ánh xạ và phạm vi.** Từ PDF 7, số trang sách = số trang PDF + 2. Khoảng xét là trang sách 19–863 (PDF 17–861), có 845 trang. Sau khi khôi phục đủ dải Batch A (`PDF 688–703`, 16 trang thơ Hán–Việt) và trừ 34 trang trắng / Chữ Nôm (`25`, `493–525`, `716` — riêng `493–495` đã chép bổ sung từ ảnh gốc), còn **811 trang OCR** và **787 trang đầu vào dóng hàng** (sau khi loại các trang thuần chú thích / Nôm `323–324`, `526–535`, `704–714`). Bài *Phiến minh* ở PDF 861 vẫn được giữ.
+- **Nguồn bổ sung & ngoại lệ bản in.** PDF 25 (trang sách 27) bị trắng nên không có bản in Dịch âm cho phần giữa *Thiền tông chỉ nam tự* (`L89–L149`); nhóm bổ sung phần Dịch nghĩa từ nguồn đối chiếu của nhóm (`bai_03_thien_tong_chi_nam_tu_dich_nghia.txt`) và giữ cột `Dịch âm` trống ở `L89–L149` theo nguyên tắc bảo toàn nguyên bản (Guideline 4.1).
 
-| Trang PDF | Giai đoạn loại trừ | Nội dung |
+| Trang PDF | Giai đoạn / Trạng thái | Nội dung |
 | --- | --- | --- |
 | 1–16 | Ngoài phạm vi | Bìa, lời giới thiệu, phàm lệ và tiểu dẫn đầu tập |
-| 25 | Chọn trang OCR | Trang scan trắng |
-| 493–518 | Chọn trang OCR | PDF 493–495 còn phiên âm và dịch cuối bài *Thầy trò hỏi đáp* trước phần Nôm *Cư trần lạc đạo phú*. Phần cuối bài Hán–Việt được khôi phục bằng cách đọc trực tiếp PDF 493–495, cùng bản chữ Hán ở PDF 491. Ba ảnh 0493–0495 nằm trong 01_nguon để đối chiếu và không tính vào số trang OCR. |
-| 519–525 | Chọn trang OCR | Nguyên văn Nôm *Đắc thú lâm tuyền thành đạo ca* (Trần Nhân Tông) |
-| 688–703 | Chọn trang OCR | Nguyên văn Nôm *Vịnh Vân-yên tự phú* (Huyền Quang) |
-| 323–324 | Dóng hàng | Trang khảo đính đã OCR |
-| 526–535, 704–714 | Dóng hàng | Chú thích cho các tác phẩm Nôm, đã OCR |
-| 862–873 | Ngoài phạm vi | *Giáo tử phú* bằng chữ Nôm (Mạc Đĩnh Chi) |
-| 874–965 | Ngoài phạm vi | Khảo đính, sách dẫn và mục lục cuối sách |
+| 25 | Chọn trang OCR | Trang scan trắng; bổ sung Dịch nghĩa từ tệp riêng, giữ trống Dịch âm `L89–L149` |
+| 493–525 | Chọn trang OCR / Khôi phục | PDF 493–495 đã chép bổ sung cuối bài *Thầy trò hỏi đáp*; PDF 496–525 là *Cư trần lạc đạo phú* và *Đắc thú lâm tuyền thành đạo ca* (Chữ Nôm) |
+| 688–703 | Đã khôi phục (Batch A) | 16 trang thơ Hán–Việt thuần túy (Bài 268 *Mai hoa* đến hết Bài 284, `89` dòng sạch gồm tiêu đề) |
+| 323–324, 526–535, 704–714, 716 | Loại trừ hợp lệ | Trang thuần khảo đính/chú thích hoặc Chữ Nôm *Vịnh Vân-yên tự phú* |
+| 862–965 | Ngoài phạm vi | *Giáo tử phú* (Chữ Nôm), khảo đính, sách dẫn và mục lục cuối sách |
 
-## 2. Thống kê và tự kiểm tra
+## 2. Thống kê và tự kiểm tra (Sau Vòng 3)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **5.139** |
-| Dòng tiêu đề bài | 300 |
-| Tổng dòng trong TSV và dữ liệu Excel | 5.439 |
-| Dòng Hán trong han.txt, gồm tiêu đề | 5.439 |
-| Dòng Việt trong viet.txt, gồm tiêu đề | 5.439 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.135 |
-| Dòng nội dung có cờ QA tự động | 180/5.139 (3,50%) |
+| Cặp nội dung, không tính tiêu đề | **5.724** |
+| Dòng tiêu đề bài | 329 |
+| Tổng dòng trong TSV và dữ liệu Excel | 6.053 |
+| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.053 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.724 |
+| Dòng nội dung có cờ QA tự động | 90/5.724 (1,57%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 187/5.439 (3,44%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 90/6.053 (1,49%) dòng kích hoạt cờ QA tự động.
 
 ## 3. Phương pháp dóng hàng
 
 ### 3.1. Công cụ, mô hình và dữ liệu
 
-**Đầu vào.** Ảnh từ bản PDF scan và JSON OCR có văn bản, tọa độ hộp chữ theo từng trang. Có thêm bản dịch nghĩa bổ sung cho VPO_03.
+- **PyMuPDF** xuất PNG 300 DPI; **OpenCV / Pillow** tách vùng đọc hai cột và dòng chú thích; **PaddleOCR** (`chinese_cht`) và **VietOCR** (`vgg_transformer`) lưu JSON OCR vào `02_ocr_tho/`.
+- **Đầu ra.** Bảng TSV/XLSX 4 cột (`Hán`, `Dịch âm`, `Dịch nghĩa`, `Dịch thơ`, sheet `DONG_HANG` + `THONG_KE`), 4 tệp `03_text_sach/*.txt` UTF-8 NFC (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`), và tệp truy vết `VPO_03_provenance.tsv`.
 
-- **PyMuPDF** xuất ảnh PNG ở 300 DPI theo số trang PDF. **OpenCV và Pillow** hỗ trợ xử lý ảnh và vùng đọc.
-- **PaddleOCR** (`chinese_cht`) đọc chữ Hán phồn thể. **VietOCR** (`vgg_transformer`) đọc phiên âm Quốc ngữ và bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng.
-- **Python** làm sạch, tách tác phẩm, dóng hàng và xuất dữ liệu đồng bộ.
+### 3.2. Dóng hàng và đối soát 3 vòng
 
-**Đầu ra.** Mã Python làm sạch và dóng từ JSON OCR đã lưu. Bảng kết quả có bốn cột theo thứ tự Hán, Dịch âm, Dịch nghĩa và Dịch thơ, với dòng tiêu đề đặt trước từng bài. TSV dùng UTF-8, không có hàng tên cột. Excel OpenXML có hai sheet `DONG_HANG` và `THONG_KE`. Văn bản sạch gồm hai tệp UTF-8 NFC, mỗi tệp một ngôn ngữ và cùng thứ tự với TSV.
-
-### 3.2. Cách dóng và lý do lựa chọn
-
-Cuốn sách có thơ, kệ, phú và văn xuôi, trong đó có trang in hai cột và tác phẩm kéo dài nhiều trang. Nhóm tách theo tác phẩm và kiểu bố cục để áp dụng đơn vị dóng phù hợp.
-
-1. Nhận diện tiêu đề, thứ tự đọc hai cột và các khối Hán, phiên âm, dịch nghĩa, dịch thơ từ JSON OCR. Áp dụng các hiệu đính sau khi đối chiếu từng trang và xác định mốc bắt đầu tác phẩm. Chẳng hạn, các mốc của *Tụng cổ* dùng số trang và tọa độ OCR để phân đoạn.
-2. Với thơ và kệ, dóng dòng Hán–âm theo thứ tự, số chữ và âm đọc. Khi cần bù dòng OCR bị sót, dùng quy hoạch động cho phép bỏ qua vị trí thiếu. Với văn xuôi, tách câu hoặc vế câu theo dấu câu, rồi dùng quy hoạch động ghép Hán–dịch nghĩa theo độ dài, điểm neo từ vựng và số đếm. Phân bổ phiên âm theo các đoạn Hán đã ghép. Cột Dịch thơ để trống ở đoạn văn xuôi không có bản thơ.
-3. Nạp bản dịch nghĩa bổ sung cho bài 3 và áp dụng các chỉnh sửa đã đối chiếu theo tác phẩm. Một đợt trước đó đã đối chiếu 104 dòng của 11 bài với ảnh nguồn.
-
-### 3.3. Kiểm chứng, rủi ro và phương án dự phòng
-
-Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của hai tệp sạch với TSV. Báo cáo QA đánh dấu các dấu hiệu như lệch độ dài hoặc số đếm. Các cờ dùng để chọn dòng đối chiếu, còn đánh giá sai nghĩa cần đọc các vế tương ứng trên bản in.
-
-Thứ tự OCR có thể đảo cột, bỏ sót câu hoặc đưa ghi chú vào bản dịch. Rà riêng đoạn chuyển cột, đoạn chuyển giữa văn xuôi và kệ, và các cụm có nhiều cờ QA. Nếu mất cả một phần nguồn, đối chiếu bản in hoặc bản bổ sung đã ghi nguồn trước khi hiệu đính. Giữ ô trống khi bản in thiếu bản tương ứng. Dùng `[MASK]` cho chữ Hán không đọc được.
-
-Ở *Phổ thuyết tứ sơn*, phân biệt đoạn giảng với từng bài kệ theo các mục trên bản in. Ở *Hạnh ngộ*, dóng theo bốn câu Hán và giữ cả hai bản dịch thơ ở từng câu. Với đoạn cuối *Hịch tướng sĩ*, đọc lại chữ Hán và chia theo các mệnh đề có bản phiên âm và dịch nghĩa tương ứng.
-
-Lượt đối soát bản in dựng lại **425 dòng nội dung trong 26 cụm**. Tệp `qa_report.json` đánh dấu 400 dòng thân bài cần rà âm đọc Hán–Việt. Tệp QA ghi số dòng TSV của các cụm đã hiệu đính và các dòng cần ưu tiên rà.
-
-Vòng này đọc lại các đoạn ở PDF 185–186, 202–203, 246–248, 252–253, 255, 287–289, 400, 766 và 855–858. Các thay đổi gồm phục hồi tiêu đề *Thói đời hư ảo*, ghép lại tiêu đề ba dòng của bài gửi Cúc Đường và dóng lại đoạn cuối *Phú hoa sen giếng ngọc*. Các bài *Ca tụng đạo học của Thánh Tông*, *Vật không thể tùy theo mọi người*, *Trì giới và nhẫn nhục* và *Họa thơ Thượng sĩ Tuệ Trung* được hiệu đính để bỏ tên người dịch, chú thích lẫn vào câu và sửa các vế bị lệch.
+1. Phân đoạn tác phẩm theo mốc mục lục, tiêu đề và tọa độ hai cột; dóng thơ/kệ theo dòng và văn xuôi theo ranh câu bản dịch nghĩa.
+2. **Vòng 2 (`realign_review.json`)**: Khôi phục Batch A (`688–703`), Batch B1 (14 cụm / 295 hàng *Thơ Tuệ Trung*, *Tuệ Trung ngữ lục*, *Lê Văn Hưu sử luận*), Batch B2 và cụm mẫu 48h *Văn bia Trường Tân* (`PDF 640–642`).
+3. **Vòng 3 (`polish_review.json`)**: Rà thêm **79 cụm** ngoài bảng phản hồi Vòng 1 (xử lý dứt điểm các đoạn gộp/dồn câu ở `L3059–3086`, `L3365–3385`, `L5096–5131`, *Niệm Phật luận*, *Sám hối tị căn tội*, *Dĩ Lý đức giám Lê luận*, *Quá Bành-trạch phỏng Đào Tiềm cựu cư*, loại chú thích lọt nhầm, chuẩn hóa ký tự khuyết bia đá sang `[MASK]` ở `PDF 624–638`). Tệp `qa_report.json` kết hợp **358 cụm** hiệu đính qua 3 vòng cấu hình; `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`).
 
 ## 4. Cấu trúc thư mục
 
@@ -78,19 +55,20 @@ CV04_VPO_03/
 │   └── ocr_run_summary.json
 ├── 03_text_sach/
 │   ├── han.txt
-│   └── viet.txt
+│   ├── dich_am.txt
+│   ├── dich_nghia.txt
+│   └── dich_tho.txt
 ├── 04_dong_hang/
 │   ├── VPO_03_parallel.tsv
 │   ├── VPO_03_parallel.xlsx
+│   ├── VPO_03_provenance.tsv
 │   ├── qa_report.json
 │   └── word_coverage_report.json
 └── README.md
 ```
 
-Ảnh PNG được đặt tên theo số trang PDF để tra ngược về bản scan. Hai thư mục `han/` và `viet/` trong `02_ocr_tho/` chứa JSON nhận dạng theo trang.
-
 ## 5. Tái lập và đối chiếu từ dữ liệu
 
-1. **Từ ảnh nguồn.** Dùng bản scan nêu ở mục 1 và giữ số trang PDF khi xuất PNG 300 DPI. Nhận dạng với PaddleOCR `chinese_cht` và VietOCR `vgg_transformer`, lưu văn bản và tọa độ theo trang. Có thể bắt đầu từ JSON OCR đi kèm. Khi nhận dạng lại, phiên bản thư viện và trọng số mô hình có thể làm thay đổi kết quả.
-2. **Dóng và hiệu đính.** Nhận dạng các trang thuộc phạm vi OCR ở mục 1 và áp dụng đúng danh sách loại trừ khi dóng hàng. Giữ riêng bản dịch nghĩa bổ sung của bài 3. Với bố cục hai cột và văn xuôi xen kệ, đọc lại ảnh nguồn để xác định thứ tự và ranh giới trước khi hiệu đính.
-3. **Đối chiếu đầu ra.** So bốn cột của TSV với sheet `DONG_HANG` trong Excel, bỏ qua hàng tên cột của Excel. So từng dòng `han.txt` với cột Hán và từng dòng `viet.txt` với bản dịch được chọn theo thứ tự ưu tiên ở mục 2. Kiểm lại tổng số dòng, số tiêu đề và các dòng có cờ QA. Với các dòng nghi lệch, đối chiếu bằng ảnh scan cùng JSON OCR của trang tương ứng.
+1. **Từ ảnh nguồn.** Dùng bản scan nêu ở mục 1, xuất PNG 300 DPI và chạy PaddleOCR `chinese_cht` + VietOCR `vgg_transformer` vào `02_ocr_tho/`.
+2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_03` để tái tạo toàn bộ đầu ra từ `02_ocr_tho/`, `bai_03_thien_tong_chi_nam_tu_dich_nghia.txt` và `config/`.
+3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`, đối chiếu TSV với Excel `DONG_HANG` và 4 tệp `03_text_sach/*.txt`.

@@ -343,6 +343,8 @@ class TestCV04PipelineSuite(unittest.TestCase):
             clean_dir.mkdir(parents=True, exist_ok=True)
             stale_viet = clean_dir / "viet.txt"
             stale_viet.write_text("stale merged text\n", encoding="utf-8")
+            stale_pa = clean_dir / "phien_am.txt"
+            stale_pa.write_text("stale phien am\n", encoding="utf-8")
 
             _write_book_deliverables(
                 book_key="VPO_01",
@@ -358,19 +360,22 @@ class TestCV04PipelineSuite(unittest.TestCase):
                 title_indices=[0],
             )
             self.assertFalse(stale_viet.exists())
-            for fname in ("han.txt", "phien_am.txt", "dich_nghia.txt", "dich_tho.txt"):
+            self.assertFalse(stale_pa.exists())
+            for fname in ("han.txt", "dich_am.txt", "dich_nghia.txt", "dich_tho.txt"):
                 fpath = clean_dir / fname
                 self.assertTrue(fpath.is_file(), fname)
                 self.assertEqual(len(fpath.read_text(encoding="utf-8").splitlines()), len(rows))
             self.assertEqual((clean_dir / "dich_tho.txt").read_text(encoding="utf-8").splitlines(), ["", "Tử-Sản bệnh nặng,"])
 
-            # Also verify write_clean_text_files removes stale viet.txt and splits 4 files
+            # Also verify write_clean_text_files removes stale viet.txt/phien_am.txt and splits 4 files
             clean_dir_2 = tmp_root / "runner_clean"
             clean_dir_2.mkdir(parents=True, exist_ok=True)
             (clean_dir_2 / "viet.txt").write_text("stale\n", encoding="utf-8")
+            (clean_dir_2 / "phien_am.txt").write_text("stale\n", encoding="utf-8")
             write_clean_text_files(clean_dir_2, rows, ["Bài 1", "Bài 1"])
             self.assertFalse((clean_dir_2 / "viet.txt").exists())
-            for fname in ("han.txt", "phien_am.txt", "dich_nghia.txt", "dich_tho.txt"):
+            self.assertFalse((clean_dir_2 / "phien_am.txt").exists())
+            for fname in ("han.txt", "dich_am.txt", "dich_nghia.txt", "dich_tho.txt"):
                 self.assertTrue((clean_dir_2 / fname).is_file())
 
     def test_provenance_tsv_and_member_counts(self) -> None:
@@ -542,6 +547,34 @@ class TestCV04PipelineSuite(unittest.TestCase):
             self.assertEqual(counts["type_b_leakages"], 0, book)
             self.assertEqual(counts["type_c_dumps"], 0, book)
         self.assertEqual(report["books"]["VPO_02"]["counts"]["page_boundary_issues"], 0)
+
+    def test_polish_review_schema_valid(self) -> None:
+        import json
+        import unicodedata
+
+        polish_path = ROOT_DIR / "config" / "polish_review.json"
+        self.assertTrue(polish_path.is_file())
+        data = json.loads(polish_path.read_text(encoding="utf-8"))
+        self.assertEqual(set(data.keys()), {"VPO_01", "VPO_02", "VPO_03"})
+        for book, entries in data.items():
+            self.assertIsInstance(entries, list, book)
+            for entry in entries:
+                work = entry["work"]
+                self.assertTrue(entry["expected_han"], work)
+                self.assertIsInstance(entry["pdf_pages"], list, work)
+                rep_titles = entry.get("replacement_titles", [])
+                self.assertEqual(rep_titles, sorted(set(rep_titles)), work)
+                rows = entry["rows"]
+                self.assertTrue(rows, work)
+                for idx in rep_titles:
+                    self.assertTrue(0 <= idx < len(rows), work)
+                for row in rows:
+                    self.assertEqual(len(row), 4, work)
+                    self.assertTrue(row[0].strip(), work)
+                    self.assertTrue(any(cell.strip() for cell in row[1:]), work)
+                    for cell in row:
+                        self.assertEqual(cell, unicodedata.normalize("NFC", cell), work)
+                        self.assertFalse(any(ch in cell for ch in "\t\r\n"), work)
 
 
 if __name__ == "__main__":

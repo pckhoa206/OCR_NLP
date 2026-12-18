@@ -4,21 +4,20 @@
 
 - **Ấn bản và tệp nguồn.** *Hán Văn Tinh Túy* của Lãng Nhân (Phùng Tất Đắc). Tài liệu môn học cấp là bản PDF scan 386 trang, tên tệp “Hán văn tinh tuý - Lãng Nhân.pdf”.
 - **Ánh xạ và phạm vi.** Số trang PDF = số trang sách + 6. Xử lý trang sách 1–375 (PDF 7–381), đủ **375 trang OCR và 375 trang đầu vào dóng hàng**. Trong đó có 187 trang PDF chẵn mang phần chữ Hán (PDF 8–380). Trang lẻ đối diện chứa tiêu đề hoặc dịch thơ.
-- **Loại trừ và khuyết bản dịch.** PDF 1–6 là bìa và lời nói đầu. PDF 382–386 (trang sách 376–380) là mục lục cuối sách. Các bài thiếu bản dịch nghĩa vẫn được giữ với ô Dịch nghĩa trống, chẳng hạn *Thạch Hào lại* (PDF 100) và *Thu dạ hoài ngâm* (PDF 367–381).
+- **Loại trừ và khuyết bản dịch.** PDF 1–6 là bìa và lời nói đầu. PDF 382–386 (trang sách 376–380) là mục lục cuối sách. Các bài thiếu bản dịch nghĩa vẫn được giữ với ô Dịch nghĩa trống, chẳng hạn *Thạch Hào lại* (PDF 100) và *Thu dạ lữ hoài ngâm* (PDF 367–381).
 
-## 2. Thống kê và tự kiểm tra
+## 2. Thống kê và tự kiểm tra (Sau Vòng 3)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **1.147** |
+| Cặp nội dung, không tính tiêu đề | **1.152** |
 | Dòng tiêu đề bài | 25 |
-| Tổng dòng trong TSV và dữ liệu Excel | 1.172 |
-| Dòng Hán trong han.txt, gồm tiêu đề | 1.172 |
-| Dòng Việt trong viet.txt, gồm tiêu đề | 1.172 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.141 |
-| Dòng nội dung có cờ QA tự động | 29/1.147 (2,53%) |
+| Tổng dòng trong TSV và dữ liệu Excel | 1.177 |
+| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 1.177 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.152 |
+| Dòng nội dung có cờ QA tự động | 24/1.152 (2,08%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 30/1.172 (2,56%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 24/1.177 (2,04%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật).
 
 ## 3. Phương pháp dóng hàng
 
@@ -27,29 +26,23 @@ Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch 
 **Đầu vào.** Ảnh từ bản PDF scan và JSON OCR có văn bản, tọa độ hộp chữ theo từng trang.
 
 - **PyMuPDF** xuất ảnh PNG ở 300 DPI theo số trang PDF. **OpenCV và Pillow** hỗ trợ xử lý ảnh và vùng đọc.
-- **PaddleOCR** (`chinese_cht`) đọc chữ Hán phồn thể. **VietOCR** (`vgg_transformer`) đọc phiên âm Quốc ngữ và bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng.
+- **PaddleOCR** (`chinese_cht`) đọc chữ Hán phồn thể. **VietOCR** (`vgg_transformer`) đọc dịch âm Quốc ngữ và bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng.
 - **Python** làm sạch, tách tác phẩm, dóng hàng và xuất dữ liệu đồng bộ.
 
-**Đầu ra.** Mã Python làm sạch và dóng từ JSON OCR đã lưu. Bảng kết quả có bốn cột theo thứ tự Hán, Dịch âm, Dịch nghĩa và Dịch thơ, với dòng tiêu đề đặt trước từng bài. TSV dùng UTF-8, không có hàng tên cột. Excel OpenXML có hai sheet `DONG_HANG` và `THONG_KE`. Văn bản sạch gồm hai tệp UTF-8 NFC, mỗi tệp một ngôn ngữ và cùng thứ tự với TSV.
+**Đầu ra.** Mã Python làm sạch và dóng từ JSON OCR đã lưu. Bảng kết quả có bốn cột theo thứ tự `Hán`, `Dịch âm`, `Dịch nghĩa` và `Dịch thơ`, với dòng tiêu đề đặt trước từng bài. TSV dùng UTF-8, không có hàng tên cột. Excel OpenXML có hai sheet `DONG_HANG` và `THONG_KE`. Thư mục `03_text_sach/` tách riêng 4 tệp `han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt` theo chuẩn UTF-8 NFC và khớp 1–1 từng dòng với TSV. Tệp `VPO_01_provenance.tsv` lưu ánh xạ từng dòng về trang PDF Hán/Việt và thành viên phụ trách.
 
 ### 3.2. Cách dóng và lý do lựa chọn
 
 Trang chẵn đã đặt các khối Hán, dịch âm và dịch nghĩa cạnh nhau. Trang lẻ tiếp theo thường mang bản dịch thơ của cùng bài. Vì vậy, nhóm dóng theo cặp trang để giữ đúng phạm vi của từng bản dịch.
 
-1. Đọc các bộ ba Hán–âm–nghĩa từ bố cục OCR của trang chẵn. Nếu JSON thiếu bộ ba, ghép các danh sách theo thứ tự dòng. Dùng từ điển âm Hán–Việt và tập chữ dễ nhầm hình dạng để hỗ trợ sửa chữ khi số chữ Hán bằng số âm tiết. Chiếu dấu câu từ bản phiên âm lên vế Hán khi có căn cứ.
+1. Đọc các bộ ba Hán–âm–nghĩa từ bố cục OCR của trang chẵn. Nếu JSON thiếu bộ ba, ghép các danh sách theo thứ tự dòng. Dùng từ điển âm Hán–Việt và tập chữ dễ nhầm hình dạng để hỗ trợ sửa chữ khi số chữ Hán bằng số âm tiết. Chiếu dấu câu từ bản dịch âm lên vế Hán khi có căn cứ.
 2. Ghép thơ dịch của trang lẻ kế tiếp theo thứ tự nếu hai vế có cùng số dòng. Khi lệch số dòng, dùng quy hoạch động xét thứ tự, độ dài, điểm neo từ vựng và tọa độ dọc khi đủ dữ liệu. Có thể gom nhiều dòng dịch thơ vào cùng ô bằng ` / ` hoặc để trống hàng chưa có bản dịch.
 
 ### 3.3. Kiểm chứng, rủi ro và phương án dự phòng
 
-Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của hai tệp sạch với TSV. Báo cáo QA đánh dấu các dấu hiệu như lệch độ dài hoặc số đếm. Các cờ dùng để chọn dòng đối chiếu, còn đánh giá sai nghĩa cần đọc các vế tương ứng trên bản in.
+Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của bốn tệp văn bản sạch với TSV. Báo cáo QA và `detect_drift.py` rà các chuỗi lệch độ dài/âm đọc, rò rỉ chú thích và dồn đoạn.
 
-Khi thơ dịch khác số dòng hoặc thiếu tọa độ OCR, kiểm tra cả hai trang đối diện trước khi tách hoặc gộp lại dòng. Với lỗi chữ gần hình dạng, dùng âm đọc để khoanh vùng rồi đọc lại bản in. Giữ ô trống khi bản in thiếu bản tương ứng. Dùng `[MASK]` cho chữ Hán không đọc được.
-
-Trong *A-phòng cung phú* (PDF 144–145), ghép hai dòng thơ nói về người Tần và việc không tiếc của vào câu Hán tương ứng. Câu cảm thán đứng riêng trong nguyên văn, còn bản thơ gộp cảm thán với câu tiếp theo. Quy trình cũng chuyển phần phiên âm bị OCR gán vào dịch nghĩa về đúng cột khi âm đọc khớp đủ với đuôi câu Hán.
-
-Lượt đối soát bản in dựng lại **101 dòng nội dung trong 18 cụm**. Tệp `qa_report.json` đánh dấu 32 dòng thân bài cần rà âm đọc Hán–Việt. Tệp QA ghi số dòng TSV của các cụm đã hiệu đính và các dòng cần ưu tiên rà.
-
-Vòng này đọc lại các cặp trang 60–61, 78–79, 86–87, 178–181, 210–213, 238–239 và 244–245. Các thay đổi gồm chuyển câu thơ sang đúng vế trong bài *Giữ gốc cây đợi thỏ* và dóng lại trọn bài *Hữu sở tư*.
+Qua 3 vòng hiệu đính bản in gốc (`print_review.json`, `realign_review.json`, `polish_review.json`), tổng cộng **105 cụm** (gồm **648 dòng nội dung**, riêng Vòng 3 bổ sung 14 cụm từ ảnh PDF 112–217 để tách các câu bị gộp ở *Đằng Vương các*, *A-phòng cung phú* và loại chú thích lẫn vào Dịch âm) đã được kiểm chứng với bản in gốc. Tệp `qa_report.json` ghi nhận **0 lỗi cấu trúc**, `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`).
 
 ## 4. Cấu trúc thư mục
 
@@ -64,10 +57,13 @@ CV04_VPO_01/
 │   └── ocr_run_summary.json
 ├── 03_text_sach/
 │   ├── han.txt
-│   └── viet.txt
+│   ├── dich_am.txt
+│   ├── dich_nghia.txt
+│   └── dich_tho.txt
 ├── 04_dong_hang/
 │   ├── VPO_01_parallel.tsv
 │   ├── VPO_01_parallel.xlsx
+│   ├── VPO_01_provenance.tsv
 │   ├── qa_report.json
 │   └── word_coverage_report.json
 └── README.md
@@ -77,6 +73,6 @@ CV04_VPO_01/
 
 ## 5. Tái lập và đối chiếu từ dữ liệu
 
-1. **Từ ảnh nguồn.** Dùng bản scan nêu ở mục 1 và giữ số trang PDF khi xuất PNG 300 DPI. Nhận dạng với PaddleOCR `chinese_cht` và VietOCR `vgg_transformer`, lưu văn bản và tọa độ theo trang. Có thể bắt đầu từ JSON OCR đi kèm. Khi nhận dạng lại, phiên bản thư viện và trọng số mô hình có thể làm thay đổi kết quả.
-2. **Dóng và hiệu đính.** Nhận dạng PDF 7–381 theo thứ tự trang. Ghép nguyên văn, phiên âm và dịch nghĩa trên trang chẵn với thơ dịch ở trang lẻ kế tiếp. Khi lệch số dòng, so hai trang đối diện để xác định chỗ tách hoặc gộp.
-3. **Đối chiếu đầu ra.** So bốn cột của TSV với sheet `DONG_HANG` trong Excel, bỏ qua hàng tên cột của Excel. So từng dòng `han.txt` với cột Hán và từng dòng `viet.txt` với bản dịch được chọn theo thứ tự ưu tiên ở mục 2. Kiểm lại tổng số dòng, số tiêu đề và các dòng có cờ QA. Với các dòng nghi lệch, đối chiếu bằng ảnh scan cùng JSON OCR của trang tương ứng.
+1. **Từ ảnh nguồn.** Dùng bản scan nêu ở mục 1 và giữ số trang PDF khi xuất PNG 300 DPI. Nhận dạng với PaddleOCR `chinese_cht` và VietOCR `vgg_transformer`, lưu văn bản và tọa độ theo trang. Có thể bắt đầu từ JSON OCR đi kèm.
+2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_01` để tạo lại toàn bộ đầu ra từ `02_ocr_tho/` và các bảng hiệu đính chuẩn hóa trong `config/`.
+3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`; đối chiếu 4 cột của TSV với sheet `DONG_HANG` trong Excel và 4 tệp `03_text_sach/*.txt` (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`).

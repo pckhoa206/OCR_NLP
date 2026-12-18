@@ -507,16 +507,17 @@ def write_clean_text_files(
     pairs: List[Tuple[str, ...]],
     work_titles: Optional[List[str]] = None,
 ) -> Tuple[Path, Path]:
-    """Write split `03_text_sach/` files (`han.txt`, `phien_am.txt`, `dich_nghia.txt`, `dich_tho.txt`)."""
+    """Write split `03_text_sach/` files (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`)."""
     import unicodedata
 
     clean_dir.mkdir(parents=True, exist_ok=True)
-    stale_viet = clean_dir / "viet.txt"
-    if stale_viet.exists() or stale_viet.is_symlink():
-        stale_viet.unlink()
+    for stale_name in ("viet.txt", "phien_am.txt"):
+        stale_file = clean_dir / stale_name
+        if stale_file.exists() or stale_file.is_symlink():
+            stale_file.unlink()
 
     han_txt = clean_dir / "han.txt"
-    pa_txt = clean_dir / "phien_am.txt"
+    pa_txt = clean_dir / "dich_am.txt"
     dn_txt = clean_dir / "dich_nghia.txt"
     dt_txt = clean_dir / "dich_tho.txt"
 
@@ -617,7 +618,7 @@ def write_book_readme(
 {group_folder}/
 ├── 01_nguon/           # Ảnh scan trang sách gốc 300 DPI (.png)
 ├── 02_ocr_tho/         # Kết quả OCR thô ban đầu (han/ và viet/)
-├── 03_text_sach/       # Văn bản đã làm sạch (han.txt, viet.txt)
+├── 03_text_sach/       # Văn bản đã làm sạch (han.txt, dich_am.txt, dich_nghia.txt, dich_tho.txt)
 ├── 04_dong_hang/       # Dữ liệu dóng hàng 4 cột ({work_code}_parallel.tsv & .xlsx)
 └── README.md           # Tài liệu thuyết minh phương pháp & kết quả
 ```

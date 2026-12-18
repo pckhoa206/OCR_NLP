@@ -1566,9 +1566,10 @@ def _write_book_deliverables(
             stale_short.unlink()
 
     # Việc 3: split 03_text_sach into 4 synchronized UTF-8 NFC text layers (no merged viet.txt)
-    stale_viet_txt = clean_dir / "viet.txt"
-    if stale_viet_txt.exists() or stale_viet_txt.is_symlink():
-        stale_viet_txt.unlink()
+    for stale_name in ("viet.txt", "phien_am.txt"):
+        stale_txt = clean_dir / stale_name
+        if stale_txt.exists() or stale_txt.is_symlink():
+            stale_txt.unlink()
 
     han_lines: List[str] = []
     pa_lines: List[str] = []
@@ -1587,7 +1588,7 @@ def _write_book_deliverables(
 
     for fname, lines in (
         ("han.txt", han_lines),
-        ("phien_am.txt", pa_lines),
+        ("dich_am.txt", pa_lines),
         ("dich_nghia.txt", dn_lines),
         ("dich_tho.txt", dt_lines),
     ):
@@ -1745,6 +1746,12 @@ def run_corpus_from_ocr(
         if realign_review_file and not pilot_only
         and (manifest_path.parent / realign_review_file).is_file() else {}
     )
+    polish_review_file = manifest.get("polish_review_file")
+    polish_reviews_by_book = (
+        json.loads((manifest_path.parent / polish_review_file).read_text(encoding="utf-8"))
+        if polish_review_file and not pilot_only
+        and (manifest_path.parent / polish_review_file).is_file() else {}
+    )
 
     try:
         member_splits = load_member_splits(workspace_root)
@@ -1839,6 +1846,18 @@ def run_corpus_from_ocr(
                 pairs, title_indices, realign_reviews, reviewed_body_indices=reviewed_body_indices
             )
             print_reviews = [*print_reviews, *realign_reviews]
+        # Round 3: targeted polish pass across residual boundary/missing-reading spans
+        polish_reviews = [
+            review for review in polish_reviews_by_book.get(book_key, [])
+            if not is_mock_run and available_pages.issuperset(
+                review.get("ocr_pages", review["pdf_pages"])
+            )
+        ]
+        if polish_reviews:
+            pairs, title_indices = apply_print_reviews(
+                pairs, title_indices, polish_reviews, reviewed_body_indices=reviewed_body_indices
+            )
+            print_reviews = [*print_reviews, *polish_reviews]
 
         book_summary = _write_book_deliverables(
             book_key=book_key,

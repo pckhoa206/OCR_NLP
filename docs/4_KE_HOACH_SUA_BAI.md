@@ -109,7 +109,7 @@ Thiếu bước này thì không chấm được hạng mục "số cặp/ngư�
 
 ### Việc 3 – Thư mục, tệp, thống kê (hồ sơ 1 điểm)
 
-- `03_text_sach/` tách thành: `han.txt`, `phien_am.txt`, `dich_nghia.txt`, `dich_tho.txt`. Nếu một bài thơ có **nhiều bản dịch thơ**, mỗi bản có file riêng hoặc có mã bản rõ ràng, **không gộp** vào `viet.txt`. Sửa hàm xuất trong `exporter_and_qa.py` và `corpus_pipeline.py`.
+- `03_text_sach/` tách thành: `han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`. Nếu một bài thơ có **nhiều bản dịch thơ**, mỗi bản có file riêng hoặc có mã bản rõ ràng, **không gộp** vào `viet.txt`. Sửa hàm xuất trong `exporter_and_qa.py` và `corpus_pipeline.py`.
 - Bảo đảm TSV và XLSX vẫn khớp 100% (`main.py validate`).
 - Sheet `THONG_KE` và báo cáo cần có: số cặp hợp lệ **theo từng thành viên × từng cuốn × loại nguồn** (văn xuôi / thơ / văn bia…), không tính tiêu đề, không tính dòng xuất lặp.
 

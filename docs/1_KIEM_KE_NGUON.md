@@ -37,4 +37,4 @@ Khoảng PDF 17–861 của `VPO_03` có 845 trang. Sau khi bổ sung Batch A (`
 - **Cấu trúc 4 cột**: `Hán` – `Dịch âm` – `Dịch nghĩa` – `Dịch thơ`, có dòng tiêu đề riêng trước mỗi bài; cột khuyết để `""`.
 - **Chữ mờ/khuyết**: Chuẩn hóa ký hiệu chữ khuyết thành `[MASK]`.
 - **Đối soát lại với bản in.** Hiệu đính theo cụm Hán–Việt có số trang nguồn. Mỗi cụm giữ cùng phạm vi nội dung giữa các vế và có thể tách hoặc ghép lại theo câu thực tế. Các cụm hiệu đính được ghi theo số dòng TSV sau khi xuất.
-- **Cấu trúc mỗi thư mục `CV04_VPO_01..03/`**: `01_nguon/` (ảnh nguồn), `02_ocr_tho/{han,viet}/` (JSON OCR thô), `03_text_sach/{han,phien_am,dich_nghia,dich_tho}.txt` (UTF-8 NFC, tách riêng từng lớp), `04_dong_hang/<MA>_parallel.{tsv,xlsx}` + `<MA>_provenance.tsv` + `qa_report.json` + `word_coverage_report.json`, và `README.md`.
+- **Cấu trúc mỗi thư mục `CV04_VPO_01..03/`**: `01_nguon/` (ảnh nguồn), `02_ocr_tho/{han,viet}/` (JSON OCR thô), `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` (UTF-8 NFC, tách riêng từng lớp), `04_dong_hang/<MA>_parallel.{tsv,xlsx}` + `<MA>_provenance.tsv` + `qa_report.json` + `word_coverage_report.json`, và `README.md`.
