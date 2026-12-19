@@ -1576,14 +1576,14 @@ def _write_book_deliverables(
     dn_lines: List[str] = []
     dt_lines: List[str] = []
     for row in pairs:
-        han_lines.append(unicodedata.normalize("NFC", str(row[0] or "")))
+        han_lines.append(unicodedata.normalize("NFC", str(row[0] or "").strip()))
         if len(row) >= 4:
-            pa_lines.append(unicodedata.normalize("NFC", str(row[1] or "")))
-            dn_lines.append(unicodedata.normalize("NFC", str(row[2] or "")))
-            dt_lines.append(unicodedata.normalize("NFC", str(row[3] or "")))
+            pa_lines.append(unicodedata.normalize("NFC", str(row[1] or "").strip()))
+            dn_lines.append(unicodedata.normalize("NFC", str(row[2] or "").strip()))
+            dt_lines.append(unicodedata.normalize("NFC", str(row[3] or "").strip()))
         else:
             pa_lines.append("")
-            dn_lines.append(unicodedata.normalize("NFC", str(row[1] or "")))
+            dn_lines.append(unicodedata.normalize("NFC", str(row[1] or "").strip()))
             dt_lines.append("")
 
     for fname, lines in (

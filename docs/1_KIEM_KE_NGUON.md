@@ -1,6 +1,6 @@
 # Kiểm Kê Nguồn Dữ Liệu Song Ngữ Hán – Việt (Nhóm CV04 — Bước 1 & 2)
 
-Đối chiếu theo [`Hướng dẫn dóng hàng Hán-Việt.pdf`](H%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn%20d%C3%B3ng%20h%C3%A0ng%20H%C3%A1n-Vi%E1%BB%87t.pdf) và phân công `CV04` (`raw_data/Thông tin dữ liệu.png`).
+Đối chiếu theo hướng dẫn dóng hàng Hán-Việt của môn học và phân công `CV04` (`raw_data/Thông tin dữ liệu.png`).
 
 ## 1. Bảng Kiểm Kê 3 Bộ Sách
 

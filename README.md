@@ -8,24 +8,23 @@ Xây dựng kho ngữ liệu song ngữ văn học Hán – Việt (thơ ca & v�
 
 ## 1. Kết quả bàn giao
 
-Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – Dịch âm – Dịch nghĩa – Dịch thơ** và ghi hai cách đếm.
+Ba bộ PDF scan có **1.600 trang OCR** (`1.570` trang đầu vào dóng hàng). Bản nộp giữ bốn cột **Hán – Dịch âm – Dịch nghĩa – Dịch thơ** và tách riêng 4 tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`).
 
-| Bộ | Trang OCR | Trang nạp để dóng hàng | Cặp nội dung | Tiêu đề | Dòng Hán | Dòng Việt | Cờ QA ở thân bài |
+| Bộ | Trang OCR | Trang nạp để dóng hàng | Cặp nội dung | Tiêu đề | Tổng dòng (gồm tiêu đề) | Cặp hợp lệ (bỏ trùng) | Cờ QA ở thân bài |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.147 | 25 | 1.172 | 1.172 | 29/1.147 |
-| [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.028 | 177 | 2.205 | 2.205 | 29/2.028 |
-| [VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 5.139 | 300 | 5.439 | 5.439 | 180/5.139 |
-| **Tổng** | **1.584** | **1.555** | **8.314** | **502** | **8.816** | **8.816** | **238/8.314 (2,86%)** |
+| [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.152 | 25 | 1.177 | 1.152 | 24/1.152 (2,08%) |
+| [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.075 | 179 | 2.254 | 2.074 | 33/2.075 (1,59%) |
+| [VPO_03](CV04_VPO_03/README.md) | 811 | 787 | 5.724 | 329 | 6.053 | 5.611 | 90/5.724 (1,57%) |
+| **Tổng** | **1.600** | **1.570** | **8.951** | **533** | **9.484** | **8.837** | **147/8.951 (1,64%)** |
 
-Số dòng Hán và Việt tính cả tiêu đề. Trong 8.314 dòng nội dung, 8.304 có dịch nghĩa hoặc dịch thơ và 10 chỉ có dịch âm ở vế Việt.
+Toàn bộ `8.951` dòng nội dung đều có ít nhất một cột `Dịch nghĩa` hoặc `Dịch thơ` (riêng *Thạch Hào lại* và *Thu dạ lữ hoài ngâm* ở `VPO_01` để trống `Dịch nghĩa` theo đúng bản in).
 
-### Kiểm tra toàn bộ và đối soát bản in
+### Kiểm tra toàn bộ và đối soát bản in (Sau Vòng 3)
 
-Kiểm tra tự động trên **8.314 dòng nội dung** phát hiện **238 dòng có cờ QA** (2,86%). Các quy tắc xét cấu trúc, độ dài, ký hiệu và số đếm. Một danh sách riêng ghi **689 dòng nghi lệch Hán–âm**. Danh sách này tăng sau vòng sửa 2, vì OCR chữ Hán sai hoặc thiếu chữ làm số âm tiết không khớp số chữ. Hai danh sách có thể trùng nhau.
+- **Kiểm tra tự động & quét lệch (`detect_drift.py`)**: `0` lỗi cấu trúc/thiếu vế/định dạng; cả 3 cuốn đạt **`0 / 0 / 0 / 0`** (0 cụm lệch Hán–âm liên tiếp ≥3, 0 rò rỉ tiểu sử Type B, 0 dồn đoạn Type C, 0 lỗi ranh giới trang `VPO_02`). Trên `9.484` dòng (gồm tiêu đề) có `147` dòng kích hoạt cờ QA tự động (`1,55%`).
+- **Hiệu đính 3 vòng**: Vòng 1 (`config/print_review.json`), Vòng 2 (`config/realign_review.json`, `451` cụm phủ `3.649/3.649` dòng sai ghép/ranh + khôi phục Batch A `VPO_03` PDF `688–703`), và Vòng 3 (`config/polish_review.json`, `179` cụm quét sạch toàn bộ 3 cuốn + đổi `phien_am.txt` → `dich_am.txt`). Chi tiết tại [`docs/CHANGELOG_STT.xlsx`](docs/CHANGELOG_STT.xlsx) và [`docs/7_KIEM_TOAN_MAU_400_DONG.md`](docs/7_KIEM_TOAN_MAU_400_DONG.md) (tỷ lệ lỗi thực chất giảm còn `1,00%` = `4/400` dòng mẫu).
 
-Đã hiệu đính **736 dòng nội dung trong 64 cụm** dựa trên các trang bản in (vòng 1). Vòng 2 (15/12) dóng lại **423 cụm “sai ghép/ranh”** theo nhận xét của giảng viên: **4.434 dòng cũ thành 4.720 dòng mới**, có `config/realign_review.json` và bảng STT cũ → mới ở [docs/5_CHANGELOG_DONG_HANG.md](docs/5_CHANGELOG_DONG_HANG.md). Số dòng TSV của các cụm này và danh sách ưu tiên đối soát nằm trong `source_review` ở báo cáo QA từng cuốn.
-
-> **Phân công đóng góp**: Khoa `398` trang (`origin/khoa`), Hiếu `397` trang (`origin/hieu`), Khánh `396` trang (`khanh`), Kin `393` trang (`kin`). Chi tiết tại [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
+> **Phân công đóng góp (4/4 thành viên đạt ≥ 2.000 cặp hợp lệ)**: Khoa `2.235` cặp (`334` trang OCR), Hiếu `2.166` cặp (`368` trang OCR), Khánh `2.247` cặp (`489` trang OCR), Kin `2.189` cặp (`409` trang OCR). Chi tiết tại [`docs/SAN_LUONG_THANH_VIEN.xlsx`](docs/SAN_LUONG_THANH_VIEN.xlsx) và [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
 
 ---
 
@@ -37,9 +36,11 @@ Kiểm tra tự động trên **8.314 dòng nội dung** phát hiện **238 dòn
 ├── requirements.txt                  # PyMuPDF, openpyxl, Pillow, streamlit (+ tùy chọn GPU)
 ├── config/
 │   ├── book_manifest.json            # Ánh xạ VPO_01..03, lệch trang, phạm vi hợp lệ & loại trừ
-│   ├── member_splits.json            # Bảng chia 1.583 trang cho 4 thành viên (+ PDF 7 ở VPO_01)
+│   ├── member_splits.json            # Bảng chia 1.600 trang cho 4 thành viên
 │   ├── vpo03_reviewed_works.json     # Hiệu đính theo số bài in và trang PDF
-│   └── print_review.json            # Cụm dòng đối soát theo bản in của ba cuốn
+│   ├── print_review.json             # Hiệu đính Vòng 1 theo bản in của ba cuốn
+│   ├── realign_review.json           # Hiệu đính Vòng 2 (451 cụm dóng lại toàn bộ sai ghép/ranh)
+│   └── polish_review.json            # Hiệu đính Vòng 3 (179 cụm quét sạch toàn bộ ba cuốn)
 ├── raw_data/                         # (git-ignored) 3 PDF gốc, Thông tin dữ liệu.png, Thiền Tông Chỉ Nam Tự.txt
 ├── CV04_VPO_01/                      # 01_nguon/, 02_ocr_tho/, 03_text_sach/, 04_dong_hang/, README.md
 ├── CV04_VPO_02/                      # (tương tự, từ Phần Ba đến đầu Phụ lục 2, PDF 134–547)
@@ -49,9 +50,10 @@ Kiểm tra tự động trên **8.314 dòng nội dung** phát hiện **238 dòn
 │                                     # poetic_aligner, semantic_scorer, word_aligner, exporter_and_qa,
 │                                     # workbench_editor, print_review, corpus_pipeline, pipeline_runner
 ├── web_app/app.py                    # Streamlit CAT Workbench (xem tiến độ, sửa/ghép/xóa, đối soát ảnh)
-├── docs/                             # 1_KIEM_KE_NGUON.md, 2_THONG_KE_BO_SUNG.md, 3_PHAN_CONG_4_NGUOI.md,
-│                                     # Hướng dẫn dóng hàng Hán-Việt.pdf, Hướng dẫn dóng hàng dịch âm.docx, reference/
-└── tests/test_suite.py               # 11 unit & integration tests
+├── docs/                             # CV04_Report.{pdf,tex}, SAN_LUONG_THANH_VIEN.xlsx, CHANGELOG_STT.xlsx,
+│                                     # notes.xlsx, Doi_chieu_tung_dong.xlsx, 1..3_*.md, 7_KIEM_TOAN_MAU_400_DONG.md
+├── tools/                            # detect_drift.py, export_submission_sheets.py
+└── tests/test_suite.py               # 20 unit & integration tests
 ```
 
 ---
@@ -59,7 +61,7 @@ Kiểm tra tự động trên **8.314 dòng nội dung** phát hiện **238 dòn
 ## 3. Phương pháp và quy cách dữ liệu
 
 - **Định dạng 4 cột chuẩn**: `Hán` | `Dịch âm` | `Dịch nghĩa` | `Dịch thơ`. Mỗi bài có **1 dòng tiêu đề riêng** trước thân bài; cột khuyết ở nguyên bản để `""` (như *Thu dạ hoài ngâm* thiếu `Dịch nghĩa`, văn xuôi thiếu `Dịch thơ`).
-- **Đồng bộ tệp bàn giao**: `.tsv` (UTF-8, không header, phân tách `\t`) khớp 100% với sheet `DONG_HANG` (hàng 1 là tiêu đề 4 cột) của `.xlsx` kèm sheet `THONG_KE`. `03_text_sach/{han,viet}.txt` chuẩn `UTF-8 NFC`, đồng bộ 1-1 theo dòng với `.tsv` (khi chạy `align`).
+- **Đồng bộ tệp bàn giao**: `.tsv` (UTF-8, không header, phân tách `\t`) khớp 100% với sheet `DONG_HANG` (hàng 1 là tiêu đề 4 cột) của `.xlsx` kèm sheet `THONG_KE`. `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` chuẩn `UTF-8 NFC`, đồng bộ 1-1 theo dòng với `.tsv` (khi chạy `align`).
 | Công đoạn | Công cụ hoặc mô hình | Kết quả |
 | --- | --- | --- |
 | Trích và chuẩn bị ảnh | PyMuPDF, OpenCV, Pillow | Ảnh PNG 300 DPI và vùng đọc cho OCR |
@@ -82,7 +84,7 @@ Chạy lệnh từ thư mục gốc. Cài phụ thuộc bằng `python -m pip in
 python -X utf8 main.py extract --member khanh --dpi 300   # Trích xuất ảnh 300 DPI theo thành viên (khoa/hieu/khanh/kin)
 python -X utf8 main.py align --book ALL                   # Dóng hàng 4 cột từ toàn bộ JSON trong 02_ocr_tho/
 python -X utf8 main.py validate                           # Kiểm định QA & đối chiếu TSV == XLSX trên CV04_VPO_01..03
-python -X utf8 -m unittest discover -s tests -v           # Chạy 11 bài test tự động (cô lập trong thư mục tạm)
+python -X utf8 -m unittest discover -s tests -v           # Chạy 20 bài test tự động (cô lập trong thư mục tạm)
 python -X utf8 main.py web                                # Mở giao diện Streamlit CAT Workbench
 ```
 
@@ -102,8 +104,8 @@ Thông báo yêu cầu dữ liệu và một báo cáo dưới 5 trang. Dữ li�
 CV04_VPO_0x/
 ├── 01_nguon/        # Ảnh scan gốc (PNG 300 DPI, đặt tên theo số trang PDF)
 ├── 02_ocr_tho/      # Kết quả OCR thô: han/*.json, viet/*.json
-├── 03_text_sach/    # han.txt, viet.txt (UTF-8 NFC, mọi bài chung 1 file, có tiêu đề bài)
-├── 04_dong_hang/    # VPO_0x_parallel.tsv + VPO_0x_parallel.xlsx (+ qa_report.json)
+├── 03_text_sach/    # han.txt, dich_am.txt, dich_nghia.txt, dich_tho.txt (UTF-8 NFC, khớp từng dòng với TSV)
+├── 04_dong_hang/    # VPO_0x_parallel.tsv, VPO_0x_parallel.xlsx, VPO_0x_provenance.tsv, qa_report.json
 └── README.md        # Phương pháp, công cụ, số liệu thống kê
 ```
 
@@ -118,7 +120,7 @@ CV04_VPO_0x/
 
 ### 5.4. Chỉ tiêu & quy tắc đóng gói
 
-- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản dữ liệu hiện có **8.816 dòng gồm tiêu đề** và **8.314 dòng nội dung**. Bỏ 71 dòng nội dung trùng thì còn **8.243 cặp hợp lệ**. Số cặp theo người xem ở [docs/5_CHANGELOG_DONG_HANG.md](docs/5_CHANGELOG_DONG_HANG.md).
+- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản dữ liệu hiện có **9.484 dòng gồm tiêu đề** (`533` tiêu đề) và **8.951 dòng nội dung**. Bỏ dòng trùng trong phạm vi thành viên còn **8.837 cặp hợp lệ duy nhất** (4/4 thành viên đạt ≥ 2.000 cặp). Số cặp theo người xem ở [`docs/SAN_LUONG_THANH_VIEN.xlsx`](docs/SAN_LUONG_THANH_VIEN.xlsx) và [`docs/CHANGELOG_STT.xlsx`](docs/CHANGELOG_STT.xlsx).
 - **Chất lượng**: Khi đối soát, tính tỷ lệ trên các cặp đã kiểm tra hợp lệ. Theo đề, ngưỡng nghiệm thu là không quá 30%, mục tiêu nội bộ không quá 20%. Các lỗi phát hiện phải được sửa và rà trường hợp tương tự. Tỷ lệ cờ tự động và số dòng tiêu đề được báo trong sheet THONG_KE và qa_report.json.
 - **Không chứa**: mật khẩu, token/API key (`kaggle.json`, `.env`), thư mục tạm (`.venv/`, `staging/`, `__pycache__/`).
 - **Không đặt tên** kiểu `final`, `final2`, `final_new`.

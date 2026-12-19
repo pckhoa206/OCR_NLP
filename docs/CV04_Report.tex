@@ -1,197 +1,210 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.15cm]{geometry}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.85cm]{geometry}
 \usepackage{fontspec}
 \setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
-\setmonofont{lmmono10-regular.otf}
+\setmonofont[Scale=0.92]{lmmono10-regular.otf}
 \newfontfamily\hanfont{FandolSong-Regular.otf}
 \newcommand{\han}[1]{{\hanfont #1}}
 \usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{titlesec}
+\usepackage{booktabs}
 \usepackage{tabularx}
-\hypersetup{colorlinks=true,urlcolor=blue!60!black}
-\definecolor{primarycolor}{RGB}{0,70,135}
-\titleformat{\section}{\large\bfseries\color{primarycolor}}{\thesection.}{0.6em}{}[\vspace{0.15em}\titlerule]
-\titlespacing*{\section}{0pt}{1.2ex plus 0.3ex}{0.8ex}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.65em}{}
-\titlespacing*{\subsection}{0pt}{0.8ex plus 0.2ex}{0.5ex}
-\setlist[enumerate]{itemsep=0.2em, topsep=0.25em, leftmargin=1.6em}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=black,
+    citecolor=black
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.2ex}{0.45ex}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.75ex plus 0.15ex}{0.3ex}
+
+\setlist[enumerate]{itemsep=0.14em, topsep=0.18em, leftmargin=1.5em}
+\setlist[itemize]{itemsep=0.12em, topsep=0.16em, leftmargin=1.4em}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
+\setlength{\parskip}{0.35em}
 \emergencystretch=2em
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.12}
+
 \begin{document}
 
-\setlength{\parskip}{0.25em}
 \begin{center}
-    {\Large \textbf{Báo cáo giữa kỳ CV04}}\\[0.25em]
-    {\large\textbf{Xây dựng ngữ liệu song song Hán--Việt cho văn học Việt Nam}}\\[0.4em]
-    {\large \textbf{Môn học:} Xử lý ngôn ngữ tự nhiên}\\[0.2em]
-    \textbf{Nhóm sinh viên thực hiện:}\\[0.2em]
-    \begin{tabular}{|l|l|}
-        \hline
-        1. Trần Trung Hiếu & MSSV: 24122033 \\ \hline
-        2. Lê Gia Khánh & MSSV: 24122005 \\ \hline
-        3. Phạm Chấn Khoa & MSSV: 24122038 \\ \hline
-        4. Cái Hoàng Bảo Kin & MSSV: 24122040 \\ \hline
-    \end{tabular}\\[0.5em]
-    Mã nguồn GitHub \url{https://github.com/pckhoa206/OCR_NLP}
+    {\LARGE\textbf{Báo cáo giữa kỳ CV04}}\\[0.3em]
+    {\large\textbf{Xây dựng ngữ liệu song song Hán--Việt cho văn học Việt Nam}}\\[0.35em]
+    \textbf{Môn học:} Xử lý ngôn ngữ tự nhiên\\[0.35em]
+    \textbf{Nhóm sinh viên thực hiện:}\\[0.25em]
+    \begin{tabular}{@{}ll@{\hspace{2.2em}}ll@{}}
+        1. Trần Trung Hiếu & MSSV: 24122033 & 3. Phạm Chấn Khoa & MSSV: 24122038 \\
+        2. Lê Gia Khánh & MSSV: 24122005 & 4. Cái Hoàng Bảo Kin & MSSV: 24122040 \\
+    \end{tabular}\\[0.35em]
+    \small Mã nguồn GitHub: \url{https://github.com/pckhoa206/OCR_NLP}
 \end{center}
-
+\vspace{0.2em}
 
 \section{Giới thiệu}
 \subsection{Mục tiêu và phạm vi}
-Đề tài CV04 xây dựng ngữ liệu song song Hán--Việt ở cấp câu hoặc đoạn từ ba tuyển tập văn học dạng PDF scan. Dữ liệu gồm thơ, từ khúc, phú và một số tác phẩm văn xuôi cổ. Bài toán là nhận dạng chữ, phân đoạn theo tác phẩm và dóng nguyên văn Hán với các bản dịch được in trong sách.
+Đề tài CV04 xây dựng ngữ liệu song song Hán--Việt ở cấp câu hoặc đoạn từ ba tuyển tập văn học cổ điển dạng PDF scan (mã lĩnh vực \texttt{VPO}: thơ, từ khúc, phú và văn xuôi cổ). Bài toán trọng tâm gồm nhận dạng quang học (OCR) chữ Hán phồn thể và Quốc ngữ, phân đoạn theo tác phẩm, và dóng nguyên văn Hán với các lớp bản dịch in trong sách.
 
 \subsection{Kết quả mong đợi}
-Đầu ra gồm văn bản sạch và bảng dóng hàng theo bốn cột \textbf{Hán -- Dịch âm -- Dịch nghĩa -- Dịch thơ}. Cột nào ấn bản thiếu được để trống. Tiêu đề đứng trước thân bài trong tệp của từng cuốn. Chỉ tiêu đối với nguồn scan là 8.000 cặp hợp lệ cho nhóm và 2.000 cặp cho mỗi thành viên.
+Đầu ra cho mỗi bộ sách gồm tệp văn bản sạch đã tách lớp (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) và bảng dóng hàng bốn cột cố định \textbf{Hán -- Dịch âm -- Dịch nghĩa -- Dịch thơ} dưới dạng \texttt{.tsv} và \texttt{.xlsx} đồng nhất 100\%. Cột nào bản in không có được để trống; mỗi tác phẩm có một dòng tiêu đề riêng đặt trước thân bài. Chỉ tiêu tối thiểu cho nguồn scan là \textbf{8.000 cặp hợp lệ} toàn nhóm và \textbf{2.000 cặp/thành viên} (không tính tiêu đề và dòng lặp).
 
 \section{Dữ liệu và công cụ sử dụng}
 \subsection{Kiểm kê nguồn và phạm vi xử lý}
-\enlargethispage{\baselineskip}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{|l|X|r|r|r|}
-\hline
-\textbf{Mã} & \textbf{Ấn bản và phạm vi PDF} & \shortstack{\textbf{Trang}\\\textbf{PDF gốc}} & \shortstack{\textbf{Trang}\\\textbf{OCR}} & \shortstack{\textbf{Trang đầu vào}\\\textbf{dóng hàng*}} \\ \hline
-VPO\_01 & \textit{Hán Văn Tinh Túy}, Lãng Nhân. PDF 7--381 (sách 1--375). & 386 & 375 & 375 \\ \hline
-VPO\_02 & \textit{Thể loại từ Việt Nam thời trung đại}, Phạm Văn Ánh. PDF 134--547 (sách 127--540), đến đầu Phụ lục 2. & 645 & 414 & 408 \\ \hline
-VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn Huệ Chi chủ biên. PDF 17--861 (sách 19--863). & 965 & 811 & 787 \\ \hline
-\textbf{Tổng} & & \textbf{1.996} & \textbf{1.600} & \textbf{1.570} \\ \hline
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}
+\toprule
+\textbf{Mã} & \textbf{Ấn bản và phạm vi PDF hợp lệ} & \shortstack[r]{\textbf{Trang}\\\textbf{PDF gốc}} & \shortstack[r]{\textbf{Trang}\\\textbf{OCR}} & \shortstack[r]{\textbf{Trang nạp}\\\textbf{dóng hàng*}} \\
+\midrule
+VPO\_01 & \textit{Hán Văn Tinh Túy}, Lãng Nhân. PDF 7--381 (sách 1--375). & 386 & 375 & 375 \\
+VPO\_02 & \textit{Thể loại từ Việt Nam thời trung đại}, Phạm Văn Ánh. PDF 134--547 (sách 127--540), đến đầu Phụ lục 2. & 645 & 414 & 408 \\
+VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn Huệ Chi chủ biên. PDF 17--861 (sách 19--863). & 965 & 811 & 787 \\
+\midrule
+\textbf{Tổng} & & \textbf{1.996} & \textbf{1.600} & \textbf{1.570} \\
+\bottomrule
 \end{tabularx}
 
-{\small * Số trang OCR được nạp vào bước dóng hàng. Phạm vi PDF là khoảng bao ngoài, có các trang loại trừ nêu dưới đây.\par}
+{\small * Số trang OCR được nạp vào bước dóng hàng sau khi loại các trang thuần chú thích, chữ Nôm hoặc bảng tra cứu.\par}
 
-\textbf{VPO\_01.} Bỏ bìa, lời nói đầu (PDF 1--6) và mục lục (382--386). Ở phần nội dung, nguyên văn, phiên âm và nghĩa thường nằm ở trang chẵn, thơ dịch ở trang lẻ đối diện. Phiên âm xuống dòng dễ lẫn vào cột nghĩa, còn số dòng thơ dịch có thể khác số dòng Hán. Giữ ô nghĩa trống khi bản in không có, như ở \textit{Thạch Hào lại} (PDF 100) và \textit{Thu dạ hoài ngâm} (367--381).
+\textbf{VPO\_01.} Loại bìa, lời nói đầu (PDF 1--6) và mục lục (382--386). Nguyên văn Hán, dịch âm và dịch nghĩa thường đặt ở trang chẵn, dịch thơ ở trang lẻ đối diện. Giữ trống cột Dịch nghĩa ở các bài bản in không có như \textit{Thạch Hào lại} (PDF 100) và \textit{Thu dạ lữ hoài ngâm} (PDF 367--381).
 
-\textbf{VPO\_02.} Lớp chữ PDF nhận sai chữ Hán. Phần tuyển dịch loại PDF 378--380 (bốn bài chỉ có phiên âm) và 545--547 (bảng tra). \textit{Tây giang nguyệt} (138--140) khuyết bốn câu cuối, \textit{Quế chi hương} (221--225) khuyết một chữ, \textit{Hành hương tử} (303--304) mất tám câu cuối. Dóng phần còn lại và ghi \texttt{[MASK]} ở vị trí một chữ khuyết. Phụ lục ảnh chữ Hán (552--604) dùng để kiểm kê.
+\textbf{VPO\_02.} Lớp chữ PDF gốc bị lỗi mã chữ Hán nên toàn bộ được nhận dạng lại từ ảnh. Loại PDF 378--380 (bốn bài từ chữ Nôm của Phạm Thái chỉ có phiên âm; nửa dưới PDF 380 mở đầu bài \textit{Thuật ý kiêm giản hữu nhân Mai Sơn Phủ} đã được khôi phục qua \texttt{realign\_review.json}) và PDF 545--547 (bảng tra Phụ lục 2). \textit{Tây giang nguyệt} (PDF 138--140) khuyết bốn câu cuối, \textit{Quế chi hương} (221--225) khuyết một chữ (ghi \texttt{[MASK]}), \textit{Hành hương tử} (303--304) mất tám câu cuối; giữ đúng nguyên bản và dùng Phụ lục 3 (PDF 552--604) để đối chiếu kiểm kê.
 
-\textbf{VPO\_03.} PDF 25 trắng, dùng bản dịch nghĩa bổ sung của \textit{Thiền tông chỉ nam tự}. Trang hai cột có chữ Hán viết tay, dễ bỏ sót hoặc đọc lẫn cột. Nhóm đã khôi phục đủ PDF 493--495 (cuối bài \textit{Thầy trò hỏi đáp}) và dải 16 trang thơ Hán--Việt bị sót ở vòng 1 (Batch A: PDF 688--703, 89 dòng). Loại trừ hợp lệ các trang Chữ Nôm và thuần chú thích (323--324, 496--535, 704--714, 716). Giữ \textit{Phiến minh} ở PDF 861.
+\textbf{VPO\_03.} PDF 25 bị scan trắng nên giữ trống Dịch âm (L89--L149) và bổ sung Dịch nghĩa \textit{Thiền tông chỉ nam tự} từ tệp đối chiếu của nhóm. Trang hai cột có chữ Hán viết tay dễ rớt hộp chữ; nhóm đã khôi phục PDF 493--495 (cuối bài \textit{Thầy trò hỏi đáp}) và dải 16 trang thơ Hán--Việt Batch A (PDF 688--703, 89 dòng sạch). Loại trừ hợp lệ các trang chữ Nôm và thuần khảo đính/chú thích (PDF 323--324, 496--535, 704--714, 716); giữ bài \textit{Phiến minh} ở PDF 861.
 
-\newpage
-\setlength{\parskip}{0.5em}
 \subsection{Công cụ và mô hình}
-\begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
-  \item \textbf{Trích và tiền xử lý ảnh.} PyMuPDF xuất PNG 300 DPI theo số trang PDF. OpenCV và Pillow hỗ trợ cắt lề và chuẩn bị vùng chữ trước OCR. Tên ảnh giữ số trang để có thể tra lại bản in.
-  \item \textbf{OCR chữ Hán.} PaddleOCR với cấu hình \texttt{chinese\_cht} phát hiện vùng chữ và nhận dạng chữ phồn thể. Tọa độ hộp chữ giúp xác định cột và thứ tự đọc.
-  \item \textbf{OCR tiếng Việt.} VietOCR với mô hình \texttt{vgg\_transformer} nhận dạng phiên âm Quốc ngữ, dịch nghĩa và dịch thơ. Kết quả nhận dạng theo vùng được lưu cùng tọa độ vào JSON từng trang. Hai mô hình OCR chạy trên Kaggle GPU.
-  \item \textbf{Dóng hàng và xuất dữ liệu.} Python dùng từ điển âm Hán--Việt, khoảng cách Levenshtein để đối chiếu phiên âm và quy hoạch động để ghép các vế khi số câu khác nhau. Streamlit hỗ trợ tra ảnh nguồn và rà dòng. Kết quả xuất thành TSV và Excel OpenXML.
+\begin{itemize}
+  \item \textbf{Trích xuất và tiền xử lý ảnh:} PyMuPDF xuất ảnh PNG 300 DPI đặt tên theo số trang PDF (đủ 1.603 ảnh cho toàn bộ 1.600 trang OCR + 3 trang khôi phục 493--495); OpenCV và Pillow cắt lề, tách cột và lọc vùng chú thích.
+  \item \textbf{OCR chữ Hán và Quốc ngữ:} PaddleOCR (\texttt{chinese\_cht}) phát hiện hộp chữ và nhận dạng chữ Hán phồn thể; VietOCR (\texttt{vgg\_transformer}) nhận dạng dịch âm, dịch nghĩa và dịch thơ. Cả hai mô hình chạy trên Kaggle GPU và lưu JSON kèm tọa độ hộp chữ vào \texttt{02\_ocr\_tho/}.
+  \item \textbf{Dóng hàng, kiểm định và hiệu đính:} Python với từ điển âm Hán--Việt, khoảng cách Levenshtein và quy hoạch động để ghép câu/đoạn; giao diện Streamlit (\texttt{web\_app/app.py}) hỗ trợ đối chiếu ảnh scan; trình xuất TSV/Excel OpenXML (\texttt{DONG\_HANG}, \texttt{THONG\_KE}) cùng bộ công cụ kiểm định \texttt{main.py validate}, \texttt{tools/detect\_drift.py} và 20 ca kiểm thử \texttt{unittest}.
 \end{itemize}
 
 \section{Quy trình thực hiện}
-\subsection{Các bước chính}
+\subsection{Các bước xử lý chính}
 \begin{enumerate}
-  \item \textbf{Chuẩn bị và nhận dạng từng cuốn.} Chọn trang trong phạm vi kiểm kê, xuất ảnh bằng PyMuPDF và chuẩn bị vùng chữ bằng OpenCV/Pillow. Lưu kết quả PaddleOCR và VietOCR theo từng trang dưới dạng JSON.
-  \item \textbf{Phân đoạn và làm sạch.} Với mỗi cuốn, dùng tọa độ hộp chữ, tiêu đề và nhãn bản dịch để khôi phục thứ tự đọc, tách từng tác phẩm và phân loại bốn vế. Lọc đầu trang, ghi chú, chuẩn hóa NFC và rà phiên âm bằng từ điển Hán--Việt.
-  \item \textbf{Dóng các vế trong từng tác phẩm.} Ghép Hán với phiên âm dựa trên số chữ và âm đọc. Ghép nghĩa và thơ theo thứ tự, từ khóa và bố cục khi có căn cứ. Với đoạn văn xuôi có ranh giới câu khác nhau, dùng quy hoạch động xét độ dài, neo từ vựng và số đếm để ghép câu hoặc cụm câu.
-  \item \textbf{Đối soát và xuất.} Đọc các vế trên ảnh gốc, sửa cả cụm bị lệch và ghi trang nguồn. Kiểm tra chuỗi Hán trước khi thay cụm, cập nhật vị trí tiêu đề, rồi đối chiếu văn bản sạch, TSV và Excel.
+  \item \textbf{Chuẩn bị ảnh và chạy OCR theo cuốn:} Trích trang trong phạm vi kiểm kê bằng PyMuPDF, tiền xử lý vùng đọc bằng OpenCV/Pillow và lưu kết quả PaddleOCR, VietOCR theo từng trang dưới dạng JSON.
+  \item \textbf{Phân đoạn tác phẩm và làm sạch văn bản:} Dùng tọa độ hộp chữ, tiêu đề và nhãn bản dịch để khôi phục thứ tự đọc hai cột, tách tác phẩm, phân loại bốn vế, lọc tiêu đề trang/chú thích, chuẩn hóa UTF-8 NFC và rà lỗi chữ Hán qua từ điển âm Hán--Việt.
+  \item \textbf{Dóng hàng đa lớp (Hán -- Dịch âm -- Dịch nghĩa -- Dịch thơ):} Khớp Hán với dịch âm theo số chữ và âm đọc; ghép dịch nghĩa, dịch thơ theo thứ tự, từ khóa và bố cục. Với văn xuôi có ranh giới câu khác nhau, dùng quy hoạch động xét độ dài, điểm neo từ vựng và số đếm để ghép đúng đơn vị câu/đoạn trọn ý.
+  \item \textbf{Hiệu đính 3 vòng theo bản in và xuất đồng bộ:} Đối chiếu ảnh scan gốc để sửa trọn cụm bị lệch trong ba tệp cấu hình \texttt{print\_review.json} (64 cụm), \texttt{realign\_review.json} (451 cụm) và \texttt{polish\_review.json} (179 cụm). Pipeline kiểm tra chuỗi Hán khớp duy nhất, cập nhật chỉ số tiêu đề, ghi truy vết \texttt{provenance.tsv} và xuất đồng bộ 4 tệp \texttt{03\_text\_sach/*.txt}, \texttt{.tsv} và \texttt{.xlsx}.
 \end{enumerate}
 
-\subsection{Phân công bốn thành viên}
-\begin{tabularx}{\linewidth}{|X|r|r|r|r|r|}
-\hline
-\textbf{Thành viên} & \textbf{VPO\_01} & \textbf{VPO\_02} & \textbf{VPO\_03} & \textbf{Trang OCR} & \textbf{Cặp hợp lệ} \\ \hline
-Phạm Chấn Khoa & 8--101, 7 (95) & 134--237 (104) & 17--152 (135) & 334 & \textbf{2.235} \\ \hline
-Trần Trung Hiếu & 102--195 (94) & 238--341 (104) & 153--322 (170) & 368 & \textbf{2.166} \\ \hline
-Lê Gia Khánh & 196--289 (94) & 342--444 (103) & 323--647 (292) & 489 & \textbf{2.247} \\ \hline
-Cái Hoàng Bảo Kin & 290--381 (92) & 445--547 (103) & 648--861 (214) & 409 & \textbf{2.189} \\ \hline
-\textbf{Tổng nhóm CV04} & \textbf{375} & \textbf{414} & \textbf{811} & \textbf{1.600} & \textbf{8.837} \\ \hline
+\subsection{Phân công bốn thành viên và truy vết sản lượng}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+\textbf{Thành viên} & \textbf{VPO\_01 (PDF)} & \textbf{VPO\_02 (PDF)} & \textbf{VPO\_03 (PDF)} & \textbf{Trang OCR} & \textbf{Cặp hợp lệ} \\
+\midrule
+Phạm Chấn Khoa & 8--101, 7 (95) & 134--237 (104) & 17--152 (135) & 334 & \textbf{2.235} \\
+Trần Trung Hiếu & 102--195 (94) & 238--341 (104) & 153--322 (170) & 368 & \textbf{2.166} \\
+Lê Gia Khánh & 196--289 (94) & 342--444 (103) & 323--647 (292) & 489 & \textbf{2.247} \\
+Cái Hoàng Bảo Kin & 290--381 (92) & 445--547 (103) & 648--861 (214) & 409 & \textbf{2.189} \\
+\midrule
+\textbf{Tổng nhóm CV04} & \textbf{375} & \textbf{414} & \textbf{811} & \textbf{1.600} & \textbf{8.837} \\
+\bottomrule
 \end{tabularx}
 
-{\small Các cột theo cuốn ghi dải PDF và số trang OCR trong ngoặc (tính cả trang tiêu đề PDF 7 của VPO\_01). Nhóm đã cân bằng lại ranh giới VPO\_03 và bổ sung tệp truy vết từng dòng \texttt{provenance.tsv}: cả 4/4 thành viên đều đạt $\geq 2.000$ cặp hợp lệ duy nhất.\par}
+{\small Số trong ngoặc là số trang OCR (tính cả trang tiêu đề PDF 7 của VPO\_01). Nhờ cân bằng ranh giới VPO\_03 và truy vết từng dòng trong \texttt{VPO\_0x\_provenance.tsv}, cả 4/4 thành viên đều đạt $\geq 2.000$ cặp hợp lệ duy nhất (chi tiết tại \texttt{docs/SAN\_LUONG\_THANH\_VIEN.xlsx}).\par}
 
-
-\newpage
 \section{Kết quả đạt được}
-\subsection{Khối lượng xử lý}
-\begin{tabularx}{\linewidth}{|X|r|r|r|r|}
-\hline
-\textbf{Mã} & \textbf{Tổng dòng} & \textbf{Tiêu đề} & \textbf{Nội dung} & \textbf{Có nghĩa hoặc thơ*} \\ \hline
-VPO\_01 & 1.177 & 25 & 1.152 & 1.152 \\ \hline
-VPO\_02 & 2.254 & 179 & 2.075 & 2.075 \\ \hline
-VPO\_03 & 6.053 & 329 & 5.724 & 5.724 \\ \hline
-\textbf{Tổng} & \textbf{9.484} & \textbf{533} & \textbf{8.951} & \textbf{8.951} \\ \hline
+\subsection{Khối lượng dữ liệu xuất}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+\textbf{Bộ sách} & \textbf{Tổng dòng} & \textbf{Tiêu đề} & \textbf{Dòng nội dung} & \textbf{Có nghĩa/thơ*} & \textbf{Cặp hợp lệ (bỏ trùng)} \\
+\midrule
+VPO\_01 & 1.177 & 25 & 1.152 & 1.152 & 1.152 \\
+VPO\_02 & 2.254 & 179 & 2.075 & 2.075 & 2.074 \\
+VPO\_03 & 6.053 & 329 & 5.724 & 5.724 & 5.611 \\
+\midrule
+\textbf{Tổng nhóm CV04} & \textbf{9.484} & \textbf{533} & \textbf{8.951} & \textbf{8.951} & \textbf{8.837} \\
+\bottomrule
 \end{tabularx}
 
-{\small * Toàn bộ 8.951 dòng nội dung (tương ứng \textbf{8.837} cặp hợp lệ duy nhất sau khi loại trùng lặp trong phạm vi thành viên) đều có ít nhất một cột Dịch nghĩa hoặc Dịch thơ; riêng \textit{Thạch Hào lại} và \textit{Thu dạ lữ hoài ngâm} (VPO\_01) để trống Dịch nghĩa theo đúng bản in.\par}
+{\small * Toàn bộ 8.951 dòng nội dung đều có ít nhất một cột Dịch nghĩa hoặc Dịch thơ; hai bài \textit{Thạch Hào lại} và \textit{Thu dạ lữ hoài ngâm} (VPO\_01) để trống Dịch nghĩa theo đúng bản in. Bốn tệp \texttt{03\_text\_sach/*.txt} có số dòng khớp 1--1 với tổng dòng của bảng (1.177 / 2.254 / 6.053).\par}
 
-\subsection{Đã sửa gì qua các vòng hiệu đính}
-\begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.15em]
-  \item \textbf{Dóng lại toàn bộ cụm sai ghép/ranh Vòng 1 (3.649/3.649 dòng):} Áp dụng 451 cụm trong \texttt{realign\_review.json}, hoàn tất Batch B1 (14 cụm / 295 hàng Hán vỡ) và Batch B2, còn 0 cụm chờ; đồng thời khôi phục dải nguồn Batch A (VPO\_03 PDF 688--703, 16 trang / 89 dòng sạch).
-  \item \textbf{Quét sạch Vòng 3 (179 cụm \texttt{polish\_review.json}):} Đối chiếu ảnh scan toàn bộ cụm lệch Hán--âm $>40\%$, tỷ lệ Việt/Hán cực đoan hoặc khuyết Dịch âm (14 cụm VPO\_01, 86 VPO\_02, 79 VPO\_03); tách dứt điểm các câu dồn ở VPO\_03 (\texttt{L3073--3086}, \texttt{L3365--3385}, \texttt{L3252--3254}), khôi phục dòng cắt đầu trang VPO\_02 và chuẩn hóa chữ khuyết bia đá sang \texttt{[MASK]}.
-  \item \textbf{Tách văn bản sạch và mẫu 48 giờ:} Đổi \texttt{03\_text\_sach} thành bốn tệp đồng bộ từng dòng (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}); sửa cụm mẫu \textit{Văn bia Trường Tân} (PDF 640--642, nay L4608--L4632) loại hoàn toàn tiểu sử Pháp Loa.
-  \item \textbf{Truy vết và cân bằng sản lượng:} Xuất \texttt{provenance.tsv} (4/4 thành viên đạt $\geq 2.000$ cặp) cùng \texttt{CHANGELOG\_STT.xlsx}, \texttt{SAN\_LUONG\_THANH\_VIEN.xlsx}, \texttt{notes.xlsx}, \texttt{Doi\_chieu\_tung\_dong.xlsx}.
+\subsection{Tổng hợp khắc phục theo phản hồi chấm bài}
+\begin{itemize}
+  \item \textbf{Sửa dứt điểm 100\% cụm sai ghép/ranh Vòng 1 (3.649/3.649 dòng):} Áp dụng 451 cụm trong \texttt{realign\_review.json}, hoàn tất Batch B1 (14 cụm / 295 hàng Hán vỡ) và Batch B2 (còn 0 cụm chờ), đồng thời khôi phục dải nguồn Batch A (\texttt{VPO\_03} PDF 688--703, 16 trang / 89 dòng sạch).
+  \item \textbf{Quét sạch Vòng 3 (179 cụm \texttt{polish\_review.json}):} Đối chiếu ảnh scan toàn bộ cụm lệch Hán--âm $>40\%$, tỷ lệ Việt/Hán cực đoan hoặc khuyết Dịch âm (14 cụm VPO\_01, 86 VPO\_02, 79 VPO\_03); tách các câu bị dồn ở VPO\_03 (\texttt{L3073--3086}, \texttt{L3365--3385}, \texttt{L3252--3254}), khôi phục dòng cắt đầu trang VPO\_02 và chuẩn hóa chữ khuyết bia đá sang \texttt{[MASK]}.
+  \item \textbf{Tách 4 tệp văn bản sạch và đổi tên theo yêu cầu trợ giảng:} Xóa bỏ \texttt{viet.txt} gộp cũ và đổi \texttt{phien\_am.txt} thành \texttt{dich\_am.txt}; mỗi bộ sách gồm đúng bốn tệp UTF-8 NFC (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) khớp từng ký tự với 4 cột của \texttt{.tsv}/\texttt{.xlsx}. Cụm mẫu \textit{Văn bia Trường Tân} (PDF 640--642, nay \texttt{L4608--L4628}) đã loại sạch phần tiểu sử Pháp Loa bị lọt.
+  \item \textbf{Hồ sơ đối chiếu và minh chứng theo người:} Xuất đủ \texttt{VPO\_0x\_provenance.tsv} cùng 4 bảng tổng hợp trong \texttt{docs/}: \texttt{CHANGELOG\_STT.xlsx}, \texttt{SAN\_LUONG\_THANH\_VIEN.xlsx}, \texttt{Doi\_chieu\_tung\_dong.xlsx} (8.530 dòng đã điền đủ phản hồi và trang sau sửa), và \texttt{notes.xlsx}.
 \end{itemize}
 
-\subsection{Sản phẩm đầu ra}
-\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
-  \item \texttt{01\_nguon} lưu ảnh nguồn theo số trang PDF.
-  \item \texttt{02\_ocr\_tho} lưu JSON OCR thô của phần Hán và phần Việt.
-  \item \texttt{03\_text\_sach} tách riêng bốn lớp văn bản (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) theo chuẩn UTF-8 NFC, khớp từng dòng với bảng dóng hàng.
-  \item \texttt{04\_dong\_hang} lưu TSV bốn trường, Excel hai sheet \texttt{DONG\_HANG} và \texttt{THONG\_KE}, tệp truy vết \texttt{provenance.tsv}, cùng báo cáo JSON về QA và độ phủ chữ Hán.
+\subsection{Cấu trúc sản phẩm đầu ra}
+\begin{itemize}
+  \item \texttt{01\_nguon/}: Ảnh scan PNG 300 DPI đặt tên theo số trang PDF (đủ 375 / 414 / 814 ảnh, kèm tệp dịch nghĩa bổ sung trang 25 của VPO\_03).
+  \item \texttt{02\_ocr\_tho/}: Kết quả OCR thô theo trang (\texttt{han/*.json}, \texttt{viet/*.json}) cùng nhật ký chạy \texttt{ocr\_results.jsonl} và \texttt{ocr\_run\_summary.json}.
+  \item \texttt{03\_text\_sach/}: Bốn tệp văn bản sạch tách lớp (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) chuẩn UTF-8 NFC, đồng bộ 1--1 theo dòng với bảng dóng hàng.
+  \item \texttt{04\_dong\_hang/}: Bảng \texttt{VPO\_0x\_parallel.tsv} (4 trường tách tab, không header), \texttt{VPO\_0x\_parallel.xlsx} (sheet \texttt{DONG\_HANG} khớp 100\% TSV và sheet \texttt{THONG\_KE}), \texttt{VPO\_0x\_provenance.tsv}, \texttt{qa\_report.json} cùng \texttt{word\_coverage\_report.json}.
 \end{itemize}
 
-\subsection{Ví dụ từ dữ liệu xuất}
-\smallskip
-\textbf{VPO\_01, PDF 86--87, \textit{Giữ gốc cây đợi thỏ}.} Hai dòng thơ dịch được ghép vào cùng câu Hán.
+\subsection{Ví dụ minh họa từ dữ liệu xuất}
+\textbf{VPO\_01, PDF 86--87, \textit{Giữ gốc cây đợi thỏ} (L218).} Ghép hai dòng dịch thơ vào cùng câu Hán tương ứng.
 
-\begin{tabularx}{\linewidth}{|l|X|}
-\hline
-\textbf{Hán} & \han{兔走觸株，折頸而死。} \\ \hline
-\textbf{Dịch âm} & Thỏ tẩu xúc chu, chiết cảnh nhi tử. \\ \hline
-\textbf{Dịch nghĩa} & Con thỏ chạy đụng gốc cây, gãy cổ chết. \\ \hline
-\textbf{Dịch thơ} & Thấy con thỏ chạy vấp cây vỡ đầu. / Bắt về nấu nướng chia nhau. \\ \hline
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Hán} & \han{兔走觸株，折頸而死。} \\
+\textbf{Dịch âm} & Thỏ tẩu xúc chu, chiết cảnh nhi tử. \\
+\textbf{Dịch nghĩa} & Con thỏ chạy đụng gốc cây, gãy cổ chết. \\
+\textbf{Dịch thơ} & Thấy con thỏ chạy vấp cây vỡ đầu. / Bắt về nấu nướng chia nhau. \\
+\bottomrule
 \end{tabularx}
 
 \medskip
-\textbf{VPO\_02, PDF 508--510, \textit{Xuân hết}.} Dựng lại cột dịch nghĩa và dịch theo nguyên điệu từ bản in.
+\textbf{VPO\_02, PDF 508--510, \textit{Xuân hết} (L2018).} Khôi phục đầy đủ cột Dịch nghĩa và Dịch theo nguyên điệu từ bản in.
 
-\begin{tabularx}{\linewidth}{|l|X|}
-\hline
-\textbf{Hán} & \han{流光似箭。} \\ \hline
-\textbf{Dịch âm} & Lưu quang tự tiễn. \\ \hline
-\textbf{Dịch nghĩa} & Mà thời gian nhanh hệt tên bay. \\ \hline
-\textbf{Dịch thơ} & Thời gian mải miết. \\ \hline
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Hán} & \han{流光似箭。} \\
+\textbf{Dịch âm} & Lưu quang tự tiễn. \\
+\textbf{Dịch nghĩa} & Mà thời gian nhanh hệt tên bay. \\
+\textbf{Dịch thơ} & Thời gian mải miết. \\
+\bottomrule
 \end{tabularx}
 
 \medskip
-\textbf{VPO\_03, PDF 19, \textit{Ký Thanh-phong am tăng Đức Sơn}.} Câu cuối khôi phục từ ảnh scan.
+\textbf{VPO\_03, PDF 19, \textit{Ký Thanh-phong am tăng Đức Sơn} (L5).} Câu kết khôi phục nguyên văn từ ảnh scan gốc.
 
-\begin{tabularx}{\linewidth}{|l|X|}
-\hline
-\textbf{Hán} & \han{付與山僧樂到明} \\ \hline
-\textbf{Dịch âm} & Phó dữ sơn tăng lạc đáo minh. \\ \hline
-\textbf{Dịch nghĩa} & Mặc cho nhà sư trong núi vui đến sáng. \\ \hline
-\textbf{Dịch thơ} & Mặc kệ cho sư vui đến sáng. \\ \hline
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Hán} & \han{付與山僧樂到明} \\
+\textbf{Dịch âm} & Phó dữ sơn tăng lạc đáo minh. \\
+\textbf{Dịch nghĩa} & Mặc cho nhà sư trong núi vui đến sáng. \\
+\textbf{Dịch thơ} & Mặc kệ cho sư vui đến sáng. \\
+\bottomrule
 \end{tabularx}
 
-\newpage
 \section{Đánh giá và thảo luận}
 \subsection{Phương pháp và kết quả kiểm tra}
-Nhóm kiểm tra cấu trúc bốn cột, tính đồng nhất giữa TSV--Excel--văn bản sạch và chạy bộ kiểm tra lệch hàng tự động (\texttt{detect\_drift.py}) cùng kiểm toán mẫu phân tầng 400 dòng (\texttt{docs/7\_KIEM\_TOAN\_MAU\_400\_DONG.md}). Cần lưu ý cờ QA tự động (tỷ lệ độ dài Việt/Hán ngoài 0,7--4,5 hoặc đối chiếu số đếm) chỉ là bộ lọc cảnh báo, \textbf{không} đồng nhất với tỷ lệ lỗi thật.
+Nhóm thực hiện kiểm định tự động toàn diện qua \texttt{main.py validate} (cấu trúc 4 cột, đồng nhất TSV--Excel--4 tệp văn bản sạch), quét lệch hàng \texttt{tools/detect\_drift.py}, và kiểm toán mẫu phân tầng 400 dòng (\texttt{docs/7\_KIEM\_TOAN\_MAU\_400\_DONG.md}). Cờ QA tự động (tỷ lệ độ dài Việt/Hán ngoài $[0{,}7;\,4{,}5]$ hoặc đối chiếu số đếm) đóng vai trò bộ lọc cảnh báo, \textbf{không} đồng nhất với tỷ lệ lỗi thật.
 
-\begin{tabularx}{\linewidth}{|X|r|r|r|r|}
-\hline
-\textbf{Bộ dữ liệu} & \textbf{Tổng dòng} & \textbf{Dòng có cờ QA} & \textbf{Tỷ lệ cờ thô} & \textbf{Lệch âm $\geq 3$ / Type B / C} \\ \hline
-VPO\_01 & 1.177 & 24 & 2,04\% & 0 / 0 / 0 \\ \hline
-VPO\_02 & 2.254 & 33 & 1,46\% & 0 / 0 / 0 \\ \hline
-VPO\_03 & 6.053 & 90 & 1,49\% & 0 / 0 / 0 \\ \hline
-\textbf{Tổng} & \textbf{9.484} & \textbf{147} & \textbf{1,55\%} & \textbf{0 / 0 / 0} \\ \hline
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+\textbf{Bộ sách} & \textbf{Tổng dòng} & \textbf{Cờ QA} & \textbf{Tỷ lệ cờ} & \textbf{TSV = XLSX = TXT} & \textbf{Lệch âm $\geq 3$ / B / C} \\
+\midrule
+VPO\_01 & 1.177 & 24 & 2,04\% & Khớp 100\% & 0 / 0 / 0 \\
+VPO\_02 & 2.254 & 33 & 1,46\% & Khớp 100\% & 0 / 0 / 0 \\
+VPO\_03 & 6.053 & 90 & 1,49\% & Khớp 100\% & 0 / 0 / 0 \\
+\midrule
+\textbf{Tổng} & \textbf{9.484} & \textbf{147} & \textbf{1,55\%} & \textbf{Đạt 3/3} & \textbf{0 / 0 / 0} \\
+\bottomrule
 \end{tabularx}
 
-Cả ba cuốn đạt 0 cụm lệch âm liên tiếp $\geq 3$, 0 rò rỉ tiểu sử (Type B), 0 dồn đoạn (Type C) và 0 lỗi ranh giới trang VPO\_02. Trên mẫu phân tầng 400 dòng (100 dòng/người, chờ 4 thành viên ký xác nhận cuối), sau Vòng 3 hoàn chỉnh có 345 dòng (86,25\%) sạch hoàn toàn, 17 dòng (4,25\%) là cờ giả, 4 dòng (1,00\%) khuyết Dịch âm đúng bản in (VPO\_03 PDF 25 trắng), 30 dòng (7,50\%) nhiễu OCR đơn lẻ khớp câu, và \textbf{4 dòng (1,00\%)} lỗi thực chất (giảm mạnh từ 23 dòng / 5,75\% ở Vòng 2). Toàn bộ 20 ca kiểm thử đạt 100\%.
+Cả ba cuốn ghi nhận \textbf{0} lỗi định dạng/thiếu vế, \textbf{0} cụm lệch âm liên tiếp $\geq 3$, \textbf{0} rò rỉ tiểu sử (Type B), \textbf{0} dồn đoạn (Type C) và \textbf{0} lỗi ranh giới trang VPO\_02. Trên mẫu phân tầng 400 dòng (100 dòng/thành viên), sau Vòng 3 có 345 dòng (86,25\%) sạch hoàn toàn, 17 dòng (4,25\%) cờ giả hợp lệ, 4 dòng (1,00\%) khuyết Dịch âm đúng bản in gốc (VPO\_03 PDF 25 trắng), 30 dòng (7,50\%) nhiễu OCR đơn lẻ vẫn khớp câu, và chỉ còn \textbf{4 dòng (1,00\%)} lỗi thực chất (giảm mạnh từ 23 dòng / 5,75\% sau Vòng 2). Toàn bộ \textbf{20/20} ca kiểm thử tự động (\texttt{unittest}) đạt 100\%.
 
 \subsection{Vấn đề thực tế và nguyên nhân}
-\begin{itemize}[leftmargin=1.6em,itemsep=0.4em]
-  \item \textbf{OCR thiếu dòng Hán.} Ảnh mờ và chữ viết tay cạnh cột phiên âm làm phần phát hiện hộp bỏ sót câu. Các bản hiệu đính bổ sung nguyên văn từ ảnh và đối chiếu cả ba bản tiếng Việt theo câu in.
-  \item \textbf{Lệch ranh giới khi đổi trang.} Tiêu đề, ghi chú hoặc đoạn tiếp ở trang sau có thể bị gộp vào bài trước. Nhóm tách đúng tiêu đề \textit{Phiến minh} khỏi nhãn phụ lục và chỉnh ranh giới 13 tiết \textit{Tụng cổ} theo ba lớp văn bản có trong sách.
-  \item \textbf{Bản dịch thơ thay đổi thứ tự hoặc ranh giới.} Ví dụ ở bài tiễn sứ Kiều Nguyên Lãng, bản thơ đảo hai câu giáp nhau. Các chỉ số độ dài, số đếm và âm đọc có thể bỏ sót lỗi lệch vế.
+\begin{itemize}
+  \item \textbf{OCR rớt chữ Hán ở trang mờ hoặc chữ viết tay:} Bố cục hai cột ở VPO\_03 và chữ Hán nét mờ làm bộ phát hiện hộp dễ bỏ sót một số chữ đầu/cuối câu; đã xử lý phần lớn qua ba vòng đối chiếu ảnh scan gốc.
+  \item \textbf{Lệch ranh giới khi chuyển trang:} Tiêu đề, chú thích cuối trang hoặc đầu bài kế tiếp dễ bị dính vào bài trước. Nhóm đã tách riêng tiêu đề \textit{Phiến minh}, loại chú thích lọt và căn lại ranh giới theo đúng ba lớp văn bản in.
+  \item \textbf{Khác biệt thứ tự trong bản dịch thơ:} Một số bài thơ dịch đảo thứ tự hai câu liền kề so với nguyên văn (ví dụ bài tiễn sứ Kiều Nguyên Lãng ở VPO\_01); các quy tắc đo độ dài tự động khó phát hiện nên cần đối chiếu thủ công và ghi chú vào \texttt{docs/notes.xlsx}.
 \end{itemize}
 
 \section{Kết luận và hướng phát triển}
 \subsection{Kết quả hoàn thành}
-Nhóm đã hoàn tất cả Vòng 2 và Vòng 3, xuất dữ liệu bốn cột đồng bộ cho cả ba bộ sách. Bản hiện tại đạt \textbf{8.951 dòng nội dung}, \textbf{9.484 dòng tính cả 533 tiêu đề} và \textbf{8.837 cặp hợp lệ duy nhất} (4/4 thành viên đạt $\geq 2.000$ cặp), phủ 100\% danh sách sửa lỗi 15/12/2026 và 179 cụm quét sạch Vòng 3. Chạy lại toàn bộ pipeline bằng \texttt{python3 main.py align \&\& python3 main.py validate}.
+Nhóm CV04 đã hoàn tất toàn bộ ba vòng hiệu đính và chuẩn hóa đầu ra theo đúng yêu cầu môn học cùng phản hồi chấm bài. Kho ngữ liệu đạt \textbf{9.484 dòng} (gồm 533 tiêu đề và \textbf{8.951 dòng nội dung}), tương ứng \textbf{8.837 cặp hợp lệ duy nhất} với \textbf{4/4 thành viên đạt $\geq 2.000$ cặp}, tách đủ 4 tệp văn bản sạch (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) khớp 100\% với TSV và Excel. Toàn bộ quy trình có thể tái lập bằng lệnh \texttt{python main.py align} và \texttt{python main.py validate}.
 
 \subsection{Hạn chế và hướng phát triển}
-Ảnh mờ và chữ dính nét vẫn tạo ra nhiễu OCR cục bộ và 1,00\% (4/400) dòng lỗi trượt/cụt rải rác trong mẫu kiểm toán. Bước tiếp theo là cho 4 thành viên rà tay xác nhận 4 dòng lỗi thực chất trong \texttt{docs/7\_KIEM\_TOAN\_MAU\_400\_DONG.md} và bổ sung neo tên riêng cho văn xuôi dài.
+Ảnh scan cũ mờ nét vẫn còn gây nhiễu OCR cục bộ ở một tỷ lệ nhỏ và còn 1,00\% (4/400) dòng lỗi trượt/cụt rải rác trong mẫu kiểm toán. Hướng cải thiện tiếp theo là hoàn tất đối soát chéo thủ công 4 dòng lỗi thực chất trong \texttt{docs/7\_KIEM\_TOAN\_MAU\_400\_DONG.md}, tinh chỉnh mô hình OCR trên tập chữ Hán khắc gỗ/viết tay và bổ sung từ điển tên riêng lịch sử làm điểm neo cho văn xuôi cổ dài.
+
 \end{document}
