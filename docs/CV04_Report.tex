@@ -19,42 +19,44 @@
 }
 
 \titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{1.1ex plus 0.2ex}{0.45ex}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.2ex}{0.4ex}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
 \titlespacing*{\subsection}{0pt}{0.75ex plus 0.15ex}{0.3ex}
 
-\setlist[enumerate]{itemsep=0.14em, topsep=0.18em, leftmargin=1.5em}
-\setlist[itemize]{itemsep=0.12em, topsep=0.16em, leftmargin=1.4em}
+\setlist[enumerate]{itemsep=0.15em, topsep=0.18em, leftmargin=1.5em}
+\setlist[itemize]{itemsep=0.13em, topsep=0.16em, leftmargin=1.4em}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.37em}
 \emergencystretch=2em
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.13}
 
 \begin{document}
 
 \begin{center}
-    {\LARGE\textbf{Báo cáo giữa kỳ CV04}}\\[0.3em]
-    {\large\textbf{Xây dựng ngữ liệu song song Hán--Việt cho văn học Việt Nam}}\\[0.35em]
-    \textbf{Môn học:} Xử lý ngôn ngữ tự nhiên\\[0.35em]
-    \textbf{Nhóm sinh viên thực hiện:}\\[0.25em]
-    \begin{tabular}{@{}ll@{\hspace{2.2em}}ll@{}}
-        1. Trần Trung Hiếu & MSSV: 24122033 & 3. Phạm Chấn Khoa & MSSV: 24122038 \\
-        2. Lê Gia Khánh & MSSV: 24122005 & 4. Cái Hoàng Bảo Kin & MSSV: 24122040 \\
-    \end{tabular}\\[0.35em]
+    {\LARGE\textbf{Báo cáo giữa kỳ CV04}}\\[0.28em]
+    {\large\textbf{Xây dựng ngữ liệu song song Hán--Việt cho văn học Việt Nam}}\\[0.32em]
+    \textbf{Môn học:} Xử lý ngôn ngữ tự nhiên\\[0.3em]
+    \textbf{Nhóm sinh viên thực hiện:}\\[0.22em]
+    \begin{tabular}{@{}ll@{}}
+        1. Trần Trung Hiếu & MSSV: 24122033 \\
+        2. Lê Gia Khánh & MSSV: 24122005 \\
+        3. Phạm Chấn Khoa & MSSV: 24122038 \\
+        4. Cái Hoàng Bảo Kin & MSSV: 24122040 \\
+    \end{tabular}\\[0.32em]
     \small Mã nguồn GitHub: \url{https://github.com/pckhoa206/OCR_NLP}
 \end{center}
-\vspace{0.2em}
+\vspace{0.15em}
 
 \section{Giới thiệu}
 \subsection{Mục tiêu và phạm vi}
 Đề tài CV04 xây dựng ngữ liệu song song Hán--Việt ở cấp câu hoặc đoạn từ ba tuyển tập văn học cổ điển dạng PDF scan (mã lĩnh vực \texttt{VPO}: thơ, từ khúc, phú và văn xuôi cổ). Bài toán trọng tâm gồm nhận dạng quang học (OCR) chữ Hán phồn thể và Quốc ngữ, phân đoạn theo tác phẩm, và dóng nguyên văn Hán với các lớp bản dịch in trong sách.
 
 \subsection{Kết quả mong đợi}
-Đầu ra cho mỗi bộ sách gồm tệp văn bản sạch đã tách lớp (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) và bảng dóng hàng bốn cột cố định \textbf{Hán -- Dịch âm -- Dịch nghĩa -- Dịch thơ} dưới dạng \texttt{.tsv} và \texttt{.xlsx} đồng nhất 100\%. Cột nào bản in không có được để trống; mỗi tác phẩm có một dòng tiêu đề riêng đặt trước thân bài. Chỉ tiêu tối thiểu cho nguồn scan là \textbf{8.000 cặp hợp lệ} toàn nhóm và \textbf{2.000 cặp/thành viên} (không tính tiêu đề và dòng lặp).
+Đầu ra cho mỗi bộ sách gồm tệp văn bản sạch tách riêng từng lớp (\texttt{han.txt}, \texttt{dich\_am.txt}, \texttt{dich\_nghia.txt}, \texttt{dich\_tho.txt}) và bảng dóng hàng bốn cột cố định \textbf{Hán -- Dịch âm -- Dịch nghĩa -- Dịch thơ} dưới dạng \texttt{.tsv} và \texttt{.xlsx} đồng nhất 100\%. Cột nào bản in không có được để trống; mỗi tác phẩm có một dòng tiêu đề riêng đặt trước thân bài. Chỉ tiêu tối thiểu cho nguồn scan là \textbf{8.000 cặp hợp lệ} toàn nhóm và \textbf{2.000 cặp/thành viên} (không tính dòng tiêu đề và dòng trùng lặp).
 
 \section{Dữ liệu và công cụ sử dụng}
 \subsection{Kiểm kê nguồn và phạm vi xử lý}
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{4.2pt}
 \begin{tabularx}{\linewidth}{@{}lXrrr@{}}
 \toprule
 \textbf{Mã} & \textbf{Ấn bản và phạm vi PDF hợp lệ} & \shortstack[r]{\textbf{Trang}\\\textbf{PDF gốc}} & \shortstack[r]{\textbf{Trang}\\\textbf{OCR}} & \shortstack[r]{\textbf{Trang nạp}\\\textbf{dóng hàng*}} \\
@@ -91,24 +93,24 @@ VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn 
   \item \textbf{Hiệu đính 3 vòng theo bản in và xuất đồng bộ:} Đối chiếu ảnh scan gốc để sửa trọn cụm bị lệch trong ba tệp cấu hình \texttt{print\_review.json} (64 cụm), \texttt{realign\_review.json} (451 cụm) và \texttt{polish\_review.json} (179 cụm). Pipeline kiểm tra chuỗi Hán khớp duy nhất, cập nhật chỉ số tiêu đề, ghi truy vết \texttt{provenance.tsv} và xuất đồng bộ 4 tệp \texttt{03\_text\_sach/*.txt}, \texttt{.tsv} và \texttt{.xlsx}.
 \end{enumerate}
 
-\subsection{Phân công bốn thành viên và truy vết sản lượng}
-\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\subsection{Phân công phạm vi xử lý bốn thành viên}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule
-\textbf{Thành viên} & \textbf{VPO\_01 (PDF)} & \textbf{VPO\_02 (PDF)} & \textbf{VPO\_03 (PDF)} & \textbf{Trang OCR} & \textbf{Cặp hợp lệ} \\
+\textbf{Thành viên} & \textbf{VPO\_01 (PDF)} & \textbf{VPO\_02 (PDF)} & \textbf{VPO\_03 (PDF)} & \textbf{Trang OCR} \\
 \midrule
-Phạm Chấn Khoa & 8--101, 7 (95) & 134--237 (104) & 17--152 (135) & 334 & \textbf{2.235} \\
-Trần Trung Hiếu & 102--195 (94) & 238--341 (104) & 153--322 (170) & 368 & \textbf{2.166} \\
-Lê Gia Khánh & 196--289 (94) & 342--444 (103) & 323--647 (292) & 489 & \textbf{2.247} \\
-Cái Hoàng Bảo Kin & 290--381 (92) & 445--547 (103) & 648--861 (214) & 409 & \textbf{2.189} \\
+Trần Trung Hiếu & 102--195 (94) & 238--341 (104) & 153--322 (170) & 368 \\
+Lê Gia Khánh & 196--289 (94) & 342--444 (103) & 323--647 (292) & 489 \\
+Phạm Chấn Khoa & 8--101, 7 (95) & 134--237 (104) & 17--152 (135) & 334 \\
+Cái Hoàng Bảo Kin & 290--381 (92) & 445--547 (103) & 648--861 (214) & 409 \\
 \midrule
-\textbf{Tổng nhóm CV04} & \textbf{375} & \textbf{414} & \textbf{811} & \textbf{1.600} & \textbf{8.837} \\
+\textbf{Tổng nhóm CV04} & \textbf{375} & \textbf{414} & \textbf{811} & \textbf{1.600} \\
 \bottomrule
 \end{tabularx}
 
-{\small Số trong ngoặc là số trang OCR (tính cả trang tiêu đề PDF 7 của VPO\_01). Nhờ cân bằng ranh giới VPO\_03 và truy vết từng dòng trong \texttt{VPO\_0x\_provenance.tsv}, cả 4/4 thành viên đều đạt $\geq 2.000$ cặp hợp lệ duy nhất (chi tiết tại \texttt{docs/SAN\_LUONG\_THANH\_VIEN.xlsx}).\par}
+{\small Số trong ngoặc là số trang OCR từng cuốn (tính cả trang tiêu đề PDF 7 của VPO\_01). Ranh giới VPO\_03 được cân bằng lại theo \texttt{config/member\_splits.json} và truy vết từng dòng qua \texttt{VPO\_0x\_provenance.tsv}.\par}
 
 \section{Kết quả đạt được}
-\subsection{Khối lượng dữ liệu xuất}
+\subsection{Khối lượng dữ liệu theo bộ sách}
 \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
 \toprule
 \textbf{Bộ sách} & \textbf{Tổng dòng} & \textbf{Tiêu đề} & \textbf{Dòng nội dung} & \textbf{Có nghĩa/thơ*} & \textbf{Cặp hợp lệ (bỏ trùng)} \\
@@ -122,6 +124,22 @@ VPO\_03 & 6.053 & 329 & 5.724 & 5.724 & 5.611 \\
 \end{tabularx}
 
 {\small * Toàn bộ 8.951 dòng nội dung đều có ít nhất một cột Dịch nghĩa hoặc Dịch thơ; hai bài \textit{Thạch Hào lại} và \textit{Thu dạ lữ hoài ngâm} (VPO\_01) để trống Dịch nghĩa theo đúng bản in. Bốn tệp \texttt{03\_text\_sach/*.txt} có số dòng khớp 1--1 với tổng dòng của bảng (1.177 / 2.254 / 6.053).\par}
+
+\subsection{Báo cáo sản lượng theo từng thành viên}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
+\toprule
+\textbf{Thành viên} & \textbf{VPO\_01} & \textbf{VPO\_02} & \textbf{VPO\_03} & \textbf{Nội dung} & \textbf{Hợp lệ*} & \textbf{Tiêu đề} & \textbf{Định mức} \\
+\midrule
+Trần Trung Hiếu & 296 & 536 & 1.334 & 2.168 & \textbf{2.166} & 124 & Đạt (+166) \\
+Lê Gia Khánh & 296 & 507 & 1.444 & 2.259 & \textbf{2.247} & 181 & Đạt (+247) \\
+Phạm Chấn Khoa & 245 & 499 & 1.491 & 2.333 & \textbf{2.235} & 88 & Đạt (+235) \\
+Cái Hoàng Bảo Kin & 315 & 532 & 1.342 & 2.191 & \textbf{2.189} & 140 & Đạt (+189) \\
+\midrule
+\textbf{Tổng nhóm CV04} & \textbf{1.152} & \textbf{2.074} & \textbf{5.611} & \textbf{8.951} & \textbf{8.837} & \textbf{533} & \textbf{Đạt 4/4} \\
+\bottomrule
+\end{tabularx}
+
+{\small * Số cặp hợp lệ duy nhất không tính 533 dòng tiêu đề và các dòng nội dung lặp trong phạm vi thành viên (chi tiết đối chiếu trong \texttt{docs/SAN\_LUONG\_THANH\_VIEN.xlsx} và \texttt{VPO\_0x\_provenance.tsv}). Cả 4/4 thành viên đều vượt định mức $\geq 2.000$ cặp.\par}
 
 \subsection{Tổng hợp khắc phục theo phản hồi chấm bài}
 \begin{itemize}
@@ -164,8 +182,10 @@ VPO\_03 & 6.053 & 329 & 5.724 & 5.724 & 5.611 \\
 \end{tabularx}
 
 \medskip
+\noindent\begin{minipage}{\linewidth}
 \textbf{VPO\_03, PDF 19, \textit{Ký Thanh-phong am tăng Đức Sơn} (L5).} Câu kết khôi phục nguyên văn từ ảnh scan gốc.
 
+\vspace{0.25em}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 \textbf{Hán} & \han{付與山僧樂到明} \\
@@ -174,6 +194,7 @@ VPO\_03 & 6.053 & 329 & 5.724 & 5.724 & 5.611 \\
 \textbf{Dịch thơ} & Mặc kệ cho sư vui đến sáng. \\
 \bottomrule
 \end{tabularx}
+\end{minipage}
 
 \section{Đánh giá và thảo luận}
 \subsection{Phương pháp và kết quả kiểm tra}
@@ -191,7 +212,24 @@ VPO\_03 & 6.053 & 90 & 1,49\% & Khớp 100\% & 0 / 0 / 0 \\
 \bottomrule
 \end{tabularx}
 
-Cả ba cuốn ghi nhận \textbf{0} lỗi định dạng/thiếu vế, \textbf{0} cụm lệch âm liên tiếp $\geq 3$, \textbf{0} rò rỉ tiểu sử (Type B), \textbf{0} dồn đoạn (Type C) và \textbf{0} lỗi ranh giới trang VPO\_02. Trên mẫu phân tầng 400 dòng (100 dòng/thành viên), sau Vòng 3 có 345 dòng (86,25\%) sạch hoàn toàn, 17 dòng (4,25\%) cờ giả hợp lệ, 4 dòng (1,00\%) khuyết Dịch âm đúng bản in gốc (VPO\_03 PDF 25 trắng), 30 dòng (7,50\%) nhiễu OCR đơn lẻ vẫn khớp câu, và chỉ còn \textbf{4 dòng (1,00\%)} lỗi thực chất (giảm mạnh từ 23 dòng / 5,75\% sau Vòng 2). Toàn bộ \textbf{20/20} ca kiểm thử tự động (\texttt{unittest}) đạt 100\%.
+\medskip
+\noindent\textbf{Kết quả kiểm toán mẫu phân tầng 400 dòng theo thành viên (100 dòng/người, hạt giống cố định):}
+
+\begin{tabularx}{\linewidth}{@{}Xcrrrrrr@{}}
+\toprule
+\textbf{Thành viên} & \textbf{VPO 01/02/03} & \textbf{Mẫu} & \textbf{Sạch} & \textbf{Cờ giả} & \textbf{PDF 25*} & \textbf{Nhiễu OCR} & \textbf{Lỗi thật} \\
+\midrule
+Trần Trung Hiếu & 14 / 25 / 61 & 100 & 85 & 5 & 0 & 9 & 1 \\
+Lê Gia Khánh & 13 / 22 / 65 & 100 & 90 & 3 & 0 & 5 & 2 \\
+Phạm Chấn Khoa & 11 / 21 / 68 & 100 & 85 & 4 & 4 & 7 & 0 \\
+Cái Hoàng Bảo Kin & 15 / 24 / 61 & 100 & 85 & 5 & 0 & 9 & 1 \\
+\midrule
+\textbf{Tổng số dòng} & \textbf{53 / 92 / 255} & \textbf{400} & \textbf{345} & \textbf{17} & \textbf{4} & \textbf{30} & \textbf{4} \\
+\textbf{Tỷ lệ (/ 400)} & -- & \textbf{100\%} & \textbf{86,25\%} & \textbf{4,25\%} & \textbf{1,00\%} & \textbf{7,50\%} & \textbf{1,00\%} \\
+\bottomrule
+\end{tabularx}
+
+{\small * 4 dòng thuộc \textit{Thiền tông chỉ nam tự} (VPO\_03 PDF 25 trắng) giữ trống Dịch âm đúng nguyên bản. Tỷ lệ lỗi thực chất giảm từ 5,75\% (23/400 ở Vòng 2) xuống còn \textbf{1,00\% (4/400)}; cả ba cuốn đạt \textbf{0} lỗi cấu trúc, \textbf{0/0/0/0} drift và \textbf{20/20} ca kiểm thử \texttt{unittest} đạt 100\%.\par}
 
 \subsection{Vấn đề thực tế và nguyên nhân}
 \begin{itemize}
