@@ -338,7 +338,7 @@ def audit_all_books(workspace_root: Path = ROOT_DIR) -> Dict[str, Any]:
     report["totals"] = dict(report["totals"])
     docs_dir = workspace_root / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
-    json_out = docs_dir / "6_audit_sau_vong_2.json"
+    json_out = docs_dir / "4_KIEM_TOAN_DRIFT.json"
     json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines: List[str] = [
@@ -400,7 +400,7 @@ def audit_all_books(workspace_root: Path = ROOT_DIR) -> Dict[str, Any]:
                 )
         md_lines.append("")
 
-    md_out = docs_dir / "6_AUDIT_SAU_VONG_2.md"
+    md_out = docs_dir / "4_KIEM_TOAN_DRIFT.md"
     md_out.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     return report
 

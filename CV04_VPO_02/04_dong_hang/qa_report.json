@@ -156,8 +156,8 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
-      "han": "陽光和煦承恩貺楓陛彤弓湛露",
-      "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ"
+      "han": "陽光和煦承恩貺，楓陛彤弓湛露。",
+      "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
     },
     {
       "row_index": 1070,
@@ -423,8 +423,8 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
-      "han": "陽光和煦承恩貺楓陛彤弓湛露",
-      "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ"
+      "han": "陽光和煦承恩貺，楓陛彤弓湛露。",
+      "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
     },
     {
       "row_index": 1070,
@@ -758,8 +758,8 @@
     "body_rows_with_translation": 2075,
     "body_rows_flagged_by_qa": 19,
     "body_qa_flag_rate": 0.009157,
-    "print_review_spans": 231,
-    "print_review_rows": 1962,
+    "print_review_spans": 232,
+    "print_review_rows": 1965,
     "print_review_net_rows": 80
   },
   "phonetic_review": {
@@ -2495,6 +2495,9 @@
       1064,
       1065,
       1066,
+      1068,
+      1069,
+      1070,
       1089,
       1090,
       1091,

@@ -829,16 +829,16 @@
     },
     "VPO_03": {
       "book_code": "VPO_03",
-      "total_rows": 6053,
-      "body_rows": 5724,
+      "total_rows": 6057,
+      "body_rows": 5728,
       "median_dn_chars": 36.0,
       "median_dt_chars": 31.0,
       "counts": {
-        "phonetic_drift_flags": 92,
+        "phonetic_drift_flags": 88,
         "phonetic_drift_runs_ge3": 0,
         "type_c_dumps": 0,
         "type_b_leakages": 0,
-        "tiny_han_long_viet": 18,
+        "tiny_han_long_viet": 1,
         "page_boundary_issues": 0
       },
       "by_member": {
@@ -846,15 +846,14 @@
           "phonetic_drift_flags": 20
         },
         "khanh": {
-          "phonetic_drift_flags": 18,
-          "tiny_han_long_viet": 9
+          "phonetic_drift_flags": 17
         },
         "khoa": {
           "phonetic_drift_flags": 33
         },
         "kin": {
-          "phonetic_drift_flags": 21,
-          "tiny_han_long_viet": 9
+          "phonetic_drift_flags": 18,
+          "tiny_han_long_viet": 1
         }
       },
       "phonetic_drift_runs": [],
@@ -1718,7 +1717,7 @@
           "dich_am": "nhân Từ công chúa hủy Thuỷ thích Phân tàủ thương vị Vũ ninh Kếu chỉ tử chiều."
         },
         {
-          "stt": 4095,
+          "stt": 4096,
           "page_han": 558,
           "page_viet": 558,
           "member": "khanh",
@@ -1731,20 +1730,7 @@
           "dich_am": "Thế áp Vân-nam tái ngoại thành."
         },
         {
-          "stt": 4145,
-          "page_han": 571,
-          "page_viet": 571,
-          "member": "khanh",
-          "work_id": 198,
-          "is_title": 0,
-          "char_count": 7,
-          "syllable_count": 7,
-          "mismatches": 3,
-          "han": "消得開名落釣臺",
-          "dich_am": "Tiêu dắc nhàn danh lạc điều đái"
-        },
-        {
-          "stt": 4348,
+          "stt": 4350,
           "page_han": 604,
           "page_viet": 604,
           "member": "khanh",
@@ -1757,7 +1743,7 @@
           "dich_am": "Thủy trưởng phương trị nhất nhấn khai."
         },
         {
-          "stt": 4373,
+          "stt": 4376,
           "page_han": 610,
           "page_viet": 610,
           "member": "khanh",
@@ -1770,7 +1756,7 @@
           "dich_am": "Hoa đài cúng dã hương. Ứng thân"
         },
         {
-          "stt": 4599,
+          "stt": 4603,
           "page_han": 632,
           "page_viet": 637,
           "member": "khanh",
@@ -1783,7 +1769,7 @@
           "dich_am": "minh t Toại vi chi minh. Minh viết"
         },
         {
-          "stt": 4959,
+          "stt": 4963,
           "page_han": 669,
           "page_viet": 673,
           "member": "kin",
@@ -1796,7 +1782,7 @@
           "dich_am": "tử tu đạo vị, tbị thập hồi bưởng;"
         },
         {
-          "stt": 4982,
+          "stt": 4986,
           "page_han": 669,
           "page_viet": 673,
           "member": "kin",
@@ -1809,7 +1795,7 @@
           "dich_am": "tử: vò tưi tuệ tâm,"
         },
         {
-          "stt": 4990,
+          "stt": 4994,
           "page_han": 669,
           "page_viet": 674,
           "member": "kin",
@@ -1822,7 +1808,7 @@
           "dich_am": "Sự bữu tử chính:"
         },
         {
-          "stt": 5110,
+          "stt": 5114,
           "page_han": 682,
           "page_viet": 682,
           "member": "kin",
@@ -1835,7 +1821,7 @@
           "dich_am": "Vi mang tử cố văn triều sinh,"
         },
         {
-          "stt": 5249,
+          "stt": 5253,
           "page_han": 722,
           "page_viet": 723,
           "member": "kin",
@@ -1848,7 +1834,7 @@
           "dich_am": "Tự an thiên từ thường phung Cao nhi ngọa dã"
         },
         {
-          "stt": 5284,
+          "stt": 5288,
           "page_han": 729,
           "page_viet": 730,
           "member": "kin",
@@ -1861,7 +1847,7 @@
           "dich_am": "Đối khách sâu vô từu khả xa. Thế"
         },
         {
-          "stt": 5322,
+          "stt": 5326,
           "page_han": 736,
           "page_viet": 740,
           "member": "kin",
@@ -1874,7 +1860,7 @@
           "dich_am": "Trám diêu vĩ chi tương máu. Thủy thiên nhất sắc,"
         },
         {
-          "stt": 5419,
+          "stt": 5423,
           "page_han": 748,
           "page_viet": 751,
           "member": "kin",
@@ -1887,7 +1873,7 @@
           "dich_am": "Dừ bậu khách tử phương,"
         },
         {
-          "stt": 5455,
+          "stt": 5459,
           "page_han": 749,
           "page_viet": 752,
           "member": "kin",
@@ -1900,7 +1886,7 @@
           "dich_am": "ngữ ngừ nhì du, xuy xuy nhi tòng,"
         },
         {
-          "stt": 5486,
+          "stt": 5490,
           "page_han": 749,
           "page_viet": 752,
           "member": "kin",
@@ -1913,7 +1899,7 @@
           "dich_am": "Thiệu Phong tam niên nhật Tả ty lang trùng, Tả giản nghị đại phu"
         },
         {
-          "stt": 5490,
+          "stt": 5494,
           "page_han": 755,
           "page_viet": 755,
           "member": "kin",
@@ -1926,7 +1912,7 @@
           "dich_am": "Văn hà, có điều một,"
         },
         {
-          "stt": 5553,
+          "stt": 5557,
           "page_han": 769,
           "page_viet": 769,
           "member": "kin",
@@ -1939,20 +1925,7 @@
           "dich_am": "Hồ huyệt thu danh hựu nhất kỳ."
         },
         {
-          "stt": 5603,
-          "page_han": 782,
-          "page_viet": 782,
-          "member": "kin",
-          "work_id": 288,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 7,
-          "mismatches": 3,
-          "han": "山山似雲",
-          "dich_am": "Văn lự thanh sơn sơn lự vân"
-        },
-        {
-          "stt": 5680,
+          "stt": 5684,
           "page_han": 798,
           "page_viet": 798,
           "member": "kin",
@@ -1965,7 +1938,7 @@
           "dich_am": "Nhất chằm tuyền thanh thu bát phân"
         },
         {
-          "stt": 5681,
+          "stt": 5685,
           "page_han": 798,
           "page_viet": 798,
           "member": "kin",
@@ -1978,7 +1951,7 @@
           "dich_am": "Chỉ khủng thế gian vò thắng cảnh,"
         },
         {
-          "stt": 5721,
+          "stt": 5725,
           "page_han": 803,
           "page_viet": 804,
           "member": "kin",
@@ -1991,20 +1964,7 @@
           "dich_am": "Hóa tác cam làm mãn thế gian."
         },
         {
-          "stt": 5746,
-          "page_han": 808,
-          "page_viet": 809,
-          "member": "kin",
-          "work_id": 307,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 8,
-          "mismatches": 3,
-          "han": "音前究不",
-          "dich_am": "Cửu cảnh Uy Âm tiền. Bất trước văn"
-        },
-        {
-          "stt": 5796,
+          "stt": 5800,
           "page_han": 814,
           "page_viet": 814,
           "member": "kin",
@@ -2017,7 +1977,7 @@
           "dich_am": "Vô bệnh an dụng dược? Kim hữu và mỗ phạn,"
         },
         {
-          "stt": 5815,
+          "stt": 5819,
           "page_han": 822,
           "page_viet": 822,
           "member": "kin",
@@ -2030,20 +1990,7 @@
           "dich_am": "Trường giang như luyện thúy ảnh 2a không,"
         },
         {
-          "stt": 5833,
-          "page_han": 825,
-          "page_viet": 825,
-          "member": "kin",
-          "work_id": 315,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 14,
-          "mismatches": 2,
-          "han": "霜寒野寺",
-          "dich_am": "Tây phong xuy tận hắc điêu cầu Sương hàn dã tự chung sơ dạ."
-        },
-        {
-          "stt": 5936,
+          "stt": 5940,
           "page_han": 838,
           "page_viet": 841,
           "member": "kin",
@@ -2060,231 +2007,27 @@
       "type_b_leakages": [],
       "tiny_han_long_viet": [
         {
-          "stt": 3954,
-          "page_han": 483,
-          "page_viet": 483,
-          "member": "khanh",
-          "work_id": 179,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "胎在",
-          "dich_nghia": "Nhìn lại thấy ở phía trước.",
-          "dich_tho": "Ngắm, phía trước liên"
-        },
-        {
-          "stt": 3955,
-          "page_han": 483,
-          "page_viet": 483,
-          "member": "khanh",
-          "work_id": 179,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "之",
-          "dich_nghia": "Cái đó gọi là",
-          "dich_tho": "Cái này tên gọi, / Là Thượng sĩ Thiên."
-        },
-        {
-          "stt": 4091,
-          "page_han": 557,
-          "page_viet": 557,
-          "member": "khanh",
-          "work_id": 187,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "處",
-          "dich_nghia": "Kẻ học trò yếu đuổi không có ước vọng gì.",
-          "dich_tho": "Kể học trò xoàng không nguyện ước,"
-        },
-        {
-          "stt": 4144,
-          "page_han": 571,
-          "page_viet": 571,
-          "member": "khanh",
-          "work_id": 198,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "問",
-          "dich_nghia": "",
-          "dich_tho": "Lanh lẽo nội sàn ai đoái hỏi:"
-        },
-        {
-          "stt": 4212,
-          "page_han": 583,
-          "page_viet": 584,
-          "member": "khanh",
-          "work_id": 206,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "郎",
-          "dich_nghia": "Đề lại được tiết tháo trang nghĩa cùng trời đất,",
-          "dich_tho": "Lưu tiết nghĩa trung cùng vii tru,"
-        },
-        {
-          "stt": 4364,
-          "page_han": 609,
-          "page_viet": 609,
-          "member": "khanh",
-          "work_id": 217,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "清",
-          "dich_nghia": "Trong ao bến quán Tân-ancò năn, cỏ lác mọc.",
-          "dich_tho": "Ảo quán Tân-an cỏ lác xanh"
-        },
-        {
-          "stt": 4378,
-          "page_han": 611,
-          "page_viet": 611,
-          "member": "khanh",
-          "work_id": 219,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "結煙",
-          "dich_nghia": "Mây ngàn lẫn với khỏi lam chướng",
-          "dich_tho": "Khói độc lẫn.mây ngàn"
-        },
-        {
-          "stt": 4394,
-          "page_han": 614,
-          "page_viet": 614,
-          "member": "khanh",
-          "work_id": 221,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "紫",
-          "dich_nghia": "Cho nên giấc mộng về cử vương vấn mãi. Chim kêu khuất trong đám cây lồng khói,",
-          "dich_tho": "Mộng về vương vấn lòng. / Chim kêu, cây khói tòa,"
-        },
-        {
-          "stt": 4399,
-          "page_han": 614,
-          "page_viet": 614,
-          "member": "khanh",
-          "work_id": 221,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "紅",
-          "dich_nghia": "Lá đỏ rơi đầy thành ven sông.",
-          "dich_tho": "Lú đỏ ngập thành sông"
-        },
-        {
-          "stt": 4716,
+          "stt": 4720,
           "page_han": 652,
           "page_viet": 658,
           "member": "kin",
           "work_id": 233,
           "is_title": 0,
           "han_char_count": 2,
-          "han": "招香。",
+          "han": "拈香。",
           "dich_nghia": "Người bèn thắp hương khấn.",
           "dich_tho": ""
-        },
-        {
-          "stt": 5588,
-          "page_han": 779,
-          "page_viet": 779,
-          "member": "kin",
-          "work_id": 285,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "寒",
-          "dich_nghia": "Hình dung cốt cách chịu dựng được giá lạnh mùa đông",
-          "dich_tho": "Thân hình rắn rỏi quen sương tuyết,"
-        },
-        {
-          "stt": 5648,
-          "page_han": 790,
-          "page_viet": 791,
-          "member": "kin",
-          "work_id": 295,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "間間",
-          "dich_nghia": "ở trần gian mà nhàn hạ được nửa ngày.",
-          "dich_tho": "Nửa ngày mong được nhân công việc,"
-        },
-        {
-          "stt": 5649,
-          "page_han": 790,
-          "page_viet": 791,
-          "member": "kin",
-          "work_id": 295,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "攘得",
-          "dich_nghia": "Tbì cũng quý như đoạt được ngàn vàng",
-          "dich_tho": "Nghìn lạng văng kia khó sánh tày"
-        },
-        {
-          "stt": 5747,
-          "page_han": 808,
-          "page_viet": 809,
-          "member": "kin",
-          "work_id": 307,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "城相",
-          "dich_nghia": "Không bám vào văn tự.",
-          "dich_tho": "Chẳng nệ vào văn tự."
-        },
-        {
-          "stt": 5792,
-          "page_han": 814,
-          "page_viet": 814,
-          "member": "kin",
-          "work_id": 309,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "夜卧",
-          "dich_nghia": "Đêm nằm, ngày uống thuốc",
-          "dich_tho": "Đêm năm, / ngày uống thuốc"
-        },
-        {
-          "stt": 5832,
-          "page_han": 825,
-          "page_viet": 825,
-          "member": "kin",
-          "work_id": 315,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "貂",
-          "dich_nghia": "Gió tây thồi phai hết màu đen trên chiếc, áo cầu lông điêu.",
-          "dich_tho": "Dãi gió dầm mưa, áo cũ món"
-        },
-        {
-          "stt": 5879,
-          "page_han": 833,
-          "page_viet": 834,
-          "member": "kin",
-          "work_id": 320,
-          "is_title": 0,
-          "han_char_count": 1,
-          "han": "暫",
-          "dich_nghia": "Tạm dắt mấy người nha lại đến thăm chỗ ở của nhà sử",
-          "dich_tho": "Dắt bạn đồng liêu văn cửa không"
-        },
-        {
-          "stt": 5880,
-          "page_han": 833,
-          "page_viet": 833,
-          "member": "kin",
-          "work_id": 320,
-          "is_title": 0,
-          "han_char_count": 2,
-          "han": "碧溪",
-          "dich_nghia": "Suối biếc, tuyết sạch, âm trà thanh sảng,",
-          "dich_tho": "Suối biếc tuyệt trong trà vị đượm"
         }
       ],
       "page_boundary_issues": []
     }
   },
   "totals": {
-    "phonetic_drift_flags": 149,
+    "phonetic_drift_flags": 145,
     "phonetic_drift_runs_ge3": 0,
     "type_c_dumps": 0,
     "type_b_leakages": 0,
-    "tiny_han_long_viet": 19,
+    "tiny_han_long_viet": 2,
     "page_boundary_issues": 0
   }
 }

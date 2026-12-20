@@ -11,7 +11,7 @@ Produces:
 - `docs/CHANGELOG_STT.xlsx`
 - `docs/SAN_LUONG_THANH_VIEN.xlsx`
 - `docs/notes.xlsx`
-- `docs/Doi_chieu_tung_dong.xlsx` (when `/tmp/instructor_feedback.xlsx` is available)
+- `docs/DOI_CHIEU_TUNG_DONG.xlsx` (when `/tmp/instructor_feedback.xlsx` is available)
 - `docs/MAU_48H_VPO_03_7242_7253.md`
 """
 
@@ -253,7 +253,7 @@ def export_doi_chieu_xlsx(
     workspace_root: Path = ROOT_DIR,
     feedback_xlsx: Path = Path("/tmp/instructor_feedback.xlsx"),
 ) -> Path | None:
-    existing_dc = workspace_root / "docs" / "Doi_chieu_tung_dong.xlsx"
+    existing_dc = workspace_root / "docs" / "DOI_CHIEU_TUNG_DONG.xlsx"
     if feedback_xlsx.is_file():
         src_xlsx = feedback_xlsx
         sheet_target_name = "Đối chiếu từng dòng"
@@ -456,7 +456,7 @@ def export_doi_chieu_xlsx(
         "Phản hồi nhóm",
         "Trang sau sửa",
     )
-    out_path = workspace_root / "docs" / "Doi_chieu_tung_dong.xlsx"
+    out_path = workspace_root / "docs" / "DOI_CHIEU_TUNG_DONG.xlsx"
     export_xlsx_zero_dep(
         out_rows,
         str(out_path),

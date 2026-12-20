@@ -493,18 +493,18 @@ class TestCV04PipelineSuite(unittest.TestCase):
             "CHANGELOG_STT.xlsx",
             "SAN_LUONG_THANH_VIEN.xlsx",
             "notes.xlsx",
-            "Doi_chieu_tung_dong.xlsx",
+            "DOI_CHIEU_TUNG_DONG.xlsx",
         ):
             p = docs_dir / fname
             self.assertTrue(p.is_file(), fname)
             rows = read_xlsx_zero_dep(str(p), sheet_name="DONG_HANG", include_header=True)
             self.assertGreater(len(rows), 1, fname)
 
-        # Full 12-column check on Doi_chieu_tung_dong.xlsx
+        # Full 12-column check on DOI_CHIEU_TUNG_DONG.xlsx
         ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
         m_t = f"{{{ns['m']}}}t"
         r_id = f"{{{ns['r']}}}id"
-        with zipfile.ZipFile(docs_dir / "Doi_chieu_tung_dong.xlsx") as z:
+        with zipfile.ZipFile(docs_dir / "DOI_CHIEU_TUNG_DONG.xlsx") as z:
             ss = []
             if "xl/sharedStrings.xml" in z.namelist():
                 ss = [
