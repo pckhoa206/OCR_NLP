@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 33,
-  "num_error_pairs": 33,
-  "clean_pairs": 2221,
+  "error_pairs": 32,
+  "num_error_pairs": 32,
+  "clean_pairs": 2222,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.014641,
-  "heuristic_flag_rate": 0.014641,
+  "error_rate": 0.014197,
+  "heuristic_flag_rate": 0.014197,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -22,7 +22,7 @@
     "ADDITION": 2,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
-    "NUMBER_MISMATCH": 1
+    "NUMBER_MISMATCH": 0
   },
   "error_breakdown": {
     "MISSING": 0,
@@ -30,14 +30,14 @@
     "ADDITION": 2,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
-    "NUMBER_MISMATCH": 1
+    "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
   "omission_count": 30,
   "addition_count": 2,
   "format_error_count": 0,
   "leftover_marker_count": 0,
-  "number_mismatch_count": 1,
+  "number_mismatch_count": 0,
   "issues": [
     {
       "row_index": 12,
@@ -116,7 +116,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "翠竹影滄波不聞難犬見桑麻",
+      "han": "翠竹影滄波不聞雞犬見桑麻",
       "viet": "Tre biếc soi bóng xuống làn sóng xanh"
     },
     {
@@ -182,14 +182,6 @@
       "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
       "han": "冬夜長，冬雪冷。",
       "viet": "Tuyết đông lạnh."
-    },
-    {
-      "row_index": 1276,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['七'] not reflected in Việt translation.",
-      "han": "七感集歌（柳梢青）",
-      "viet": "THÁT CẢM TẬP CA (Điệu liễu sao thanh)"
     },
     {
       "row_index": 1288,
@@ -383,7 +375,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "翠竹影滄波不聞難犬見桑麻",
+      "han": "翠竹影滄波不聞雞犬見桑麻",
       "viet": "Tre biếc soi bóng xuống làn sóng xanh"
     },
     {
@@ -449,14 +441,6 @@
       "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
       "han": "冬夜長，冬雪冷。",
       "viet": "Tuyết đông lạnh."
-    },
-    {
-      "row_index": 1276,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['七'] not reflected in Việt translation.",
-      "han": "七感集歌（柳梢青）",
-      "viet": "THÁT CẢM TẬP CA (Điệu liễu sao thanh)"
     },
     {
       "row_index": 1288,
@@ -763,10 +747,9 @@
     "print_review_net_rows": 80
   },
   "phonetic_review": {
-    "body_candidate_count": 36,
+    "body_candidate_count": 33,
     "tsv_lines": [
       82,
-      569,
       571,
       609,
       637,
@@ -783,13 +766,11 @@
       1303,
       1307,
       1316,
-      1501,
       1521,
       1531,
       1586,
       1595,
       1615,
-      1616,
       1641,
       1718,
       1754,
@@ -2783,7 +2764,6 @@
       168,
       187,
       393,
-      569,
       571,
       609,
       610,
@@ -2805,13 +2785,11 @@
       1303,
       1307,
       1316,
-      1501,
       1521,
       1531,
       1586,
       1595,
       1615,
-      1616,
       1641,
       1692,
       1698,

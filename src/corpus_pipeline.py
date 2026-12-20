@@ -1719,6 +1719,27 @@ def _write_book_deliverables(
     }
 
 
+def apply_cell_corrections(
+    pairs: List[Tuple[str, ...]], corrections: Sequence[Dict[str, Any]]
+) -> List[Tuple[str, ...]]:
+    """Apply Round-4 cell corrections `{stt, col, old, new}` (STT is 1-based, titles included).
+
+    A correction is applied only when the cell still holds `old` exactly, so entries
+    written against an earlier alignment never touch a different row.
+    """
+    rows = [list(row) for row in pairs]
+    skipped = 0
+    for fix in corrections:
+        idx, col = int(fix["stt"]) - 1, int(fix["col"])
+        if 0 <= idx < len(rows) and col < len(rows[idx]) and rows[idx][col] == fix["old"]:
+            rows[idx][col] = fix["new"]
+        else:
+            skipped += 1
+    if skipped:
+        print(f"[ocr_corrections] skipped {skipped} stale correction(s)")
+    return [tuple(row) for row in rows]
+
+
 def run_corpus_from_ocr(
     workspace_root: Path,
     ocr_root: Optional[Path] = None,
@@ -1745,6 +1766,12 @@ def run_corpus_from_ocr(
         json.loads((manifest_path.parent / realign_review_file).read_text(encoding="utf-8"))
         if realign_review_file and not pilot_only
         and (manifest_path.parent / realign_review_file).is_file() else {}
+    )
+    ocr_corrections_file = manifest.get("ocr_corrections_file")
+    ocr_corrections_by_book = (
+        json.loads((manifest_path.parent / ocr_corrections_file).read_text(encoding="utf-8"))
+        if ocr_corrections_file and not pilot_only
+        and (manifest_path.parent / ocr_corrections_file).is_file() else {}
     )
     polish_review_file = manifest.get("polish_review_file")
     polish_reviews_by_book = (
@@ -1858,6 +1885,11 @@ def run_corpus_from_ocr(
                 pairs, title_indices, polish_reviews, reviewed_body_indices=reviewed_body_indices
             )
             print_reviews = [*print_reviews, *polish_reviews]
+        # Round 4: cell-level OCR corrections (Han / Dich am typos checked against
+        # the Sino-Vietnamese reading and the scans). Each entry names the row (STT),
+        # the column and the exact old cell text, so a stale entry is skipped.
+        if not is_mock_run:
+            pairs = apply_cell_corrections(pairs, ocr_corrections_by_book.get(book_key, []))
 
         book_summary = _write_book_deliverables(
             book_key=book_key,

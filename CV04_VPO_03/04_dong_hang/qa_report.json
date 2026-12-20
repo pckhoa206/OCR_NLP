@@ -2,12 +2,12 @@
   "total_pairs": 6057,
   "valid_pairs": 6057,
   "valid_checked_pairs": 6057,
-  "error_pairs": 80,
-  "num_error_pairs": 80,
-  "clean_pairs": 5977,
+  "error_pairs": 43,
+  "num_error_pairs": 43,
+  "clean_pairs": 6014,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.013208,
-  "heuristic_flag_rate": 0.013208,
+  "error_rate": 0.007099,
+  "heuristic_flag_rate": 0.007099,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,26 +18,26 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 47,
+    "OMISSION": 37,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
-    "NUMBER_MISMATCH": 33
+    "NUMBER_MISMATCH": 6
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 47,
+    "OMISSION": 37,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
-    "NUMBER_MISMATCH": 33
+    "NUMBER_MISMATCH": 6
   },
   "missing_count": 0,
-  "omission_count": 47,
+  "omission_count": 37,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
-  "number_mismatch_count": 33,
+  "number_mismatch_count": 6,
   "issues": [
     {
       "row_index": 72,
@@ -100,40 +100,16 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "遞相食敢那特追悔。",
+      "han": "遞相食敢那時追悔。",
       "viet": "cần xê làm nhan."
     },
     {
-      "row_index": 646,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "萬善從生。戒如良醫能療眾病。",
-      "viet": "mọi điều thiện từ đó sinh ra Giới như thày thuốc giỏi chữa được các bệnh"
-    },
-    {
-      "row_index": 770,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "且禪有四種。",
-      "viet": "Và lại thiên có hón loại."
-    },
-    {
-      "row_index": 829,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
-      "han": "裘彼家財逞六根之貧欲。",
-      "viet": "mất sản nghiệp kia, buông lòng sản căn tham đức"
-    },
-    {
-      "row_index": 1030,
+      "row_index": 582,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公頌",
-      "viet": "Tung"
+      "reason": "Length ratio 0.39 < 0.7 (7 Viet words / 18 Han chars).",
+      "han": "誰教一物尚存。佛亦非心亦非。真也入假也入。",
+      "viet": "thi khiến sao một vài văn còn,"
     },
     {
       "row_index": 1059,
@@ -152,76 +128,12 @@
       "viet": "Buồi tối mải bui trên yến tiệc,"
     },
     {
-      "row_index": 1100,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
-      "han": "文殊見女子近佛坐三昧。",
-      "viet": "Văn Thu Bo-tát thấy người còn gái ngồi hến cạnh Phật nhập đính."
-    },
-    {
-      "row_index": 1113,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng:"
-    },
-    {
-      "row_index": 1135,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公顷",
-      "viet": "Tung:"
-    },
-    {
-      "row_index": 1167,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng"
-    },
-    {
-      "row_index": 1168,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "萬籟聲沉斗柄移",
-      "viet": "Sáo trời lặng liếng, đời sao đầu,"
-    },
-    {
-      "row_index": 1173,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['八'] not reflected in Việt translation.",
-      "han": "臨濟出世後。唯以棒喝示徒。元見僧八門便喝。",
-      "viet": "Lâm Tế xuất thế, chỉ dùng phương pháp đánh gây và quát tháo đề"
-    },
-    {
       "row_index": 1202,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
-      "han": "如何无位真人。濟云。乾屎橛。",
+      "han": "如何無位真人。濟云。乾屎橛。",
       "viet": "Thế nào, là vò vị chân nhân"
-    },
-    {
-      "row_index": 1226,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng:"
-    },
-    {
-      "row_index": 1236,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng:"
     },
     {
       "row_index": 1264,
@@ -230,30 +142,6 @@
       "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
       "han": "不唤作竹篦卽",
       "viet": "không gọi là."
-    },
-    {
-      "row_index": 1267,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公貢",
-      "viet": "Tụng:"
-    },
-    {
-      "row_index": 1285,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng"
-    },
-    {
-      "row_index": 1291,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['九'] not reflected in Việt translation.",
-      "han": "無業國師云若一毫頭九聖念未盡未免入驢胎。",
-      "viet": "Quốc sư Vô nghiệp nói rằng: Nếu, ý niệm phân biệt phàm và thành chỉ còn mảy lông thỏi thì chưa tránh khỏi đi vào thai lửa,"
     },
     {
       "row_index": 1292,
@@ -270,38 +158,6 @@
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "患盲者。",
       "viet": "Người mù"
-    },
-    {
-      "row_index": 1355,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公頌",
-      "viet": "Tung:"
-    },
-    {
-      "row_index": 1359,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "猶在途中萬里程",
-      "viet": "Van dặm đường xã, mới nừa với"
-    },
-    {
-      "row_index": 1403,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "心頭萬慮沒紜紛",
-      "viet": "Trong lâm tan hết mọi phân vân"
-    },
-    {
-      "row_index": 1423,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公頃",
-      "viet": "Tụng:"
     },
     {
       "row_index": 1468,
@@ -324,7 +180,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "自從无始無量劫来。",
+      "han": "自從無始無量劫來。",
       "viet": "từ muôn kiếp ([] tới nay,"
     },
     {
@@ -332,7 +188,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
-      "han": "予持瞥眼妄金。",
+      "han": "爭持瞥眼妄生。",
       "viet": "Mắt ngó dông dài:"
     },
     {
@@ -348,7 +204,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "茲因識悔之儀飄效獻焚之禮。",
+      "han": "茲因懺悔之儀輒效獻焚之禮。",
       "viet": "Vì phép sám hói, làm lễ dâng hương"
     },
     {
@@ -368,14 +224,6 @@
       "viet": "bọn chúng:"
     },
     {
-      "row_index": 2014,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
-      "han": "罵詈三寶，",
-      "viet": "Chửi mắng tạm bảo,"
-    },
-    {
       "row_index": 2208,
       "category": "OMISSION",
       "severity": "warning",
@@ -384,19 +232,11 @@
       "viet": "Hương này,"
     },
     {
-      "row_index": 2228,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['八'] not reflected in Việt translation.",
-      "han": "淡蟾半八碧山頭",
-      "viet": "Anh trăng nhại ngậm nửa vành non biếc,"
-    },
-    {
       "row_index": 2250,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "自從无始无量劫来。",
+      "han": "自從無始無量劫來。",
       "viet": "từ bao kiếp tới nay,"
     },
     {
@@ -408,14 +248,6 @@
       "viet": "Hai nguyền tạng thức dứt mọi vấn vương."
     },
     {
-      "row_index": 2391,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "萬鴻山得榮藤",
-      "viet": "Tình cờ hướng về làng xóm của Quy Sơn mà tìm được mái nhà;"
-    },
-    {
       "row_index": 2577,
       "category": "OMISSION",
       "severity": "warning",
@@ -424,28 +256,12 @@
       "viet": "CHIẾC GẬY"
     },
     {
-      "row_index": 2856,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "出公",
-      "viet": "Hét"
-    },
-    {
       "row_index": 3055,
       "category": "NUMBER_MISMATCH",
       "severity": "warning",
       "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
       "han": "飾六·",
       "viet": "Sư nói:"
-    },
-    {
-      "row_index": 3144,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "上綠生萬慮憂",
-      "viet": "Lòng càng thêm này van lo ân"
     },
     {
       "row_index": 3351,
@@ -476,14 +292,14 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
-      "han": "继於父。",
+      "han": "継於父。",
       "viet": "đời cha"
     },
     {
       "row_index": 4317,
       "category": "NUMBER_MISMATCH",
       "severity": "warning",
-      "reason": "Hán number(s) ['三', '四'] not reflected in Việt translation.",
+      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
       "han": "三吉五四。",
       "viet": "lia cái và năm hung..."
     },
@@ -496,84 +312,12 @@
       "viet": "bèn đem bia cũ khắc lại, ngõ hầu việc phụng sự được có nơi chốn vậy."
     },
     {
-      "row_index": 4714,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['九'] not reflected in Việt translation.",
-      "han": "竹林大尊者於丙午年閏正月九日。就麒麟院。",
-      "viet": "THUYẾT PHÁP Ngày mồng chin thắng Giêng nhuận năm Binh ngọ (1306) Trục lâm đại tôn giá tới viện kỳ-làn"
-    },
-    {
       "row_index": 4805,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
       "han": "奈何喫粥喫齋。",
       "viet": "Cờ sao ăn chảo,"
-    },
-    {
-      "row_index": 4907,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "熱瞒四眾。",
-      "viet": "làm nóng bừng mặt và tối mắt muôn loài"
-    },
-    {
-      "row_index": 4925,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['九'] not reflected in Việt translation.",
-      "han": "一九夫。二外道。",
-      "viet": "thứ nhất là phàm phu, thử nhì là ngoại đạo:"
-    },
-    {
-      "row_index": 4993,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "師有四正。",
-      "viet": "Về sư có hốn chính:"
-    },
-    {
-      "row_index": 4999,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "三無益相諫。四有難相扶。",
-      "viet": "ha là khuyên can điều vò ích và bồn là giúp nhau trong khó khăn hoạn nạn."
-    },
-    {
-      "row_index": 5011,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "境具四縁。",
-      "viet": "Cánh phải đủ bồn duyên:"
-    },
-    {
-      "row_index": 5035,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "四同事恶友。",
-      "viet": "bón là cùng hùa theo bẹn xấu"
-    },
-    {
-      "row_index": 5046,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "四同事善友。",
-      "viet": "bồn, bạn tốt cùng làm việc với nhau"
-    },
-    {
-      "row_index": 5062,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "流芳四七。",
-      "viet": "chính là người đề tiếng thơm trong số hai mươi tám tổ Tây phương"
     },
     {
       "row_index": 5228,
@@ -608,46 +352,6 @@
       "viet": "Tai đâu đất: hiềm, cổi mình đirc. cao."
     },
     {
-      "row_index": 5433,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['千'] not reflected in Việt translation.",
-      "han": "僧德文夢千餘人集山巔其中三貴相貌殊異語眾曰。",
-      "viet": "sứ Đức Văn đêm chiêm bao thấy hơn một nghĩn người tụ họp ở dinh núi trong đô có ba vị qui nhân trứng mạo khác thường, bảo với."
-    },
-    {
-      "row_index": 5441,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "塔成四層。夜放光明。",
-      "viet": "Tháp xây bón tầng, đèm tòa hào quang,"
-    },
-    {
-      "row_index": 5446,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "昔阿育王役鬼神造八萬四千塔貼禮者如親見佛杖頭刻塔亦弭妖氛。",
-      "viet": "xưa vua A Dục sai quỷ thần xây hồn vạn tám nghìn ngòi tháp người đến chiên ngường cũng bái đều nhữ chính mất được trong thấy Phật. Hình tháp khắc ở đầu gây cũng có thể trừ được yêu khí:"
-    },
-    {
-      "row_index": 5686,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['八'] not reflected in Việt translation.",
-      "han": "八鍊得心如失",
-      "viet": "Ông già này luyên được lòng như sắt thép."
-    },
-    {
-      "row_index": 5759,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
-      "han": "六與七",
-      "viet": "Tám lỗ với bảy chỗ thủng."
-    },
-    {
       "row_index": 5906,
       "category": "NUMBER_MISMATCH",
       "severity": "warning",
@@ -660,7 +364,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "迫出塵之仙骨。凛辟穀之癯顏。",
+      "han": "迥出塵之仙骨。凛辟穀之癯顏。",
       "viet": "Tiên phong đạo cốt: khác xa trần gian"
     },
     {
@@ -743,40 +447,16 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "遞相食敢那特追悔。",
+      "han": "遞相食敢那時追悔。",
       "viet": "cần xê làm nhan."
     },
     {
-      "row_index": 646,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "萬善從生。戒如良醫能療眾病。",
-      "viet": "mọi điều thiện từ đó sinh ra Giới như thày thuốc giỏi chữa được các bệnh"
-    },
-    {
-      "row_index": 770,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "且禪有四種。",
-      "viet": "Và lại thiên có hón loại."
-    },
-    {
-      "row_index": 829,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
-      "han": "裘彼家財逞六根之貧欲。",
-      "viet": "mất sản nghiệp kia, buông lòng sản căn tham đức"
-    },
-    {
-      "row_index": 1030,
+      "row_index": 582,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公頌",
-      "viet": "Tung"
+      "reason": "Length ratio 0.39 < 0.7 (7 Viet words / 18 Han chars).",
+      "han": "誰教一物尚存。佛亦非心亦非。真也入假也入。",
+      "viet": "thi khiến sao một vài văn còn,"
     },
     {
       "row_index": 1059,
@@ -795,76 +475,12 @@
       "viet": "Buồi tối mải bui trên yến tiệc,"
     },
     {
-      "row_index": 1100,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
-      "han": "文殊見女子近佛坐三昧。",
-      "viet": "Văn Thu Bo-tát thấy người còn gái ngồi hến cạnh Phật nhập đính."
-    },
-    {
-      "row_index": 1113,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng:"
-    },
-    {
-      "row_index": 1135,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公顷",
-      "viet": "Tung:"
-    },
-    {
-      "row_index": 1167,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng"
-    },
-    {
-      "row_index": 1168,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "萬籟聲沉斗柄移",
-      "viet": "Sáo trời lặng liếng, đời sao đầu,"
-    },
-    {
-      "row_index": 1173,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['八'] not reflected in Việt translation.",
-      "han": "臨濟出世後。唯以棒喝示徒。元見僧八門便喝。",
-      "viet": "Lâm Tế xuất thế, chỉ dùng phương pháp đánh gây và quát tháo đề"
-    },
-    {
       "row_index": 1202,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
-      "han": "如何无位真人。濟云。乾屎橛。",
+      "han": "如何無位真人。濟云。乾屎橛。",
       "viet": "Thế nào, là vò vị chân nhân"
-    },
-    {
-      "row_index": 1226,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng:"
-    },
-    {
-      "row_index": 1236,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng:"
     },
     {
       "row_index": 1264,
@@ -873,30 +489,6 @@
       "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
       "han": "不唤作竹篦卽",
       "viet": "không gọi là."
-    },
-    {
-      "row_index": 1267,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公貢",
-      "viet": "Tụng:"
-    },
-    {
-      "row_index": 1285,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公颂",
-      "viet": "Tụng"
-    },
-    {
-      "row_index": 1291,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['九'] not reflected in Việt translation.",
-      "han": "無業國師云若一毫頭九聖念未盡未免入驢胎。",
-      "viet": "Quốc sư Vô nghiệp nói rằng: Nếu, ý niệm phân biệt phàm và thành chỉ còn mảy lông thỏi thì chưa tránh khỏi đi vào thai lửa,"
     },
     {
       "row_index": 1292,
@@ -913,38 +505,6 @@
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "患盲者。",
       "viet": "Người mù"
-    },
-    {
-      "row_index": 1355,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公頌",
-      "viet": "Tung:"
-    },
-    {
-      "row_index": 1359,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "猶在途中萬里程",
-      "viet": "Van dặm đường xã, mới nừa với"
-    },
-    {
-      "row_index": 1403,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "心頭萬慮沒紜紛",
-      "viet": "Trong lâm tan hết mọi phân vân"
-    },
-    {
-      "row_index": 1423,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "公頃",
-      "viet": "Tụng:"
     },
     {
       "row_index": 1468,
@@ -967,7 +527,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "自從无始無量劫来。",
+      "han": "自從無始無量劫來。",
       "viet": "từ muôn kiếp ([] tới nay,"
     },
     {
@@ -975,7 +535,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
-      "han": "予持瞥眼妄金。",
+      "han": "爭持瞥眼妄生。",
       "viet": "Mắt ngó dông dài:"
     },
     {
@@ -991,7 +551,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "茲因識悔之儀飄效獻焚之禮。",
+      "han": "茲因懺悔之儀輒效獻焚之禮。",
       "viet": "Vì phép sám hói, làm lễ dâng hương"
     },
     {
@@ -1011,14 +571,6 @@
       "viet": "bọn chúng:"
     },
     {
-      "row_index": 2014,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
-      "han": "罵詈三寶，",
-      "viet": "Chửi mắng tạm bảo,"
-    },
-    {
       "row_index": 2208,
       "category": "OMISSION",
       "severity": "warning",
@@ -1027,19 +579,11 @@
       "viet": "Hương này,"
     },
     {
-      "row_index": 2228,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['八'] not reflected in Việt translation.",
-      "han": "淡蟾半八碧山頭",
-      "viet": "Anh trăng nhại ngậm nửa vành non biếc,"
-    },
-    {
       "row_index": 2250,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "自從无始无量劫来。",
+      "han": "自從無始無量劫來。",
       "viet": "từ bao kiếp tới nay,"
     },
     {
@@ -1051,14 +595,6 @@
       "viet": "Hai nguyền tạng thức dứt mọi vấn vương."
     },
     {
-      "row_index": 2391,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "萬鴻山得榮藤",
-      "viet": "Tình cờ hướng về làng xóm của Quy Sơn mà tìm được mái nhà;"
-    },
-    {
       "row_index": 2577,
       "category": "OMISSION",
       "severity": "warning",
@@ -1067,28 +603,12 @@
       "viet": "CHIẾC GẬY"
     },
     {
-      "row_index": 2856,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (1 Viet words / 2 Han chars).",
-      "han": "出公",
-      "viet": "Hét"
-    },
-    {
       "row_index": 3055,
       "category": "NUMBER_MISMATCH",
       "severity": "warning",
       "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
       "han": "飾六·",
       "viet": "Sư nói:"
-    },
-    {
-      "row_index": 3144,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "上綠生萬慮憂",
-      "viet": "Lòng càng thêm này van lo ân"
     },
     {
       "row_index": 3351,
@@ -1119,14 +639,14 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
-      "han": "继於父。",
+      "han": "継於父。",
       "viet": "đời cha"
     },
     {
       "row_index": 4317,
       "category": "NUMBER_MISMATCH",
       "severity": "warning",
-      "reason": "Hán number(s) ['三', '四'] not reflected in Việt translation.",
+      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
       "han": "三吉五四。",
       "viet": "lia cái và năm hung..."
     },
@@ -1139,84 +659,12 @@
       "viet": "bèn đem bia cũ khắc lại, ngõ hầu việc phụng sự được có nơi chốn vậy."
     },
     {
-      "row_index": 4714,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['九'] not reflected in Việt translation.",
-      "han": "竹林大尊者於丙午年閏正月九日。就麒麟院。",
-      "viet": "THUYẾT PHÁP Ngày mồng chin thắng Giêng nhuận năm Binh ngọ (1306) Trục lâm đại tôn giá tới viện kỳ-làn"
-    },
-    {
       "row_index": 4805,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
       "han": "奈何喫粥喫齋。",
       "viet": "Cờ sao ăn chảo,"
-    },
-    {
-      "row_index": 4907,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "熱瞒四眾。",
-      "viet": "làm nóng bừng mặt và tối mắt muôn loài"
-    },
-    {
-      "row_index": 4925,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['九'] not reflected in Việt translation.",
-      "han": "一九夫。二外道。",
-      "viet": "thứ nhất là phàm phu, thử nhì là ngoại đạo:"
-    },
-    {
-      "row_index": 4993,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "師有四正。",
-      "viet": "Về sư có hốn chính:"
-    },
-    {
-      "row_index": 4999,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "三無益相諫。四有難相扶。",
-      "viet": "ha là khuyên can điều vò ích và bồn là giúp nhau trong khó khăn hoạn nạn."
-    },
-    {
-      "row_index": 5011,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "境具四縁。",
-      "viet": "Cánh phải đủ bồn duyên:"
-    },
-    {
-      "row_index": 5035,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "四同事恶友。",
-      "viet": "bón là cùng hùa theo bẹn xấu"
-    },
-    {
-      "row_index": 5046,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "四同事善友。",
-      "viet": "bồn, bạn tốt cùng làm việc với nhau"
-    },
-    {
-      "row_index": 5062,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "流芳四七。",
-      "viet": "chính là người đề tiếng thơm trong số hai mươi tám tổ Tây phương"
     },
     {
       "row_index": 5228,
@@ -1251,46 +699,6 @@
       "viet": "Tai đâu đất: hiềm, cổi mình đirc. cao."
     },
     {
-      "row_index": 5433,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['千'] not reflected in Việt translation.",
-      "han": "僧德文夢千餘人集山巔其中三貴相貌殊異語眾曰。",
-      "viet": "sứ Đức Văn đêm chiêm bao thấy hơn một nghĩn người tụ họp ở dinh núi trong đô có ba vị qui nhân trứng mạo khác thường, bảo với."
-    },
-    {
-      "row_index": 5441,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "塔成四層。夜放光明。",
-      "viet": "Tháp xây bón tầng, đèm tòa hào quang,"
-    },
-    {
-      "row_index": 5446,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "昔阿育王役鬼神造八萬四千塔貼禮者如親見佛杖頭刻塔亦弭妖氛。",
-      "viet": "xưa vua A Dục sai quỷ thần xây hồn vạn tám nghìn ngòi tháp người đến chiên ngường cũng bái đều nhữ chính mất được trong thấy Phật. Hình tháp khắc ở đầu gây cũng có thể trừ được yêu khí:"
-    },
-    {
-      "row_index": 5686,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['八'] not reflected in Việt translation.",
-      "han": "八鍊得心如失",
-      "viet": "Ông già này luyên được lòng như sắt thép."
-    },
-    {
-      "row_index": 5759,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
-      "han": "六與七",
-      "viet": "Tám lỗ với bảy chỗ thủng."
-    },
-    {
       "row_index": 5906,
       "category": "NUMBER_MISMATCH",
       "severity": "warning",
@@ -1303,7 +711,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "迫出塵之仙骨。凛辟穀之癯顏。",
+      "han": "迥出塵之仙骨。凛辟穀之癯顏。",
       "viet": "Tiên phong đạo cốt: khác xa trần gian"
     },
     {
@@ -1658,103 +1066,29 @@
     "body_rows": 5728,
     "body_rows_without_structural_errors": 5728,
     "body_rows_with_translation": 5728,
-    "body_rows_flagged_by_qa": 77,
-    "body_qa_flag_rate": 0.013443,
+    "body_rows_flagged_by_qa": 40,
+    "body_qa_flag_rate": 0.006983,
     "print_review_spans": 374,
     "print_review_rows": 4771,
     "print_review_net_rows": 877
   },
   "phonetic_review": {
-    "body_candidate_count": 88,
+    "body_candidate_count": 14,
     "tsv_lines": [
-      14,
-      16,
-      20,
-      37,
-      41,
-      45,
-      50,
-      51,
-      57,
-      87,
-      151,
-      212,
-      479,
-      728,
       730,
-      762,
-      811,
-      853,
-      873,
-      933,
-      934,
-      1082,
-      1115,
-      1124,
-      1138,
       1203,
       1267,
-      1330,
-      1384,
-      1426,
-      1481,
-      1488,
-      1526,
-      1575,
-      1586,
-      1588,
-      1590,
-      1623,
-      1736,
-      1783,
-      1816,
-      2080,
-      2246,
       2324,
-      2359,
-      2361,
-      2363,
-      2377,
-      2505,
-      2507,
-      2821,
-      2847,
       3059,
-      3070,
-      3086,
-      3096,
-      3100,
-      3145,
       3194,
-      3219,
       3549,
-      3555,
-      3615,
-      3724,
-      3764,
-      3776,
       4096,
       4350,
       4376,
-      4603,
-      4963,
-      4986,
-      4994,
-      5114,
       5253,
-      5288,
-      5326,
-      5423,
-      5459,
       5490,
-      5494,
       5557,
-      5684,
-      5685,
-      5725,
-      5800,
-      5819,
-      5940
+      5819
     ]
   },
   "source_review": {
@@ -6534,118 +5868,38 @@
     ],
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [
-      14,
-      16,
-      20,
-      37,
-      41,
-      45,
-      50,
-      51,
-      57,
       73,
-      87,
       89,
       100,
       105,
       141,
-      151,
       187,
-      212,
       259,
       461,
-      479,
-      647,
-      728,
+      583,
       730,
-      762,
-      771,
-      811,
-      830,
-      853,
-      873,
-      933,
-      934,
-      1031,
       1060,
-      1082,
       1089,
-      1101,
-      1114,
-      1115,
-      1124,
-      1136,
-      1138,
-      1168,
-      1169,
-      1174,
       1203,
-      1227,
-      1237,
       1265,
       1267,
-      1268,
-      1286,
-      1292,
       1293,
       1305,
-      1330,
-      1356,
-      1360,
-      1384,
-      1404,
-      1424,
-      1426,
       1469,
-      1481,
-      1488,
-      1526,
-      1575,
-      1586,
-      1588,
-      1590,
       1622,
       1623,
       1635,
       1707,
       1717,
-      1736,
-      1783,
-      1816,
       1938,
       1982,
-      2015,
-      2080,
       2209,
-      2229,
-      2246,
       2251,
       2324,
-      2359,
-      2361,
-      2363,
-      2377,
-      2392,
-      2505,
-      2507,
-      2821,
-      2847,
-      2857,
       3056,
       3059,
-      3070,
-      3086,
-      3096,
-      3100,
-      3145,
       3194,
-      3219,
       3549,
-      3555,
-      3615,
-      3724,
-      3764,
-      3776,
       3779,
       3794,
       4035,
@@ -6653,44 +5907,16 @@
       4318,
       4350,
       4376,
-      4603,
       4631,
-      4715,
       4806,
-      4908,
-      4926,
-      4963,
-      4986,
-      4994,
-      5000,
-      5012,
-      5036,
-      5047,
-      5063,
-      5114,
       5229,
       5253,
-      5288,
-      5326,
       5375,
       5376,
-      5423,
-      5434,
-      5442,
-      5447,
-      5459,
       5490,
-      5494,
       5557,
-      5684,
-      5685,
-      5687,
-      5725,
-      5760,
-      5800,
       5819,
       5907,
-      5940,
       5993,
       6045,
       6046

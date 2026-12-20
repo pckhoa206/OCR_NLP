@@ -2,12 +2,12 @@
   "total_pairs": 1177,
   "valid_pairs": 1177,
   "valid_checked_pairs": 1177,
-  "error_pairs": 24,
-  "num_error_pairs": 24,
-  "clean_pairs": 1153,
+  "error_pairs": 23,
+  "num_error_pairs": 23,
+  "clean_pairs": 1154,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.020391,
-  "heuristic_flag_rate": 0.020391,
+  "error_rate": 0.019541,
+  "heuristic_flag_rate": 0.019541,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 24,
+    "OMISSION": 23,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 24,
+    "OMISSION": 23,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 24,
+  "omission_count": 23,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -100,7 +100,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
-      "han": "盤盤為，留困馬",
+      "han": "盤盤焉，囷囷焉",
       "viet": "Quanh co, khuất khúc,"
     },
     {
@@ -118,14 +118,6 @@
       "reason": "Length ratio 0.50 < 0.7 (6 Viet words / 12 Han chars).",
       "han": "涓涓嫦娥月，三五二八盈又缺。",
       "viet": "Trăng mờ còn lúc tỏ ra,"
-    },
-    {
-      "row_index": 527,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.54 < 0.7 (7 Viet words / 13 Han chars).",
-      "han": "予〇悲之〇耳〇日若毒之〇子",
-      "viet": "Ta thương tình mới hỏi: nghề này"
     },
     {
       "row_index": 569,
@@ -295,7 +287,7 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
-      "han": "盤盤為，留困馬",
+      "han": "盤盤焉，囷囷焉",
       "viet": "Quanh co, khuất khúc,"
     },
     {
@@ -313,14 +305,6 @@
       "reason": "Length ratio 0.50 < 0.7 (6 Viet words / 12 Han chars).",
       "han": "涓涓嫦娥月，三五二八盈又缺。",
       "viet": "Trăng mờ còn lúc tỏ ra,"
-    },
-    {
-      "row_index": 527,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.54 < 0.7 (7 Viet words / 13 Han chars).",
-      "han": "予〇悲之〇耳〇日若毒之〇子",
-      "viet": "Ta thương tình mới hỏi: nghề này"
     },
     {
       "row_index": 569,
@@ -458,37 +442,15 @@
     "body_rows": 1152,
     "body_rows_without_structural_errors": 1152,
     "body_rows_with_translation": 1152,
-    "body_rows_flagged_by_qa": 23,
-    "body_qa_flag_rate": 0.019965,
+    "body_rows_flagged_by_qa": 22,
+    "body_qa_flag_rate": 0.019097,
     "print_review_spans": 105,
     "print_review_rows": 648,
     "print_review_net_rows": -82
   },
   "phonetic_review": {
-    "body_candidate_count": 21,
-    "tsv_lines": [
-      20,
-      28,
-      269,
-      317,
-      320,
-      333,
-      368,
-      404,
-      431,
-      453,
-      457,
-      459,
-      464,
-      467,
-      512,
-      529,
-      542,
-      643,
-      665,
-      726,
-      1148
-    ]
+    "body_candidate_count": 0,
+    "tsv_lines": []
   },
   "source_review": {
     "status": "partial",
@@ -1144,33 +1106,15 @@
     ],
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [
-      20,
       26,
-      28,
       53,
       140,
       156,
       163,
       208,
       233,
-      269,
-      317,
-      320,
-      333,
       364,
-      368,
-      404,
-      431,
-      453,
-      457,
-      459,
-      464,
-      467,
       498,
-      512,
-      528,
-      529,
-      542,
       570,
       571,
       577,
@@ -1180,14 +1124,10 @@
       610,
       612,
       632,
-      643,
-      665,
       676,
       715,
-      726,
       755,
-      762,
-      1148
+      762
     ]
   }
 }
