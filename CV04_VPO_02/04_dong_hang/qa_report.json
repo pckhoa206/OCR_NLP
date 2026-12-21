@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 31,
-  "num_error_pairs": 31,
-  "clean_pairs": 2223,
+  "error_pairs": 29,
+  "num_error_pairs": 29,
+  "clean_pairs": 2225,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.013753,
-  "heuristic_flag_rate": 0.013753,
+  "error_rate": 0.012866,
+  "heuristic_flag_rate": 0.012866,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 29,
+    "OMISSION": 27,
     "ADDITION": 2,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 29,
+    "OMISSION": 27,
     "ADDITION": 2,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 29,
+  "omission_count": 27,
   "addition_count": 2,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -120,14 +120,6 @@
       "viet": "Tre biếc soi bóng xuống làn sóng xanh"
     },
     {
-      "row_index": 723,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.55 < 0.7 (6 Viet words / 11 Han chars).",
-      "han": "送阮校討出督諒山（喜遷鶯）",
-      "viet": "Điều kiện tổng quan xử trí"
-    },
-    {
       "row_index": 766,
       "category": "OMISSION",
       "severity": "warning",
@@ -184,28 +176,12 @@
       "viet": "Tuyết đông lạnh."
     },
     {
-      "row_index": 1288,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
-      "han": "秋月詞（浣溪沙）",
-      "viet": "(Điệu Cán khê sa)"
-    },
-    {
       "row_index": 1302,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.36 < 0.7 (4 Viet words / 11 Han chars).",
       "han": "瞻望東堂。旅遊何感瀆恩光。",
       "viet": "Ngóng nhìn Đông Đường"
-    },
-    {
-      "row_index": 1322,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
-      "han": "悼亡，代作如夢令",
-      "viet": "đài. (Như mộng lệnh)"
     },
     {
       "row_index": 1424,
@@ -262,6 +238,14 @@
       "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
       "han": "美人睡起（望江南）",
       "viet": "NGƯỜI Đẹp NGÙ DẬY"
+    },
+    {
+      "row_index": 1938,
+      "category": "OMISSION",
+      "severity": "warning",
+      "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
+      "han": "飛聲悲咽。魚流雁杳音書絕，",
+      "viet": "Tiếng vút lên bi ai, nghẹn ngào"
     },
     {
       "row_index": 2114,
@@ -371,14 +355,6 @@
       "viet": "Tre biếc soi bóng xuống làn sóng xanh"
     },
     {
-      "row_index": 723,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.55 < 0.7 (6 Viet words / 11 Han chars).",
-      "han": "送阮校討出督諒山（喜遷鶯）",
-      "viet": "Điều kiện tổng quan xử trí"
-    },
-    {
       "row_index": 766,
       "category": "OMISSION",
       "severity": "warning",
@@ -435,28 +411,12 @@
       "viet": "Tuyết đông lạnh."
     },
     {
-      "row_index": 1288,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
-      "han": "秋月詞（浣溪沙）",
-      "viet": "(Điệu Cán khê sa)"
-    },
-    {
       "row_index": 1302,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.36 < 0.7 (4 Viet words / 11 Han chars).",
       "han": "瞻望東堂。旅遊何感瀆恩光。",
       "viet": "Ngóng nhìn Đông Đường"
-    },
-    {
-      "row_index": 1322,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
-      "han": "悼亡，代作如夢令",
-      "viet": "đài. (Như mộng lệnh)"
     },
     {
       "row_index": 1424,
@@ -513,6 +473,14 @@
       "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
       "han": "美人睡起（望江南）",
       "viet": "NGƯỜI Đẹp NGÙ DẬY"
+    },
+    {
+      "row_index": 1938,
+      "category": "OMISSION",
+      "severity": "warning",
+      "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
+      "han": "飛聲悲咽。魚流雁杳音書絕，",
+      "viet": "Tiếng vút lên bi ai, nghẹn ngào"
     },
     {
       "row_index": 2114,
@@ -724,20 +692,19 @@
     "body_rows": 2075,
     "body_rows_without_structural_errors": 2075,
     "body_rows_with_translation": 2075,
-    "body_rows_flagged_by_qa": 20,
-    "body_qa_flag_rate": 0.009639,
+    "body_rows_flagged_by_qa": 21,
+    "body_qa_flag_rate": 0.01012,
     "print_review_spans": 232,
     "print_review_rows": 1965,
     "print_review_net_rows": 80
   },
   "phonetic_review": {
-    "body_candidate_count": 26,
+    "body_candidate_count": 22,
     "tsv_lines": [
       571,
       609,
       637,
       717,
-      807,
       873,
       1259,
       1290,
@@ -748,17 +715,14 @@
       1586,
       1595,
       1615,
-      1641,
       1718,
       1754,
       1786,
       1895,
       1900,
       1917,
-      1939,
       1945,
-      2024,
-      2082
+      2024
     ]
   },
   "source_review": {
@@ -2746,7 +2710,6 @@
       637,
       717,
       767,
-      807,
       873,
       1069,
       1140,
@@ -2761,7 +2724,6 @@
       1586,
       1595,
       1615,
-      1641,
       1692,
       1698,
       1699,
@@ -2774,7 +2736,6 @@
       1939,
       1945,
       2024,
-      2082,
       2115,
       2212,
       2213

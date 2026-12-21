@@ -2,12 +2,12 @@
   "total_pairs": 6057,
   "valid_pairs": 6057,
   "valid_checked_pairs": 6057,
-  "error_pairs": 41,
-  "num_error_pairs": 41,
-  "clean_pairs": 6016,
+  "error_pairs": 37,
+  "num_error_pairs": 37,
+  "clean_pairs": 6020,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.006769,
-  "heuristic_flag_rate": 0.006769,
+  "error_rate": 0.006109,
+  "heuristic_flag_rate": 0.006109,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,26 +18,26 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 35,
+    "OMISSION": 34,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
-    "NUMBER_MISMATCH": 6
+    "NUMBER_MISMATCH": 3
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 35,
+    "OMISSION": 34,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
-    "NUMBER_MISMATCH": 6
+    "NUMBER_MISMATCH": 3
   },
   "missing_count": 0,
-  "omission_count": 35,
+  "omission_count": 34,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
-  "number_mismatch_count": 6,
+  "number_mismatch_count": 3,
   "issues": [
     {
       "row_index": 72,
@@ -118,14 +118,6 @@
       "reason": "Length ratio 0.50 < 0.7 (7 Viet words / 14 Han chars).",
       "han": "昨夜紙貪筵上樂今朝不覺醉難醒。",
       "viet": "Buồi tối mải bui trên yến tiệc,"
-    },
-    {
-      "row_index": 1202,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
-      "han": "如何無位真人。濟云。乾屎橛。",
-      "viet": "Thế nào, là vò vị chân nhân"
     },
     {
       "row_index": 1264,
@@ -240,14 +232,6 @@
       "viet": "CHIẾC GẬY"
     },
     {
-      "row_index": 3055,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
-      "han": "飾六·",
-      "viet": "Sư nói:"
-    },
-    {
       "row_index": 3351,
       "category": "OMISSION",
       "severity": "warning",
@@ -278,14 +262,6 @@
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "継於父。",
       "viet": "đời cha"
-    },
-    {
-      "row_index": 4317,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "三吉五四。",
-      "viet": "lia cái và năm hung..."
     },
     {
       "row_index": 4630,
@@ -334,14 +310,6 @@
       "reason": "Length ratio 0.50 < 0.7 (8 Viet words / 16 Han chars).",
       "han": "信知不在閭河之險兮。惟在懿德之莫京。",
       "viet": "Tai đâu đất: hiềm, cổi mình đirc. cao."
-    },
-    {
-      "row_index": 5906,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "〈萬鶴。豈足為祝聖之符。",
-      "viet": "Chông chênh rùa bạc. há đủ làm điềm tối chúc thánh vương:"
     },
     {
       "row_index": 5992,
@@ -451,14 +419,6 @@
       "viet": "Buồi tối mải bui trên yến tiệc,"
     },
     {
-      "row_index": 1202,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
-      "han": "如何無位真人。濟云。乾屎橛。",
-      "viet": "Thế nào, là vò vị chân nhân"
-    },
-    {
       "row_index": 1264,
       "category": "OMISSION",
       "severity": "warning",
@@ -571,14 +531,6 @@
       "viet": "CHIẾC GẬY"
     },
     {
-      "row_index": 3055,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['六'] not reflected in Việt translation.",
-      "han": "飾六·",
-      "viet": "Sư nói:"
-    },
-    {
       "row_index": 3351,
       "category": "OMISSION",
       "severity": "warning",
@@ -609,14 +561,6 @@
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "継於父。",
       "viet": "đời cha"
-    },
-    {
-      "row_index": 4317,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['四'] not reflected in Việt translation.",
-      "han": "三吉五四。",
-      "viet": "lia cái và năm hung..."
     },
     {
       "row_index": 4630,
@@ -665,14 +609,6 @@
       "reason": "Length ratio 0.50 < 0.7 (8 Viet words / 16 Han chars).",
       "han": "信知不在閭河之險兮。惟在懿德之莫京。",
       "viet": "Tai đâu đất: hiềm, cổi mình đirc. cao."
-    },
-    {
-      "row_index": 5906,
-      "category": "NUMBER_MISMATCH",
-      "severity": "warning",
-      "reason": "Hán number(s) ['萬'] not reflected in Việt translation.",
-      "han": "〈萬鶴。豈足為祝聖之符。",
-      "viet": "Chông chênh rùa bạc. há đủ làm điềm tối chúc thánh vương:"
     },
     {
       "row_index": 5992,
@@ -1034,20 +970,15 @@
     "body_rows": 5728,
     "body_rows_without_structural_errors": 5728,
     "body_rows_with_translation": 5728,
-    "body_rows_flagged_by_qa": 38,
-    "body_qa_flag_rate": 0.006634,
+    "body_rows_flagged_by_qa": 34,
+    "body_qa_flag_rate": 0.005936,
     "print_review_spans": 374,
     "print_review_rows": 4771,
     "print_review_net_rows": 877
   },
   "phonetic_review": {
-    "body_candidate_count": 4,
-    "tsv_lines": [
-      730,
-      1203,
-      1267,
-      3194
-    ]
+    "body_candidate_count": 0,
+    "tsv_lines": []
   },
   "source_review": {
     "status": "partial",
@@ -5834,12 +5765,9 @@
       187,
       259,
       461,
-      730,
       1060,
       1089,
-      1203,
       1265,
-      1267,
       1293,
       1305,
       1469,
@@ -5852,18 +5780,14 @@
       1982,
       2209,
       2251,
-      3056,
-      3194,
       3779,
       3794,
       4035,
-      4318,
       4631,
       4806,
       5229,
       5375,
       5376,
-      5907,
       5993,
       6045,
       6046

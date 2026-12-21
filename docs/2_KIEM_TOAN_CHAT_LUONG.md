@@ -9,18 +9,19 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | Cuốn | Tổng dòng | Tiêu đề | Dòng nội dung | Cờ QA tự động (toàn bảng) | Cờ lệch Hán–Âm | Cụm lệch ≥3 | Dồn đoạn (Type C) | Lọt tiểu sử/chú thích (Type B) | Hán ≤2 chữ* | Lỗi ranh trang `VPO_02` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `VPO_01` | 1.177 | 25 | 1.152 | 23 (1,95%) | 0 | 0 | 0 | 0 | 0 | 0 |
-| `VPO_02` | 2.254 | 179 | 2.075 | 31 (1,38%) | 26 | 0 | 0 | 0 | 1 | 0 |
-| `VPO_03` | 6.057 | 329 | 5.728 | 41 (0,68%) | 4 | 0 | 0 | 0 | 1 | 0 |
-| **Tổng** | **9.488** | **533** | **8.955** | **95 (1,00%)** | **30** | **0** | **0** | **0** | **2** | **0** |
+| `VPO_02` | 2.254 | 179 | 2.075 | 29 (1,29%) | 22 | 0 | 0 | 0 | 1 | 0 |
+| `VPO_03` | 6.057 | 329 | 5.728 | 37 (0,61%) | 0 | 0 | 0 | 0 | 1 | 0 |
+| **Tổng** | **9.488** | **533** | **8.955** | **89 (0,94%)** | **22** | **0** | **0** | **0** | **2** | **0** |
 
+- **Cờ QA riêng thân bài (loại trừ dòng tiêu đề)**: `77 / 8.955` (`0,86%`), gồm `VPO_01`: `22/1.152` (`1,91%`), `VPO_02`: `21/2.075` (`1,01%`), `VPO_03`: `34/5.728` (`0,59%`).
 - **Đồng nhất tệp bàn giao**: 3/3 bộ sách đạt `is_valid = true`, `TSV == XLSX` 100%, 4 tệp `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` chuẩn UTF-8 NFC khớp 100% từng ký tự với TSV; `0` lỗi thiếu vế, `0` lỗi định dạng, `0` sót nhãn chú thích; **20/20** ca kiểm thử `unittest` đạt 100%.
-- *Ghi chú cột `Hán ≤2 chữ`*: Cả 2 dòng còn lại đều là câu nguyên bản thật sự có đúng 2 chữ Hán trong sách in (`VPO_02 L1870` `識得，` / *Thức đắc;* và `VPO_03 L4720` `拈香。` / *Niêm hương:*), không có dòng Hán vỡ/rớt chữ. Phần lớn 26 cờ lệch Hán–Âm ở `VPO_02` phát sinh do bản in đặt tên điệu từ trong ngoặc ở đầu cột Dịch âm (như `(Lãng đào sa)`).
+- *Ghi chú cột `Hán ≤2 chữ` & `Cờ lệch Hán–Âm`*: Cả 2 dòng `Hán ≤2 chữ` đều là câu nguyên bản thật sự có đúng 2 chữ Hán trong sách in (`VPO_02 L1870` `識得，` / *Thức đắc;* và `VPO_03 L4720` `拈香。` / *Niêm hương:*), không có dòng Hán vỡ/rớt chữ. Cả `VPO_01` và `VPO_03` đạt **`0` cờ lệch Hán–Âm**; toàn bộ 22 cờ còn lại ở `VPO_02` đều là tiền tố tên điệu từ trong ngoặc ở đầu cột Dịch âm (như `(Lãng đào sa)`).
 
 ---
 
 ## 2. Kiểm Toán Mẫu Ngẫu Nhiên Đối Chiếu Trực Tiếp Ảnh Scan (Vòng 4)
 
-- **Phạm vi hiệu đính Vòng 4 (`config/ocr_corrections.json`)**: Áp dụng tự động **`4.687` ô hiệu đính OCR** đối chiếu trực tiếp ảnh scan gốc (`VPO_01`: `772`, `VPO_02`: `378`, `VPO_03`: `3.537`) qua `apply_cell_corrections` trong `src/corpus_pipeline.py` (sửa lỗi chữ Hán nhầm nét, giản thể → phồn thể, dấu thanh/âm tiết dịch âm, tiêu đề lệch và xóa số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách).
+- **Phạm vi hiệu đính Vòng 4 (`config/ocr_corrections.json`)**: Áp dụng tự động **`4.716` ô hiệu đính OCR** đối chiếu trực tiếp ảnh scan gốc (`VPO_01`: `772`, `VPO_02`: `391`, `VPO_03`: `3.553`) qua `apply_cell_corrections` trong `src/corpus_pipeline.py` (sửa lỗi chữ Hán nhầm nét, giản thể → phồn thể, dấu thanh/âm tiết dịch âm, tiêu đề lệch và xóa số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách).
 - **Ước lượng tỷ lệ lỗi thực tế bằng mẫu ngẫu nhiên soi trực tiếp ảnh scan**:
 
 | Thời điểm kiểm toán | Số dòng lỗi / Mẫu soi ảnh | Tỷ lệ lỗi ước tính | Khoảng tin cậy 95% (Wilson) |
@@ -45,4 +46,4 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | **Tổng (tỷ lệ / 400)** | **`53 / 92 / 255`** | **400** | **345 (86,25%)** | **17 (4,25%)** | **4 (1,00%)** | **30 (7,50%)** | **4 (1,00%)** |
 
 - \* 4 dòng thuộc *Thiền tông chỉ nam tự* (`VPO_03 PDF 25` bị trắng trong bản in gốc nên giữ trống `Dịch âm`).
-- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `196` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`4.687` ô).
+- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `196` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`4.716` ô).
