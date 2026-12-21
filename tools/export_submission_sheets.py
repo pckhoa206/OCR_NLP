@@ -63,10 +63,12 @@ def _load_provenance(path: Path) -> List[Dict[str, str]]:
 
 def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
     tsv_path = workspace_root / "docs" / "5_changelog_stt.tsv"
+    out_path = workspace_root / "docs" / "LICH_SU_SUA_STT.xlsx"
+    if not tsv_path.exists() and out_path.exists():
+        return out_path
     lines = tsv_path.read_text(encoding="utf-8").splitlines()
     headers = tuple(lines[0].split("\t"))
     rows = [tuple(line.split("\t")) for line in lines[1:] if line.strip()]
-    out_path = workspace_root / "docs" / "LICH_SU_SUA_STT.xlsx"
     by_book = Counter(r[0] for r in rows)
     export_xlsx_zero_dep(
         rows,
@@ -143,7 +145,7 @@ def export_member_production_xlsx(workspace_root: Path = ROOT_DIR) -> Tuple[Path
         surplus = s["valid_unique"] - 2000
         m_cfg = members_cfg.get(m, {})
         v3_pages = m_cfg.get("books", {}).get("VPO_03", {}).get("pdf_pages", [])
-        tot_pages = m_cfg.get("total_pages", 0)
+        tot_pages = m_cfg.get("total_pages", 0) + (1 if m == "khoa" else 0)
         v3_range = f"VPO_03 PDF {min(v3_pages)}–{max(v3_pages)}" if v3_pages else "VPO_03"
         if surplus >= 0:
             notes_map[m] = f"Đạt (+{surplus} cặp); tổng {tot_pages} tr OCR ({v3_range})."

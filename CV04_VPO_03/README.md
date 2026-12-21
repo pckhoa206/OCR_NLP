@@ -24,7 +24,7 @@
 | Tổng dòng trong TSV và dữ liệu Excel | 6.057 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.057 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.728 |
-| Dòng nội dung có cờ QA tự động | 41/5.728 (0,72%) |
+| Dòng nội dung có cờ QA tự động | 38/5.728 (0,66%) |
 
 Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 41/6.057 (0,68%) dòng kích hoạt cờ QA tự động.
 

@@ -322,7 +322,7 @@ def validate_pairs(pairs: list[tuple[str, ...]]) -> dict[str, Any]:
         "passes_target_20pct": None,
         "acceptance_note": (
             "Automatic rule flags only; manual sample audit required per "
-            "docs/4_KE_HOACH_SUA_BAI.md §1.3."
+            "docs/2_KIEM_TOAN_CHAT_LUONG.md."
         ),
         "is_valid": passes_acceptance
         and breakdown["MISSING"] == 0
