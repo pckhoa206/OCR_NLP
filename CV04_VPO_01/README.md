@@ -17,7 +17,7 @@
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.152 |
 | Dòng nội dung có cờ QA tự động | 22/1.152 (1,91%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 23/1.177 (1,95%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau Vòng 4 (`config/ocr_corrections.json`, 772 ô hiệu đính theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 23/1.177 (1,95%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau Vòng 4 (`config/ocr_corrections.json`, 2.040 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
 
 ## 3. Phương pháp dóng hàng
 

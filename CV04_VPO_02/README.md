@@ -17,14 +17,13 @@ Bốn bài từ Nôm của **Phạm Thái**, trích *Sơ kính tân trang* (`A.1
 | *Nhất tiễn mai* — “Tuyết sương lác đác nguyệt mờ mờ…” | 372 / 379 |
 | *Nhất tiễn mai* — “Trăng soi vằng vặc vóc non mờ…” | 372–373 / 379–380 |
 
-Ba bài khuyết một phần chữ Hán và 3 câu khuyết Dịch âm tại ranh chuyển trang của bản in vẫn được giữ đúng nguyên bản:
+Ba bài khuyết một phần chữ Hán trong bản in được giữ đúng nguyên bản. Các dòng Dịch âm, Dịch nghĩa và Dịch thơ nằm ở đầu trang, từng bị rớt khi bài thơ vắt qua hai trang, đã được khôi phục theo ảnh scan ở Vòng 4:
 
 | Tác giả và bài | Trang sách / PDF | Phần khuyết theo bản in |
 | --- | --- | --- |
 | Lý Đạo Tái (Huyền Quang), *Tây giang nguyệt* | 131–133 / 138–140 | Khuyết hạ phiến, bốn câu sau được đánh dấu `[...]` trong nguồn |
 | Nguyễn Huy Oánh, *Toại sơ hành trạng* (*Quế chi hương*) | 214–218 / 221–225 | Khuyết một chữ ở câu cuối, ghi `霸橋[MASK]詩` |
 | Phạm Nguyễn Du, *Hành hương tử* | 296–297 / 303–304 | Khuyết hạ phiến (tám câu sau) do mất tờ 30 |
-| 3 câu khuyết Dịch âm chuyển trang (`L1350`, `L1815`, `L2033`) | PDF 383→384, 473→474, 511→512 | Bản in bỏ qua 1 câu Dịch âm giữa 2 trang (`風月空令客斷腸。`, `拱護神京標勝跡，`, `叮寧少年心事，`); cột Dịch âm để trống |
 
 ### 1.2. Ảnh nguyên bản chữ Hán trong Phụ lục 3 của sách
 
@@ -39,9 +38,9 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 | Tổng dòng trong TSV và dữ liệu Excel | 2.254 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 2.254 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.075 |
-| Dòng nội dung có cờ QA tự động | 21/2.075 (1,01%) |
+| Dòng nội dung có cờ QA tự động | 8/2.075 (0,39%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 29/2.254 (1,29%) dòng kích hoạt cờ QA tự động (đã bổ sung 391 ô hiệu đính OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 9/2.254 (0,40%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.500 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
 
 ## 3. Phương pháp dóng hàng
 

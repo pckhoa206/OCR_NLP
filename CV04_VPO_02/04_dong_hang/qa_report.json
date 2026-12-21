@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 29,
-  "num_error_pairs": 29,
-  "clean_pairs": 2225,
+  "error_pairs": 9,
+  "num_error_pairs": 9,
+  "clean_pairs": 2245,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.012866,
-  "heuristic_flag_rate": 0.012866,
+  "error_rate": 0.003993,
+  "heuristic_flag_rate": 0.003993,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,23 +18,23 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 27,
-    "ADDITION": 2,
+    "OMISSION": 9,
+    "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 27,
-    "ADDITION": 2,
+    "OMISSION": 9,
+    "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 27,
-  "addition_count": 2,
+  "omission_count": 9,
+  "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
   "number_mismatch_count": 0,
@@ -48,14 +48,6 @@
       "viet": "Xưa có Tăng Sâm được khen là con hiếu,"
     },
     {
-      "row_index": 29,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.66 < 0.7 (19 Viet words / 29 Han chars).",
-      "han": "適逢嘉興來，堪玩可人惟有酒。喜兼四美二難，行樂須及春，何惜千金一醉。",
-      "viet": "Gặp khi hứng đến, đáng để du ngoạn, vốn những tưởng chỉ có rượu mới làm người ta vui."
-    },
-    {
       "row_index": 41,
       "category": "OMISSION",
       "severity": "warning",
@@ -64,84 +56,12 @@
       "viet": "Các vị,"
     },
     {
-      "row_index": 52,
+      "row_index": 646,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.62 < 0.7 (8 Viet words / 13 Han chars).",
-      "han": "古來樂事尚傳聞。今遭逢聖天子，",
-      "viet": "Những việc vui thuở xưa vẫn truyền nghe."
-    },
-    {
-      "row_index": 101,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
-      "han": "枝頭寒蟬噪，聲聲杜宇惱，",
-      "viet": "Đầu cành, ve lạnh rền rĩ,"
-    },
-    {
-      "row_index": 167,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
-      "han": "共遊追想始交時，不禁暮春相憶。",
-      "viet": "Chẳng ngăn được nỗi nhớ nhau lúc cuối xuân"
-    },
-    {
-      "row_index": 186,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "霧煙輕，柳條青。",
-      "viet": "Cành liễu xanh"
-    },
-    {
-      "row_index": 392,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "不奈朔風寒。料想黃雲征戰地，",
-      "viet": "Gió bắc lạnh chẳng biết phải làm sao."
-    },
-    {
-      "row_index": 598,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.44 < 0.7 (4 Viet words / 9 Han chars).",
-      "han": "遠岑烴樹（巫山一段雲）",
-      "viet": "CÂY KHÓI NON XA"
-    },
-    {
-      "row_index": 609,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "翠竹影滄波不聞雞犬見桑麻",
-      "viet": "Tre biếc soi bóng xuống làn sóng xanh"
-    },
-    {
-      "row_index": 766,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "斑衣舞霓裳曲，",
-      "viet": "Áo hoa múa;"
-    },
-    {
-      "row_index": 1011,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.40 < 0.7 (4 Viet words / 10 Han chars).",
-      "han": "臨江仙（丹霄燦爛秋雲曉）",
-      "viet": "Điệu Lâm giang tiên"
-    },
-    {
-      "row_index": 1050,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.44 < 0.7 (4 Viet words / 9 Han chars).",
-      "han": "賀聖朝（聖功巍蕩乾坤）",
-      "viet": "Điệu Hạ thánh triều"
+      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
+      "han": "偶成懷次室（滿庭芳）",
+      "viet": "ẢM ẢM QUỲNH QUỲNH"
     },
     {
       "row_index": 1068,
@@ -152,20 +72,12 @@
       "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
     },
     {
-      "row_index": 1070,
+      "row_index": 1076,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "鳳凰閣（閻門開皇道）",
-      "viet": "Điệu Phượng hoàng các"
-    },
-    {
-      "row_index": 1139,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.64 < 0.7 (9 Viet words / 14 Han chars).",
-      "han": "滿城士女慶喧闐，秋曹卿亞成姻婭。",
-      "viet": "Sĩ nữ đầy thành, tiếng chúc mừng nhộn nhịp,"
+      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
+      "han": "宮扇五雲開鈞天迭唱瑤池曲",
+      "viet": "Chiếc quạt tròn hé trong năm sắc mây"
     },
     {
       "row_index": 1177,
@@ -176,76 +88,12 @@
       "viet": "Tuyết đông lạnh."
     },
     {
-      "row_index": 1302,
+      "row_index": 1269,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.36 < 0.7 (4 Viet words / 11 Han chars).",
-      "han": "瞻望東堂。旅遊何感瀆恩光。",
-      "viet": "Ngóng nhìn Đông Đường"
-    },
-    {
-      "row_index": 1424,
-      "category": "ADDITION",
-      "severity": "warning",
-      "reason": "Length ratio 4.67 > 4.5 (14 Viet words / 3 Han chars).",
-      "han": "賀聖朝",
-      "viet": "SOẠN TRƯỚC CÁC BÀI TỨ CHỨC MÙNG TIẾT VẠN THỌ' Điệu Hạ thánh triều"
-    },
-    {
-      "row_index": 1425,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.33 < 0.7 (1 Viet words / 3 Han chars).",
-      "han": "賀聖朝",
-      "viet": "II."
-    },
-    {
-      "row_index": 1445,
-      "category": "ADDITION",
-      "severity": "warning",
-      "reason": "Length ratio 6.00 > 4.5 (18 Viet words / 3 Han chars).",
-      "han": "一剪梅",
-      "viet": "BÀI TỪ CHÚC MỪNG QUAN TRẤN THỦ LẠNG SƠN, TƯỚC PHONG KIÊN TRUNG HÂU (Điệu Nhất tiễn mai)"
-    },
-    {
-      "row_index": 1691,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.68 < 0.7 (15 Viet words / 22 Han chars).",
-      "han": "奚不試賣和成績之癡符，彊作馬子侯之解事。廣貽同調，",
-      "viet": "thì sao không kiểu mã tử hâu truyền rộng mãi sự đông điệu về sau,"
-    },
-    {
-      "row_index": 1697,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.69 < 0.7 (11 Viet words / 16 Han chars).",
-      "han": "柳三變之曉風殘月，左與言之滴粉搓酥。",
-      "viet": "Gió sóm trăng tân của Liêu Tam Biên của 4.5,"
-    },
-    {
-      "row_index": 1698,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "風尚如斯，走僵莫及。",
-      "viet": "cầu đồi chăng kịp."
-    },
-    {
-      "row_index": 1769,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
-      "han": "美人睡起（望江南）",
-      "viet": "NGƯỜI Đẹp NGÙ DẬY"
-    },
-    {
-      "row_index": 1938,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
-      "han": "飛聲悲咽。魚流雁杳音書絕，",
-      "viet": "Tiếng vút lên bi ai, nghẹn ngào"
+      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
+      "han": "疊疊山，疊疊山，",
+      "viet": "Núi trùng điệp,"
     },
     {
       "row_index": 2114,
@@ -261,15 +109,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
       "han": "有大江東去句，",
-      "viet": "Sông lớn về đông?"
-    },
-    {
-      "row_index": 2212,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.70 < 0.7 (16 Viet words / 23 Han chars).",
-      "han": "而後此詞一名為大江東去，則從來詞家時以為詞中大手，",
-      "viet": "(Đai giang đông khứ), sau đó bài này còn có tên khác là trong thể từ,"
+      "viet": "\"Sông lớn về đông\""
     }
   ],
   "errors": [],
@@ -283,14 +123,6 @@
       "viet": "Xưa có Tăng Sâm được khen là con hiếu,"
     },
     {
-      "row_index": 29,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.66 < 0.7 (19 Viet words / 29 Han chars).",
-      "han": "適逢嘉興來，堪玩可人惟有酒。喜兼四美二難，行樂須及春，何惜千金一醉。",
-      "viet": "Gặp khi hứng đến, đáng để du ngoạn, vốn những tưởng chỉ có rượu mới làm người ta vui."
-    },
-    {
       "row_index": 41,
       "category": "OMISSION",
       "severity": "warning",
@@ -299,84 +131,12 @@
       "viet": "Các vị,"
     },
     {
-      "row_index": 52,
+      "row_index": 646,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.62 < 0.7 (8 Viet words / 13 Han chars).",
-      "han": "古來樂事尚傳聞。今遭逢聖天子，",
-      "viet": "Những việc vui thuở xưa vẫn truyền nghe."
-    },
-    {
-      "row_index": 101,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
-      "han": "枝頭寒蟬噪，聲聲杜宇惱，",
-      "viet": "Đầu cành, ve lạnh rền rĩ,"
-    },
-    {
-      "row_index": 167,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
-      "han": "共遊追想始交時，不禁暮春相憶。",
-      "viet": "Chẳng ngăn được nỗi nhớ nhau lúc cuối xuân"
-    },
-    {
-      "row_index": 186,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "霧煙輕，柳條青。",
-      "viet": "Cành liễu xanh"
-    },
-    {
-      "row_index": 392,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "不奈朔風寒。料想黃雲征戰地，",
-      "viet": "Gió bắc lạnh chẳng biết phải làm sao."
-    },
-    {
-      "row_index": 598,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.44 < 0.7 (4 Viet words / 9 Han chars).",
-      "han": "遠岑烴樹（巫山一段雲）",
-      "viet": "CÂY KHÓI NON XA"
-    },
-    {
-      "row_index": 609,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "翠竹影滄波不聞雞犬見桑麻",
-      "viet": "Tre biếc soi bóng xuống làn sóng xanh"
-    },
-    {
-      "row_index": 766,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "斑衣舞霓裳曲，",
-      "viet": "Áo hoa múa;"
-    },
-    {
-      "row_index": 1011,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.40 < 0.7 (4 Viet words / 10 Han chars).",
-      "han": "臨江仙（丹霄燦爛秋雲曉）",
-      "viet": "Điệu Lâm giang tiên"
-    },
-    {
-      "row_index": 1050,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.44 < 0.7 (4 Viet words / 9 Han chars).",
-      "han": "賀聖朝（聖功巍蕩乾坤）",
-      "viet": "Điệu Hạ thánh triều"
+      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
+      "han": "偶成懷次室（滿庭芳）",
+      "viet": "ẢM ẢM QUỲNH QUỲNH"
     },
     {
       "row_index": 1068,
@@ -387,20 +147,12 @@
       "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
     },
     {
-      "row_index": 1070,
+      "row_index": 1076,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "鳳凰閣（閻門開皇道）",
-      "viet": "Điệu Phượng hoàng các"
-    },
-    {
-      "row_index": 1139,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.64 < 0.7 (9 Viet words / 14 Han chars).",
-      "han": "滿城士女慶喧闐，秋曹卿亞成姻婭。",
-      "viet": "Sĩ nữ đầy thành, tiếng chúc mừng nhộn nhịp,"
+      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
+      "han": "宮扇五雲開鈞天迭唱瑤池曲",
+      "viet": "Chiếc quạt tròn hé trong năm sắc mây"
     },
     {
       "row_index": 1177,
@@ -411,76 +163,12 @@
       "viet": "Tuyết đông lạnh."
     },
     {
-      "row_index": 1302,
+      "row_index": 1269,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.36 < 0.7 (4 Viet words / 11 Han chars).",
-      "han": "瞻望東堂。旅遊何感瀆恩光。",
-      "viet": "Ngóng nhìn Đông Đường"
-    },
-    {
-      "row_index": 1424,
-      "category": "ADDITION",
-      "severity": "warning",
-      "reason": "Length ratio 4.67 > 4.5 (14 Viet words / 3 Han chars).",
-      "han": "賀聖朝",
-      "viet": "SOẠN TRƯỚC CÁC BÀI TỨ CHỨC MÙNG TIẾT VẠN THỌ' Điệu Hạ thánh triều"
-    },
-    {
-      "row_index": 1425,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.33 < 0.7 (1 Viet words / 3 Han chars).",
-      "han": "賀聖朝",
-      "viet": "II."
-    },
-    {
-      "row_index": 1445,
-      "category": "ADDITION",
-      "severity": "warning",
-      "reason": "Length ratio 6.00 > 4.5 (18 Viet words / 3 Han chars).",
-      "han": "一剪梅",
-      "viet": "BÀI TỪ CHÚC MỪNG QUAN TRẤN THỦ LẠNG SƠN, TƯỚC PHONG KIÊN TRUNG HÂU (Điệu Nhất tiễn mai)"
-    },
-    {
-      "row_index": 1691,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.68 < 0.7 (15 Viet words / 22 Han chars).",
-      "han": "奚不試賣和成績之癡符，彊作馬子侯之解事。廣貽同調，",
-      "viet": "thì sao không kiểu mã tử hâu truyền rộng mãi sự đông điệu về sau,"
-    },
-    {
-      "row_index": 1697,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.69 < 0.7 (11 Viet words / 16 Han chars).",
-      "han": "柳三變之曉風殘月，左與言之滴粉搓酥。",
-      "viet": "Gió sóm trăng tân của Liêu Tam Biên của 4.5,"
-    },
-    {
-      "row_index": 1698,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "風尚如斯，走僵莫及。",
-      "viet": "cầu đồi chăng kịp."
-    },
-    {
-      "row_index": 1769,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
-      "han": "美人睡起（望江南）",
-      "viet": "NGƯỜI Đẹp NGÙ DẬY"
-    },
-    {
-      "row_index": 1938,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
-      "han": "飛聲悲咽。魚流雁杳音書絕，",
-      "viet": "Tiếng vút lên bi ai, nghẹn ngào"
+      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
+      "han": "疊疊山，疊疊山，",
+      "viet": "Núi trùng điệp,"
     },
     {
       "row_index": 2114,
@@ -496,15 +184,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
       "han": "有大江東去句，",
-      "viet": "Sông lớn về đông?"
-    },
-    {
-      "row_index": 2212,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.70 < 0.7 (16 Viet words / 23 Han chars).",
-      "han": "而後此詞一名為大江東去，則從來詞家時以為詞中大手，",
-      "viet": "(Đai giang đông khứ), sau đó bài này còn có tên khác là trong thể từ,"
+      "viet": "\"Sông lớn về đông\""
     }
   ],
   "section_stats": {
@@ -692,38 +372,15 @@
     "body_rows": 2075,
     "body_rows_without_structural_errors": 2075,
     "body_rows_with_translation": 2075,
-    "body_rows_flagged_by_qa": 21,
-    "body_qa_flag_rate": 0.01012,
+    "body_rows_flagged_by_qa": 8,
+    "body_qa_flag_rate": 0.003855,
     "print_review_spans": 232,
     "print_review_rows": 1965,
     "print_review_net_rows": 80
   },
   "phonetic_review": {
-    "body_candidate_count": 22,
-    "tsv_lines": [
-      571,
-      609,
-      637,
-      717,
-      873,
-      1259,
-      1290,
-      1307,
-      1316,
-      1521,
-      1531,
-      1586,
-      1595,
-      1615,
-      1718,
-      1754,
-      1786,
-      1895,
-      1900,
-      1917,
-      1945,
-      2024
-    ]
+    "body_candidate_count": 0,
+    "tsv_lines": []
   },
   "source_review": {
     "status": "partial",
@@ -2697,48 +2354,13 @@
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [
       13,
-      30,
       42,
-      53,
-      102,
-      168,
-      187,
-      393,
-      571,
-      609,
-      610,
-      637,
-      717,
-      767,
-      873,
       1069,
-      1140,
+      1077,
       1178,
-      1259,
-      1290,
-      1303,
-      1307,
-      1316,
-      1521,
-      1531,
-      1586,
-      1595,
-      1615,
-      1692,
-      1698,
-      1699,
-      1718,
-      1754,
-      1786,
-      1895,
-      1900,
-      1917,
-      1939,
-      1945,
-      2024,
+      1270,
       2115,
-      2212,
-      2213
+      2212
     ]
   }
 }

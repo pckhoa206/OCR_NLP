@@ -9,27 +9,30 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | Cuốn | Tổng dòng | Tiêu đề | Dòng nội dung | Cờ QA tự động (toàn bảng) | Cờ lệch Hán–Âm | Cụm lệch ≥3 | Dồn đoạn (Type C) | Lọt tiểu sử/chú thích (Type B) | Hán ≤2 chữ* | Lỗi ranh trang `VPO_02` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `VPO_01` | 1.177 | 25 | 1.152 | 23 (1,95%) | 0 | 0 | 0 | 0 | 0 | 0 |
-| `VPO_02` | 2.254 | 179 | 2.075 | 29 (1,29%) | 22 | 0 | 0 | 0 | 1 | 0 |
-| `VPO_03` | 6.057 | 329 | 5.728 | 37 (0,61%) | 0 | 0 | 0 | 0 | 1 | 0 |
-| **Tổng** | **9.488** | **533** | **8.955** | **89 (0,94%)** | **22** | **0** | **0** | **0** | **2** | **0** |
+| `VPO_02` | 2.254 | 179 | 2.075 | 9 (0,40%) | 0 | 0 | 0 | 0 | 1 | 0 |
+| `VPO_03` | 6.057 | 329 | 5.728 | 34 (0,56%) | 0 | 0 | 0 | 0 | 1 | 0 |
+| **Tổng** | **9.488** | **533** | **8.955** | **66 (0,70%)** | **0** | **0** | **0** | **0** | **2** | **0** |
 
-- **Cờ QA riêng thân bài (loại trừ dòng tiêu đề)**: `77 / 8.955` (`0,86%`), gồm `VPO_01`: `22/1.152` (`1,91%`), `VPO_02`: `21/2.075` (`1,01%`), `VPO_03`: `34/5.728` (`0,59%`).
+- **Cờ QA riêng thân bài (loại trừ dòng tiêu đề)**: `61 / 8.955` (`0,68%`), gồm `VPO_01`: `22/1.152` (`1,91%`), `VPO_02`: `8/2.075` (`0,39%`), `VPO_03`: `31/5.728` (`0,54%`).
 - **Đồng nhất tệp bàn giao**: 3/3 bộ sách đạt `is_valid = true`, `TSV == XLSX` 100%, 4 tệp `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` chuẩn UTF-8 NFC khớp 100% từng ký tự với TSV; `0` lỗi thiếu vế, `0` lỗi định dạng, `0` sót nhãn chú thích; **20/20** ca kiểm thử `unittest` đạt 100%.
-- *Ghi chú cột `Hán ≤2 chữ` & `Cờ lệch Hán–Âm`*: Cả 2 dòng `Hán ≤2 chữ` đều là câu nguyên bản thật sự có đúng 2 chữ Hán trong sách in (`VPO_02 L1870` `識得，` / *Thức đắc;* và `VPO_03 L4720` `拈香。` / *Niêm hương:*), không có dòng Hán vỡ/rớt chữ. Cả `VPO_01` và `VPO_03` đạt **`0` cờ lệch Hán–Âm**; toàn bộ 22 cờ còn lại ở `VPO_02` đều là tiền tố tên điệu từ trong ngoặc ở đầu cột Dịch âm (như `(Lãng đào sa)`).
+- *Ghi chú cột `Hán ≤2 chữ` & `Cờ lệch Hán–Âm`*: Cả 2 dòng `Hán ≤2 chữ` đều là câu nguyên bản thật sự có đúng 2 chữ Hán trong sách in (`VPO_02 L1870` `識得，` / *Thức đắc;* và `VPO_03 L4720` `拈香。` / *Niêm hương:*), không có dòng Hán vỡ/rớt chữ. Cả 3 sách đạt **`0` cờ lệch Hán–Âm**.
 
 ---
 
 ## 2. Kiểm Toán Mẫu Ngẫu Nhiên Đối Chiếu Trực Tiếp Ảnh Scan (Vòng 4)
 
-- **Phạm vi hiệu đính Vòng 4 (`config/ocr_corrections.json`)**: Áp dụng tự động **`4.716` ô hiệu đính OCR** đối chiếu trực tiếp ảnh scan gốc (`VPO_01`: `772`, `VPO_02`: `391`, `VPO_03`: `3.553`) qua `apply_cell_corrections` trong `src/corpus_pipeline.py` (sửa lỗi chữ Hán nhầm nét, giản thể → phồn thể, dấu thanh/âm tiết dịch âm, tiêu đề lệch và xóa số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách).
+- **Phạm vi hiệu đính Vòng 4 (`config/ocr_corrections.json`)**: Áp dụng tự động **`11.835` bản sửa** trên `10.948` ô khác nhau, đối chiếu ảnh scan gốc (`VPO_01`: `2.040`, `VPO_02`: `1.500`, `VPO_03`: `8.295`) qua `apply_cell_corrections` trong `src/corpus_pipeline.py` (sửa lỗi chữ Hán nhầm nét, giản thể → phồn thể, dấu thanh/âm tiết dịch âm, chính tả cột Dịch nghĩa và Dịch thơ, dòng dịch đầu trang bị rớt ở `VPO_02`, tiêu đề lệch và số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách).
 - **Ước lượng tỷ lệ lỗi thực tế bằng mẫu ngẫu nhiên soi trực tiếp ảnh scan**:
 
 | Thời điểm kiểm toán | Số dòng lỗi / Mẫu soi ảnh | Tỷ lệ lỗi ước tính | Khoảng tin cậy 95% (Wilson) |
 | :--- | :---: | :---: | :---: |
-| Đầu đợt Vòng 4 (trước khi sửa OCR) | `50 / 600` dòng | `8,3%` | `6,4% – 10,8%` |
-| **Sau Vòng 4 (mẫu ngẫu nhiên mới)** | **`18 / 300` dòng** | **`6,0%`** | **`3,8% – 9,3%`** |
+| Đầu Vòng 4 (chỉ soi Hán và Dịch âm) | `50 / 600` dòng | `8,3%` | `6,4% – 10,8%` |
+| Giữa Vòng 4 (chỉ soi Hán và Dịch âm) | `18 / 300` dòng | `6,0%` | `3,8% – 9,3%` |
+| **Cuối Vòng 4 (soi cả 4 cột, hạt giống `20261226`)** | **`13 / 150` dòng** | **`8,7%`** | **`5,1% – 14,3%`** |
 
-- **Kết luận**: Với độ tin cậy `95%`, tỷ lệ lỗi thực tế toàn cục hiện **dưới `10%`** (vượt xa ngưỡng nghiệm thu `≤ 30%` và mục tiêu nội bộ `≤ 20%`). Toàn bộ `18` ca lỗi phát hiện trong mẫu mới cũng đã được sửa bổ sung; phần lỗi còn tồn đọng chủ yếu là sai dấu thanh nhỏ ở cột `Dịch âm` của `VPO_03`.
+- **Cách đếm mẫu cuối**: `13` dòng sai nội dung (chữ Hán, âm đọc, từ dịch hoặc ranh câu). Tính thêm `5` dòng chỉ sai dấu câu, ngoặc hoặc chính tả nhỏ thì là `18/150` (`12,0%`, CI `7,7% – 18,2%`).
+- **Kết luận**: Cận trên của khoảng tin cậy nằm dưới mục tiêu nội bộ `≤ 20%` và ngưỡng nghiệm thu `≤ 30%`. Các lỗi tìm thấy và lỗi cùng dạng trên cả 3 sách đã được sửa **sau khi đo** (`113` ô); chưa lấy mẫu mới sau lần sửa này nên không suy ra con số thấp hơn. Hai mẫu `600` và `300` dòng chỉ soi cột Hán và Dịch âm, không đại diện cho hai cột dịch.
+- **Phần còn thiếu đã biết ở `VPO_03`**: (1) trang PDF 25 scan trắng nên `61` dòng `L89–L149` trống Dịch âm; Dịch nghĩa `L12–L23` cũng lấy từ bản bổ sung của nhóm, không đối chiếu được với ảnh. (2) Ít nhất `11` tác phẩm ngắn có trong bản in nhưng chưa có trong bảng: *Mai* (số 182), *Thiên Trường phủ*, *Quân tu ký*, *Trúc nô minh*, *Nguyệt trung quế*, *Vãn Tư đồ Văn Huệ Vương*, *Chu trung tức sự*, *Cúc*, *Nghệ-an hành điện*, *Cử thiện ác nhân vật…*, *Tặng Trần Quang Khải*.
 
 ---
 
@@ -46,4 +49,4 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | **Tổng (tỷ lệ / 400)** | **`53 / 92 / 255`** | **400** | **345 (86,25%)** | **17 (4,25%)** | **4 (1,00%)** | **30 (7,50%)** | **4 (1,00%)** |
 
 - \* 4 dòng thuộc *Thiền tông chỉ nam tự* (`VPO_03 PDF 25` bị trắng trong bản in gốc nên giữ trống `Dịch âm`).
-- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `196` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`4.716` ô).
+- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `196` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`11.835` bản sửa).

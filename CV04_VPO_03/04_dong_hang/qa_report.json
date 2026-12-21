@@ -2,12 +2,12 @@
   "total_pairs": 6057,
   "valid_pairs": 6057,
   "valid_checked_pairs": 6057,
-  "error_pairs": 37,
-  "num_error_pairs": 37,
-  "clean_pairs": 6020,
+  "error_pairs": 34,
+  "num_error_pairs": 34,
+  "clean_pairs": 6023,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.006109,
-  "heuristic_flag_rate": 0.006109,
+  "error_rate": 0.005613,
+  "heuristic_flag_rate": 0.005613,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 34,
+    "OMISSION": 31,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,34 +26,26 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 34,
+    "OMISSION": 31,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 3
   },
   "missing_count": 0,
-  "omission_count": 34,
+  "omission_count": 31,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
   "number_mismatch_count": 3,
   "issues": [
     {
-      "row_index": 72,
+      "row_index": 38,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.60 < 0.7 (3 Viet words / 5 Han chars).",
-      "han": "從容謂朕曰。",
-      "viet": "ung dung bảo:"
-    },
-    {
-      "row_index": 88,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
-      "han": "官币曰。",
-      "viet": "Sư bảo:"
+      "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
+      "han": "念父母之於子者。",
+      "viet": "Trẫm nghĩ: cha mẹ"
     },
     {
       "row_index": 99,
@@ -61,7 +53,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (6 Viet words / 9 Han chars).",
       "han": "與朕相遇。興言痛切曰。",
-      "viet": "Gặp Trẫm, ông thống thiết nói:"
+      "viet": "Gặp trẫm, ông đau đớn nói:"
     },
     {
       "row_index": 104,
@@ -69,7 +61,7 @@
       "severity": "warning",
       "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
       "han": "至於三尺之童。皆知陛下作民父母矣。",
-      "viet": "Cho đến đứa bé lên bảy cũng biết Bệ hạ là cha mẹ dân."
+      "viet": "Cho đến đứa trẻ lên bảy cũng biết bệ hạ là bậc cha mẹ dân."
     },
     {
       "row_index": 140,
@@ -77,22 +69,14 @@
       "severity": "warning",
       "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
       "han": "師一覽而三嘆曰。",
-      "viet": "Sư xem qua liền tán thán rằng:"
-    },
-    {
-      "row_index": 186,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.60 < 0.7 (3 Viet words / 5 Han chars).",
-      "han": "因執而迷者。",
-      "viet": "chấp mà, mề,"
+      "viet": "Mới đọc qua một lần, sư đã mấy phen tán thưởng, nói:"
     },
     {
       "row_index": 258,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "貌則枯。年則高。饞在前硬在後。",
+      "han": "貌則枯。年則高。饐在前硬在後。",
       "viet": "mặt võ tuổi cao, ăn uống nghẹn vướng."
     },
     {
@@ -100,8 +84,8 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "遞相食敢那時追悔。",
-      "viet": "cần xê làm nhan."
+      "han": "遞相食噉那時追悔。",
+      "viet": "cắn xé lẫn nhau."
     },
     {
       "row_index": 1059,
@@ -112,28 +96,12 @@
       "viet": "Phép của Phật là như thế."
     },
     {
-      "row_index": 1088,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (7 Viet words / 14 Han chars).",
-      "han": "昨夜紙貪筵上樂今朝不覺醉難醒。",
-      "viet": "Buồi tối mải bui trên yến tiệc,"
-    },
-    {
-      "row_index": 1264,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "不唤作竹篦卽",
-      "viet": "không gọi là."
-    },
-    {
       "row_index": 1292,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (2 Viet words / 4 Han chars).",
       "han": "馬腹裏去。",
-      "viet": "bụng ngưa,"
+      "viet": "bụng ngựa,"
     },
     {
       "row_index": 1304,
@@ -165,7 +133,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
       "han": "自從無始無量劫來。",
-      "viet": "từ muôn kiếp ([] tới nay,"
+      "viet": "từ muôn kiếp tới nay,"
     },
     {
       "row_index": 1634,
@@ -189,7 +157,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
       "han": "茲因懺悔之儀輒效獻焚之禮。",
-      "viet": "Vì phép sám hói, làm lễ dâng hương"
+      "viet": "Vì phép sám hối, làm lễ dâng hương"
     },
     {
       "row_index": 1937,
@@ -205,7 +173,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "臣某等。",
-      "viet": "bọn chúng:"
+      "viet": "bọn chúng"
     },
     {
       "row_index": 2208,
@@ -232,6 +200,14 @@
       "viet": "CHIẾC GẬY"
     },
     {
+      "row_index": 3165,
+      "category": "OMISSION",
+      "severity": "warning",
+      "reason": "Length ratio 0.60 < 0.7 (3 Viet words / 5 Han chars).",
+      "han": "僧無語。頌曰。",
+      "viet": "Tăng không đáp"
+    },
+    {
       "row_index": 3351,
       "category": "OMISSION",
       "severity": "warning",
@@ -245,7 +221,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (8 Viet words / 13 Han chars).",
       "han": "甲子二百八十二。公主所享年也。",
-      "viet": "Công chúa thọ được 282 ngày giáp tỷ"
+      "viet": "Công chúa thọ được 282 ngày giáp tý"
     },
     {
       "row_index": 3793,
@@ -253,7 +229,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (12 Viet words / 24 Han chars).",
       "han": "興隆元年癸巳四月十二日義夫四朝元老平章軍國重事立。",
-      "viet": "chùng là Nguyên lão bốn triên Binh chương quần quốc trọng sư"
+      "viet": "chồng là Nguyên lão bốn triều, Bình chương quân quốc trọng sự"
     },
     {
       "row_index": 4034,
@@ -277,7 +253,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
       "han": "奈何喫粥喫齋。",
-      "viet": "Cờ sao ăn chảo,"
+      "viet": "Cớ sao ăn cháo,"
     },
     {
       "row_index": 5228,
@@ -301,15 +277,15 @@
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
       "han": "胡塵不敢動兮。千古昇平。",
-      "viet": "Giặc lan muôn thuở thăng bình,"
+      "viet": "Giặc tan muôn thuở thăng bình,"
     },
     {
       "row_index": 5375,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (8 Viet words / 16 Han chars).",
-      "han": "信知不在閭河之險兮。惟在懿德之莫京。",
-      "viet": "Tai đâu đất: hiềm, cổi mình đirc. cao."
+      "han": "信知不在關河之險兮。惟在懿德之莫京。",
+      "viet": "Tại đâu đất hiểm, cốt mình đức cao."
     },
     {
       "row_index": 5992,
@@ -317,7 +293,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
       "han": "迥出塵之仙骨。凛辟穀之癯顏。",
-      "viet": "Tiên phong đạo cốt: khác xa trần gian"
+      "viet": "Tiên phong đạo cốt; khác xa trần gian."
     },
     {
       "row_index": 6044,
@@ -339,20 +315,12 @@
   "errors": [],
   "warnings": [
     {
-      "row_index": 72,
+      "row_index": 38,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.60 < 0.7 (3 Viet words / 5 Han chars).",
-      "han": "從容謂朕曰。",
-      "viet": "ung dung bảo:"
-    },
-    {
-      "row_index": 88,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
-      "han": "官币曰。",
-      "viet": "Sư bảo:"
+      "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
+      "han": "念父母之於子者。",
+      "viet": "Trẫm nghĩ: cha mẹ"
     },
     {
       "row_index": 99,
@@ -360,7 +328,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (6 Viet words / 9 Han chars).",
       "han": "與朕相遇。興言痛切曰。",
-      "viet": "Gặp Trẫm, ông thống thiết nói:"
+      "viet": "Gặp trẫm, ông đau đớn nói:"
     },
     {
       "row_index": 104,
@@ -368,7 +336,7 @@
       "severity": "warning",
       "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
       "han": "至於三尺之童。皆知陛下作民父母矣。",
-      "viet": "Cho đến đứa bé lên bảy cũng biết Bệ hạ là cha mẹ dân."
+      "viet": "Cho đến đứa trẻ lên bảy cũng biết bệ hạ là bậc cha mẹ dân."
     },
     {
       "row_index": 140,
@@ -376,22 +344,14 @@
       "severity": "warning",
       "reason": "Hán number(s) ['三'] not reflected in Việt translation.",
       "han": "師一覽而三嘆曰。",
-      "viet": "Sư xem qua liền tán thán rằng:"
-    },
-    {
-      "row_index": 186,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.60 < 0.7 (3 Viet words / 5 Han chars).",
-      "han": "因執而迷者。",
-      "viet": "chấp mà, mề,"
+      "viet": "Mới đọc qua một lần, sư đã mấy phen tán thưởng, nói:"
     },
     {
       "row_index": 258,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "貌則枯。年則高。饞在前硬在後。",
+      "han": "貌則枯。年則高。饐在前硬在後。",
       "viet": "mặt võ tuổi cao, ăn uống nghẹn vướng."
     },
     {
@@ -399,8 +359,8 @@
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "遞相食敢那時追悔。",
-      "viet": "cần xê làm nhan."
+      "han": "遞相食噉那時追悔。",
+      "viet": "cắn xé lẫn nhau."
     },
     {
       "row_index": 1059,
@@ -411,28 +371,12 @@
       "viet": "Phép của Phật là như thế."
     },
     {
-      "row_index": 1088,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (7 Viet words / 14 Han chars).",
-      "han": "昨夜紙貪筵上樂今朝不覺醉難醒。",
-      "viet": "Buồi tối mải bui trên yến tiệc,"
-    },
-    {
-      "row_index": 1264,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "不唤作竹篦卽",
-      "viet": "không gọi là."
-    },
-    {
       "row_index": 1292,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (2 Viet words / 4 Han chars).",
       "han": "馬腹裏去。",
-      "viet": "bụng ngưa,"
+      "viet": "bụng ngựa,"
     },
     {
       "row_index": 1304,
@@ -464,7 +408,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
       "han": "自從無始無量劫來。",
-      "viet": "từ muôn kiếp ([] tới nay,"
+      "viet": "từ muôn kiếp tới nay,"
     },
     {
       "row_index": 1634,
@@ -488,7 +432,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
       "han": "茲因懺悔之儀輒效獻焚之禮。",
-      "viet": "Vì phép sám hói, làm lễ dâng hương"
+      "viet": "Vì phép sám hối, làm lễ dâng hương"
     },
     {
       "row_index": 1937,
@@ -504,7 +448,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "臣某等。",
-      "viet": "bọn chúng:"
+      "viet": "bọn chúng"
     },
     {
       "row_index": 2208,
@@ -531,6 +475,14 @@
       "viet": "CHIẾC GẬY"
     },
     {
+      "row_index": 3165,
+      "category": "OMISSION",
+      "severity": "warning",
+      "reason": "Length ratio 0.60 < 0.7 (3 Viet words / 5 Han chars).",
+      "han": "僧無語。頌曰。",
+      "viet": "Tăng không đáp"
+    },
+    {
       "row_index": 3351,
       "category": "OMISSION",
       "severity": "warning",
@@ -544,7 +496,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (8 Viet words / 13 Han chars).",
       "han": "甲子二百八十二。公主所享年也。",
-      "viet": "Công chúa thọ được 282 ngày giáp tỷ"
+      "viet": "Công chúa thọ được 282 ngày giáp tý"
     },
     {
       "row_index": 3793,
@@ -552,7 +504,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (12 Viet words / 24 Han chars).",
       "han": "興隆元年癸巳四月十二日義夫四朝元老平章軍國重事立。",
-      "viet": "chùng là Nguyên lão bốn triên Binh chương quần quốc trọng sư"
+      "viet": "chồng là Nguyên lão bốn triều, Bình chương quân quốc trọng sự"
     },
     {
       "row_index": 4034,
@@ -576,7 +528,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
       "han": "奈何喫粥喫齋。",
-      "viet": "Cờ sao ăn chảo,"
+      "viet": "Cớ sao ăn cháo,"
     },
     {
       "row_index": 5228,
@@ -600,15 +552,15 @@
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
       "han": "胡塵不敢動兮。千古昇平。",
-      "viet": "Giặc lan muôn thuở thăng bình,"
+      "viet": "Giặc tan muôn thuở thăng bình,"
     },
     {
       "row_index": 5375,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (8 Viet words / 16 Han chars).",
-      "han": "信知不在閭河之險兮。惟在懿德之莫京。",
-      "viet": "Tai đâu đất: hiềm, cổi mình đirc. cao."
+      "han": "信知不在關河之險兮。惟在懿德之莫京。",
+      "viet": "Tại đâu đất hiểm, cốt mình đức cao."
     },
     {
       "row_index": 5992,
@@ -616,7 +568,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
       "han": "迥出塵之仙骨。凛辟穀之癯顏。",
-      "viet": "Tiên phong đạo cốt: khác xa trần gian"
+      "viet": "Tiên phong đạo cốt; khác xa trần gian."
     },
     {
       "row_index": 6044,
@@ -970,8 +922,8 @@
     "body_rows": 5728,
     "body_rows_without_structural_errors": 5728,
     "body_rows_with_translation": 5728,
-    "body_rows_flagged_by_qa": 34,
-    "body_qa_flag_rate": 0.005936,
+    "body_rows_flagged_by_qa": 31,
+    "body_qa_flag_rate": 0.005412,
     "print_review_spans": 374,
     "print_review_rows": 4771,
     "print_review_net_rows": 877
@@ -5757,17 +5709,13 @@
     ],
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [
-      73,
-      89,
+      39,
       100,
       105,
       141,
-      187,
       259,
       461,
       1060,
-      1089,
-      1265,
       1293,
       1305,
       1469,
@@ -5780,6 +5728,7 @@
       1982,
       2209,
       2251,
+      3166,
       3779,
       3794,
       4035,
