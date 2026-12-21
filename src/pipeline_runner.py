@@ -1,7 +1,7 @@
 """End-to-End Pipeline Runner for Group CV04 (VPO_01, VPO_02, VPO_03).
 
 Strictly implements all requirements from `Lab 2. Dóng hàng Hán-Việt.pdf` and
-Mentor Lưu Như's official demo review feedback:
+Official CV04 deliverable specifications:
 1. Every work in an anthology includes an explicit **title row** (`Tiêu đề bài`)
    right before its main content rows, with the title's Hán, Dịch âm, Dịch nghĩa,
    and Dịch thơ placed in their respective columns.

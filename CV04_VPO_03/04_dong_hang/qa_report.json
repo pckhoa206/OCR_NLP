@@ -2,12 +2,12 @@
   "total_pairs": 6057,
   "valid_pairs": 6057,
   "valid_checked_pairs": 6057,
-  "error_pairs": 42,
-  "num_error_pairs": 42,
-  "clean_pairs": 6015,
+  "error_pairs": 41,
+  "num_error_pairs": 41,
+  "clean_pairs": 6016,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.006934,
-  "heuristic_flag_rate": 0.006934,
+  "error_rate": 0.006769,
+  "heuristic_flag_rate": 0.006769,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 36,
+    "OMISSION": 35,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 36,
+    "OMISSION": 35,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 6
   },
   "missing_count": 0,
-  "omission_count": 36,
+  "omission_count": 35,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -230,14 +230,6 @@
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
       "han": "自從無始無量劫來。",
       "viet": "từ bao kiếp tới nay,"
-    },
-    {
-      "row_index": 2323,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.62 < 0.7 (8 Viet words / 13 Han chars).",
-      "han": "一顏藏識絕攀綠顧疑團俱破碎",
-      "viet": "Hai nguyền tạng thức dứt mọi vấn vương."
     },
     {
       "row_index": 2577,
@@ -569,14 +561,6 @@
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
       "han": "自從無始無量劫來。",
       "viet": "từ bao kiếp tới nay,"
-    },
-    {
-      "row_index": 2323,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.62 < 0.7 (8 Viet words / 13 Han chars).",
-      "han": "一顏藏識絕攀綠顧疑團俱破碎",
-      "viet": "Hai nguyền tạng thức dứt mọi vấn vương."
     },
     {
       "row_index": 2577,
@@ -1050,25 +1034,19 @@
     "body_rows": 5728,
     "body_rows_without_structural_errors": 5728,
     "body_rows_with_translation": 5728,
-    "body_rows_flagged_by_qa": 39,
-    "body_qa_flag_rate": 0.006809,
+    "body_rows_flagged_by_qa": 38,
+    "body_qa_flag_rate": 0.006634,
     "print_review_spans": 374,
     "print_review_rows": 4771,
     "print_review_net_rows": 877
   },
   "phonetic_review": {
-    "body_candidate_count": 10,
+    "body_candidate_count": 4,
     "tsv_lines": [
       730,
       1203,
       1267,
-      2324,
-      3059,
-      3194,
-      3549,
-      4376,
-      5253,
-      5490
+      3194
     ]
   },
   "source_review": {
@@ -5874,23 +5852,17 @@
       1982,
       2209,
       2251,
-      2324,
       3056,
-      3059,
       3194,
-      3549,
       3779,
       3794,
       4035,
       4318,
-      4376,
       4631,
       4806,
       5229,
-      5253,
       5375,
       5376,
-      5490,
       5907,
       5993,
       6045,

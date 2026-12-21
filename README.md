@@ -14,18 +14,18 @@ Ba bộ PDF scan có **1.600 trang OCR** (`1.570` trang đầu vào dóng hàng)
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.152 | 25 | 1.177 | 1.152 | 23/1.152 (2,00%) |
 | [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.075 | 179 | 2.254 | 2.072 | 31/2.075 (1,49%) |
-| [VPO_03](CV04_VPO_03/README.md) | 811 | 787 | 5.728 | 329 | 6.057 | 5.581 | 42/5.728 (0,73%) |
-| **Tổng** | **1.600** | **1.570** | **8.955** | **533** | **9.488** | **8.805** | **96/8.955 (1,07%)** |
+| [VPO_03](CV04_VPO_03/README.md) | 811 | 787 | 5.728 | 329 | 6.057 | 5.581 | 41/5.728 (0,72%) |
+| **Tổng** | **1.600** | **1.570** | **8.955** | **533** | **9.488** | **8.805** | **95/8.955 (1,06%)** |
 
 Toàn bộ `8.955` dòng nội dung đều có ít nhất một cột `Dịch nghĩa` hoặc `Dịch thơ` (riêng *Thạch Hào lại* và *Thu dạ lữ hoài ngâm* ở `VPO_01` để trống `Dịch nghĩa` theo đúng bản in).
 
 ### Kiểm tra toàn bộ và đối soát bản in (Sau Vòng 4)
 
-- **Kiểm tra tự động & quét lệch (`detect_drift.py`)**: `0` lỗi cấu trúc/thiếu vế/định dạng; cả 3 cuốn đạt **`0 / 0 / 0 / 0`** (0 cụm lệch Hán–âm liên tiếp ≥3, 0 rò rỉ tiểu sử Type B, 0 dồn đoạn Type C, 0 lỗi ranh giới trang `VPO_02`, 0 dòng Hán vỡ/rớt chữ; cờ lệch Hán–âm giảm mạnh từ `145` xuống còn **`40`**). Trên `9.488` dòng (gồm tiêu đề) chỉ còn `96` dòng kích hoạt cờ QA tự động (**`1,01%`**).
-- **Hiệu đính 4 vòng**: Vòng 1 (`config/print_review.json`, `64` cụm), Vòng 2 (`config/realign_review.json`, `451` cụm phủ `3.649/3.649` dòng sai ghép/ranh + khôi phục Batch A `VPO_03` PDF `688–703`), Vòng 3 (`config/polish_review.json`, `196` cụm quét sạch toàn bộ 3 cuốn + đổi `phien_am.txt` → `dich_am.txt`), và **Vòng 4 (`config/ocr_corrections.json`, `4.650` ô hiệu đính OCR đối chiếu ảnh scan: VPO_01 `768`, VPO_02 `367`, VPO_03 `3.515`)**.
-- **Kiểm toán mẫu ngẫu nhiên đối chiếu ảnh scan (Vòng 4)**: giảm từ `8,3%` (`50/600` dòng, CI 95%: `6,4–10,8%`) xuống còn **`6,0%` (`18/300` dòng, Wilson CI 95%: `3,8–9,3%`)** — chắc chắn dưới `10%` với độ tin cậy 95% (và toàn bộ `18` ca mẫu đều đã được sửa bổ sung). Chi tiết tại [`docs/LICH_SU_SUA_STT.xlsx`](docs/LICH_SU_SUA_STT.xlsx), [`docs/5_KIEM_TOAN_CHAT_LUONG.md`](docs/5_KIEM_TOAN_CHAT_LUONG.md) và [`docs/6_TONG_HOP_SUA_BAI_VA_PHUONG_PHAP.md`](docs/6_TONG_HOP_SUA_BAI_VA_PHUONG_PHAP.md).
+- **Kiểm tra tự động & quét lệch (`detect_drift.py`)**: `0` lỗi cấu trúc/thiếu vế/định dạng; cả 3 cuốn đạt **`0 / 0 / 0 / 0`** (0 cụm lệch Hán–âm liên tiếp ≥3, 0 rò rỉ tiểu sử Type B, 0 dồn đoạn Type C, 0 lỗi ranh giới trang `VPO_02`, 0 dòng Hán vỡ/rớt chữ; cờ lệch Hán–âm giảm mạnh từ `145` xuống còn **`30`**). Trên `9.488` dòng (gồm tiêu đề) chỉ còn `95` dòng kích hoạt cờ QA tự động (**`1,00%`**).
+- **Hiệu đính 4 vòng**: Vòng 1 (`config/print_review.json`, `64` cụm), Vòng 2 (`config/realign_review.json`, `451` cụm phủ `3.649/3.649` dòng sai ghép/ranh + khôi phục Batch A `VPO_03` PDF `688–703`), Vòng 3 (`config/polish_review.json`, `196` cụm quét sạch toàn bộ 3 cuốn + đổi `phien_am.txt` → `dich_am.txt`), và **Vòng 4 (`config/ocr_corrections.json`, `4.687` ô hiệu đính OCR đối chiếu ảnh scan: VPO_01 `772`, VPO_02 `378`, VPO_03 `3.537`)**.
+- **Kiểm toán mẫu ngẫu nhiên đối chiếu ảnh scan (Vòng 4)**: giảm từ `8,3%` (`50/600` dòng, CI 95%: `6,4–10,8%`) xuống còn **`6,0%` (`18/300` dòng, Wilson CI 95%: `3,8–9,3%`)** — chắc chắn dưới `10%` với độ tin cậy 95% (và toàn bộ `18` ca mẫu đều đã được sửa bổ sung). Chi tiết tại [`docs/LICH_SU_SUA_STT.xlsx`](docs/LICH_SU_SUA_STT.xlsx), [`docs/2_KIEM_TOAN_CHAT_LUONG.md`](docs/2_KIEM_TOAN_CHAT_LUONG.md) và [`docs/3_TONG_HOP_SUA_BAI_VA_PHUONG_PHAP.md`](docs/3_TONG_HOP_SUA_BAI_VA_PHUONG_PHAP.md).
 
-> **Phân công đóng góp (4/4 thành viên đạt ≥ 2.000 cặp hợp lệ)**: Khoa `2.214` cặp (`334` trang OCR), Hiếu `2.152` cặp (`368` trang OCR), Khánh `2.245` cặp (`489` trang OCR), Kin `2.194` cặp (`409` trang OCR). Chi tiết tại [`docs/SAN_LUONG_THANH_VIEN.xlsx`](docs/SAN_LUONG_THANH_VIEN.xlsx) và [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
+> **Phân công đóng góp (4/4 thành viên đạt ≥ 2.000 cặp hợp lệ)**: Khoa `2.215` cặp (`334` trang OCR), Hiếu `2.152` cặp (`368` trang OCR), Khánh `2.244` cặp (`489` trang OCR), Kin `2.194` cặp (`409` trang OCR). Chi tiết tại [`docs/SAN_LUONG_THANH_VIEN.xlsx`](docs/SAN_LUONG_THANH_VIEN.xlsx) và [`docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md`](docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md).
 
 ---
 
@@ -42,7 +42,7 @@ Toàn bộ `8.955` dòng nội dung đều có ít nhất một cột `Dịch ng
 │   ├── print_review.json             # Hiệu đính Vòng 1 theo bản in của ba cuốn
 │   ├── realign_review.json           # Hiệu đính Vòng 2 (451 cụm dóng lại toàn bộ sai ghép/ranh)
 │   ├── polish_review.json            # Hiệu đính Vòng 3 (196 cụm quét sạch toàn bộ ba cuốn)
-│   └── ocr_corrections.json          # Hiệu đính OCR Vòng 4 (4.650 ô đối chiếu trực tiếp ảnh scan)
+│   └── ocr_corrections.json          # Hiệu đính OCR Vòng 4 (4.687 ô đối chiếu trực tiếp ảnh scan)
 ├── raw_data/                         # (git-ignored) 3 PDF gốc, Thông tin dữ liệu.png, Thiền Tông Chỉ Nam Tự.txt
 ├── CV04_VPO_01/                      # 01_nguon/, 02_ocr_tho/, 03_text_sach/, 04_dong_hang/, README.md
 ├── CV04_VPO_02/                      # (tương tự, từ Phần Ba đến đầu Phụ lục 2, PDF 134–547)
@@ -53,7 +53,7 @@ Toàn bộ `8.955` dòng nội dung đều có ít nhất một cột `Dịch ng
 │                                     # workbench_editor, print_review, corpus_pipeline, pipeline_runner
 ├── web_app/app.py                    # Streamlit CAT Workbench (xem tiến độ, sửa/ghép/xóa, đối soát ảnh)
 ├── docs/                             # CV04_Report.{pdf,tex}, SAN_LUONG_THANH_VIEN.xlsx, LICH_SU_SUA_STT.xlsx,
-│                                     # DOI_CHIEU_TUNG_DONG.xlsx, GHI_CHU_BAN_IN.xlsx, 1..6_*.{md,json}, 2 tệp hướng dẫn
+│                                     # DOI_CHIEU_TUNG_DONG.xlsx, GHI_CHU_BAN_IN.xlsx, 1..3_*.md, 2 tệp hướng dẫn
 ├── tools/                            # detect_drift.py, export_submission_sheets.py
 └── tests/test_suite.py               # 20 unit & integration tests
 ```

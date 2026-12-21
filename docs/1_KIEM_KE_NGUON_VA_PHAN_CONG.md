@@ -1,0 +1,78 @@
+# Kiểm Kê Nguồn Dữ Liệu, Ngoại Lệ Bản In Và Phân Công Nhóm CV04
+
+Tài liệu tổng hợp kiểm kê 3 bộ sách nguồn scan, danh sách các trang loại trừ và bài khuyết bản gốc, cùng phân công khối lượng và sản lượng hợp lệ của 4 thành viên nhóm **CV04**.
+
+---
+
+## 1. Bảng Kiểm Kê 3 Bộ Sách Nguồn
+
+| Trường | `CV04_VPO_01` (`VPO_01`) | `CV04_VPO_02` (`VPO_02`) | `CV04_VPO_03` (`VPO_03`) |
+| :--- | :--- | :--- | :--- |
+| **Tên tài liệu** | *Hán Văn Tinh Túy* (Lãng Nhân) | *Thể loại từ Việt Nam thời trung đại: Văn bản – Tác giả – Tác phẩm* (Phạm Văn Ánh) | *Thơ văn Lý–Trần*, Tập II, Quyển Thượng (Nguyễn Huệ Chi chủ biên) |
+| **Loại nguồn** | Thơ / văn cổ song ngữ | Từ khúc Việt Nam trung đại | Thơ / văn xuôi / bia ký Lý–Trần |
+| **Tệp gốc (`raw_data/`)** | `Hán văn tinh tuý - Lãng Nhân.pdf` | `Thể loại từ VN thời trung đại - Phạm Văn Ánh.pdf` | `Thơ văn Lý-Trần tập 2 - Nguyễn Huệ Chi.pdf` |
+| **Định dạng** | PDF Scan (`386` tr) | PDF Scan (`645` tr, text layer lỗi chữ Hán) | PDF Scan (`965` tr) |
+| **Phạm vi hợp lệ** | Sách `1..375` (`PDF 7..381`), **375 trang OCR** và **375 trang nạp dóng hàng** | Phần Ba đến đầu Phụ lục 2 (`sách 127–540`, `PDF 134–547`), **414 trang OCR** và **408 trang nạp dóng hàng** | Sách `19–863` (`PDF 17–861`), **811 trang OCR** (đã bổ sung Batch A `688–703`) và **787 trang nạp dóng hàng** |
+| **Công thức lệch trang** | `pdf_page = book_page + 6` | `pdf_page = book_page + 7` *(sách `1..593`)* | `book_page = pdf_page + 2` *(từ `PDF 7`)* |
+| **Ghi chú xử lý** | Bài *Thạch Hào lại* (`PDF 100`) và *Thu dạ lữ hoài ngâm* (`PDF 367–381`) để trống cột Dịch nghĩa theo đúng bản in | Phần Một, Phần Hai (`PDF 8–133`) và `PDF 548–645` nằm ngoài phạm vi OCR; Phụ lục 3 (`PDF 552–604`) dùng để kiểm kê đối chiếu | Bổ sung bản dịch nghĩa bài 3 (*Thiền tông chỉ nam tự*) bù trang `PDF 25` bị trắng từ bản đối chiếu của nhóm |
+
+---
+
+## 2. Kiểm Kê Trang Loại Trừ Và Bài Khuyết Bản Gốc
+
+### 2.1. Các dải trang loại trừ và khôi phục theo PDF gốc
+
+| Cuốn | Dải PDF | Trang sách | Nội dung xác minh trực tiếp trên ảnh scan | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- |
+| `VPO_02` | `378–379` | `371–372` | 4 bài từ Chữ Nôm của Phạm Thái (trích *Sơ kính tân trang*, `A.1390`/`AB.275`), chỉ in phiên âm Quốc ngữ, không có nguyên văn chữ Hán | Loại trừ hợp lệ |
+| `VPO_02` | `380` | `373` | Nửa trên: Chữ Nôm Phạm Thái; nửa dưới: tiểu sử Hồ Xuân Hương + tiêu đề & 2 câu đầu *Thuật ý kiêm giản hữu nhân Mai Sơn Phủ* (`花飄飄，木蕭蕭，`) | Đã khôi phục phần mở đầu qua `config/realign_review.json` |
+| `VPO_02` | `545–547` | `538–540` | Phụ lục 2: bảng danh mục sách & điệu từ (không phải văn bản song ngữ) | Loại trừ hợp lệ |
+| `VPO_03` | `25` | `27` | Trang scan trắng; giữ trống cột Dịch âm `L89–L149`, bổ sung Dịch nghĩa *Thiền tông chỉ nam tự* | Đã bổ sung Dịch nghĩa |
+| `VPO_03` | `323–324` | `325–326` | Thuần `CHÚ THÍCH` `(3)–(28)` (không có nguyên văn chính văn mới) | Loại trừ hợp lệ |
+| `VPO_03` | `493–495` | `495–497` | Cuối bài *Thầy trò hỏi đáp* (nửa dưới `495` sang *Cư trần lạc đạo phú*) | Đã khôi phục phần hỏi đáp từ ảnh gốc |
+| `VPO_03` | `496–525` | `498–527` | Bài 205 *Cư trần lạc đạo phú* (thuần Chữ Nôm) | Loại trừ hợp lệ |
+| `VPO_03` | `526–535` | `528–537` | Thuần `CHÚ THÍCH` cho *Cư trần lạc đạo phú* | Loại trừ hợp lệ |
+| `VPO_03` | `688–703` | `690–705` | Thơ Hán–Việt thuần túy từ Bài 268 (*Mai hoa*) đến hết Bài 284 (đủ 4 lớp văn bản) | **Đã khôi phục (Batch A — 16 trang, 89 dòng sạch)** |
+| `VPO_03` | `704–714`, `716` | `706–716`, `718` | Bài 285 *Vịnh Vân Yên tự phú* (thuần Chữ Nôm) và chú thích | Loại trừ hợp lệ |
+
+### 2.2. Bài từ khuyết một phần chữ Hán & Phụ lục 3 (`VPO_02`)
+
+**Ba bài tàn khuyết một phần chữ Hán trong Phần Ba (giữ nguyên phần còn lại theo bản in):**
+
+| STT | Tác giả | Bài / Điệu từ | Trang sách / PDF | Chi tiết khuyết |
+| :-: | :--- | :--- | :-: | :--- |
+| 1 | Lý Đạo Tái (Huyền Quang) | *Tây giang nguyệt* (*"Bạch thước thị hà ứng triệu..."*) | `131–133` / `138–140` | Khuyết hạ phiến (4 câu sau đánh dấu `[...]`) |
+| 2 | Nguyễn Huy Oánh | *Toại sơ hành trạng* (*Quế chi hương*) | `214–218` / `221–225` | Khuyết 1 chữ câu cuối, ghi `霸橋[MASK]詩` |
+| 3 | Phạm Nguyễn Du | *Hành hương tử* (*Mậu Tuất niên tự kinh hồi Nghệ...*) | `296–297` / `303–304` | Khuyết hạ phiến (8 câu sau do mất tờ 30) |
+
+**Thống kê Phụ lục 3 (`PDF 552–604` — ảnh chụp nguyên bản chữ Hán dùng để kiểm kê đối chiếu):**
+
+| STT | Quyển / Tác giả | Nguồn | Trang sách / PDF | Đã dịch ở Phần Ba | Chỉ có chữ Hán |
+| :-: | :--- | :--- | :-: | :--- | :--- |
+| 1 | *Thạc Đình di cảo* — Nguyễn Huy Oánh | `A.3135` | `547–556` / `554–563` | `9/9` bài từ | `0` bài từ |
+| 2 | *Hoa Thiều ngâm lục* — Phan Huy Chú | `A.2041` | `557–566` / `564–573` | `1` Tựa + `8/8` bài từ | `9` bài thơ thất ngôn đi kèm |
+| 3 | *Lưu Hương kí* — Hồ Xuân Hương | `HN.336` | `567–571` / `574–578` | `4/4` bài từ | `1` bài *Thu tứ ca* + lời ghi |
+| 4 | *Cổ Duệ từ* — Nguyễn Phúc Miên Thẩm | *Từ học quý san* (1936) | `572–596` / `579–604` | `6/114` bài từ + Bạt | `108` bài từ (`98` đề mục) |
+
+---
+
+## 3. Phân Công 4 Thành Viên Và Sản Lượng Hợp Lệ (Sau Vòng 4)
+
+Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `PDF 7` của `VPO_01`) được cấu hình trong [`config/member_splits.json`](../config/member_splits.json) và truy vết từng dòng tại `CV04_VPO_0x/04_dong_hang/VPO_0x_provenance.tsv`:
+
+| Thành viên | Mã | `VPO_01` (PDF / cặp hợp lệ) | `VPO_02` (PDF / cặp hợp lệ) | `VPO_03` (PDF / cặp hợp lệ) | Trang OCR | Tổng nội dung | Cặp hợp lệ (bỏ trùng) | Tiêu đề | Định mức ≥ 2.000 |
+| :--- | :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
+| **Trần Trung Hiếu** | `hieu` | `102–195` (`292`) | `238–341` (`535`) | `153–322` (`1.325`) | `368` | `2.158` | **`2.152`** | `124` | Đạt (`+152`) |
+| **Lê Gia Khánh** | `khanh` | `196–289` (`299`) | `342–444` (`507`) | `323–647` (`1.438`) | `489` | `2.257` | **`2.244`** | `181` | Đạt (`+244`) |
+| **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`246`) | `134–237` (`498`) | `17–152` (`1.471`) | `334` | `2.342` | **`2.215`** | `88` | Đạt (`+215`) |
+| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`532`) | `648–861` (`1.347`) | `409` | `2.198` | **`2.194`** | `140` | Đạt (`+194`) |
+| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.581** | **1.600** | **8.955** | **`8.805`** | **533** | **Đạt 4/4** |
+
+- Toàn bộ tập dữ liệu sau Vòng 4 gồm **9.488 dòng** (`533` dòng tiêu đề + `8.955` dòng nội dung = **`8.805` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
+- Chi tiết sản lượng và đối chiếu lưu tại [SAN_LUONG_THANH_VIEN.xlsx](SAN_LUONG_THANH_VIEN.xlsx), [LICH_SU_SUA_STT.xlsx](LICH_SU_SUA_STT.xlsx) và [GHI_CHU_BAN_IN.xlsx](GHI_CHU_BAN_IN.xlsx).
+
+---
+
+## 4. Quy Chuẩn Đầu Ra
+- **4 cột cố định**: `Hán` – `Dịch âm` – `Dịch nghĩa` – `Dịch thơ`; mỗi tác phẩm có 1 dòng tiêu đề riêng trước nội dung chính; cột khuyết ở nguyên bản để `""`; chữ khuyết bản in ghi `[MASK]`.
+- **Đồng bộ tệp bàn giao**: Mỗi thư mục `CV04_VPO_0x/` gồm `01_nguon/` (PNG 300 DPI), `02_ocr_tho/{han,viet}/` (JSON OCR thô), `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` (UTF-8 NFC, khớp 1–1 từng dòng với bảng dóng hàng), `04_dong_hang/VPO_0x_parallel.{tsv,xlsx}` (khớp 100% từng ô), `VPO_0x_provenance.tsv`, `qa_report.json`, `word_coverage_report.json` và `README.md`.
