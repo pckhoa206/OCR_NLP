@@ -126,4 +126,4 @@ CV04_VPO_0x/
 - **Chất lượng**: Khi đối soát, tính tỷ lệ trên các cặp đã kiểm tra hợp lệ. Theo đề, ngưỡng nghiệm thu là không quá 30%, mục tiêu nội bộ không quá 20%. Các lỗi phát hiện phải được sửa và rà trường hợp tương tự. Tỷ lệ cờ tự động và số dòng tiêu đề được báo trong sheet THONG_KE và qa_report.json.
 - **Không chứa**: mật khẩu, token/API key (`kaggle.json`, `.env`), thư mục tạm (`.venv/`, `staging/`, `__pycache__/`).
 - **Không đặt tên** kiểu `final`, `final2`, `final_new`.
-- **Hạn nộp** theo thông báo là 23h59 ngày 30/11/2026. ZIP gồm dữ liệu và một báo cáo dưới 5 trang. Tên ZIP theo mẫu `MãĐềTài_MSV1_MSV2_MSV3_MSV4.zip`, với MSSV nhóm trưởng đứng đầu rồi đến các thành viên theo thứ tự đăng ký. [Báo cáo PDF](docs/CV04_Report.pdf)
+- **Hạn nộp** theo thông báo là 23h59 ngày 21/12/2026. ZIP gồm dữ liệu và một báo cáo dưới 5 trang. Tên ZIP theo mẫu `MãĐềTài_MSV1_MSV2_MSV3_MSV4.zip`, với MSSV nhóm trưởng đứng đầu rồi đến các thành viên theo thứ tự đăng ký. [Báo cáo PDF](docs/CV04_Report.pdf)
