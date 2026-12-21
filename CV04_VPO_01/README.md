@@ -6,7 +6,7 @@
 - **Ánh xạ và phạm vi.** Số trang PDF = số trang sách + 6. Xử lý trang sách 1–375 (PDF 7–381), đủ **375 trang OCR và 375 trang đầu vào dóng hàng**. Trong đó có 187 trang PDF chẵn mang phần chữ Hán (PDF 8–380). Trang lẻ đối diện chứa tiêu đề hoặc dịch thơ.
 - **Loại trừ và khuyết bản dịch.** PDF 1–6 là bìa và lời nói đầu. PDF 382–386 (trang sách 376–380) là mục lục cuối sách. Các bài thiếu bản dịch nghĩa vẫn được giữ với ô Dịch nghĩa trống, chẳng hạn *Thạch Hào lại* (PDF 100) và *Thu dạ lữ hoài ngâm* (PDF 367–381).
 
-## 2. Thống kê và tự kiểm tra (Sau Vòng 3)
+## 2. Thống kê và tự kiểm tra (Sau Vòng 4)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
@@ -15,9 +15,9 @@
 | Tổng dòng trong TSV và dữ liệu Excel | 1.177 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 1.177 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.152 |
-| Dòng nội dung có cờ QA tự động | 24/1.152 (2,08%) |
+| Dòng nội dung có cờ QA tự động | 23/1.152 (2,00%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 24/1.177 (2,04%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật).
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 23/1.177 (1,95%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau Vòng 4 (`config/ocr_corrections.json`, 768 ô hiệu đính theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
 
 ## 3. Phương pháp dóng hàng
 

@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 32,
-  "num_error_pairs": 32,
-  "clean_pairs": 2222,
+  "error_pairs": 31,
+  "num_error_pairs": 31,
+  "clean_pairs": 2223,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.014197,
-  "heuristic_flag_rate": 0.014197,
+  "error_rate": 0.013753,
+  "heuristic_flag_rate": 0.013753,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 30,
+    "OMISSION": 29,
     "ADDITION": 2,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 30,
+    "OMISSION": 29,
     "ADDITION": 2,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 30,
+  "omission_count": 29,
   "addition_count": 2,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -192,12 +192,12 @@
       "viet": "(Điệu Cán khê sa)"
     },
     {
-      "row_index": 1295,
+      "row_index": 1302,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.08 < 0.7 (1 Viet words / 13 Han chars).",
-      "han": "檳榔詞，奉呈南策府東堂裴貴台",
-      "viet": "vương."
+      "reason": "Length ratio 0.36 < 0.7 (4 Viet words / 11 Han chars).",
+      "han": "瞻望東堂。旅遊何感瀆恩光。",
+      "viet": "Ngóng nhìn Đông Đường"
     },
     {
       "row_index": 1322,
@@ -262,14 +262,6 @@
       "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
       "han": "美人睡起（望江南）",
       "viet": "NGƯỜI Đẹp NGÙ DẬY"
-    },
-    {
-      "row_index": 1924,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.17 < 0.7 (1 Viet words / 6 Han chars).",
-      "han": "水仙花（憶漢月）",
-      "viet": "TITHTION"
     },
     {
       "row_index": 2114,
@@ -451,12 +443,12 @@
       "viet": "(Điệu Cán khê sa)"
     },
     {
-      "row_index": 1295,
+      "row_index": 1302,
       "category": "OMISSION",
       "severity": "warning",
-      "reason": "Length ratio 0.08 < 0.7 (1 Viet words / 13 Han chars).",
-      "han": "檳榔詞，奉呈南策府東堂裴貴台",
-      "viet": "vương."
+      "reason": "Length ratio 0.36 < 0.7 (4 Viet words / 11 Han chars).",
+      "han": "瞻望東堂。旅遊何感瀆恩光。",
+      "viet": "Ngóng nhìn Đông Đường"
     },
     {
       "row_index": 1322,
@@ -521,14 +513,6 @@
       "reason": "Length ratio 0.57 < 0.7 (4 Viet words / 7 Han chars).",
       "han": "美人睡起（望江南）",
       "viet": "NGƯỜI Đẹp NGÙ DẬY"
-    },
-    {
-      "row_index": 1924,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.17 < 0.7 (1 Viet words / 6 Han chars).",
-      "han": "水仙花（憶漢月）",
-      "viet": "TITHTION"
     },
     {
       "row_index": 2114,
@@ -740,30 +724,27 @@
     "body_rows": 2075,
     "body_rows_without_structural_errors": 2075,
     "body_rows_with_translation": 2075,
-    "body_rows_flagged_by_qa": 19,
-    "body_qa_flag_rate": 0.009157,
+    "body_rows_flagged_by_qa": 20,
+    "body_qa_flag_rate": 0.009639,
     "print_review_spans": 232,
     "print_review_rows": 1965,
     "print_review_net_rows": 80
   },
   "phonetic_review": {
-    "body_candidate_count": 33,
+    "body_candidate_count": 30,
     "tsv_lines": [
       82,
       571,
       609,
       637,
       640,
-      709,
       717,
-      728,
       807,
       873,
       974,
       1259,
       1263,
       1290,
-      1303,
       1307,
       1316,
       1521,
@@ -2769,9 +2750,7 @@
       610,
       637,
       640,
-      709,
       717,
-      728,
       767,
       807,
       873,

@@ -26,10 +26,10 @@
       "book_code": "VPO_02",
       "total_rows": 2254,
       "body_rows": 2075,
-      "median_dn_chars": 32,
+      "median_dn_chars": 32.0,
       "median_dt_chars": 23,
       "counts": {
-        "phonetic_drift_flags": 33,
+        "phonetic_drift_flags": 30,
         "phonetic_drift_runs_ge3": 0,
         "type_c_dumps": 0,
         "type_b_leakages": 0,
@@ -38,10 +38,10 @@
       },
       "by_member": {
         "hieu": {
-          "phonetic_drift_flags": 10
+          "phonetic_drift_flags": 8
         },
         "khanh": {
-          "phonetic_drift_flags": 12
+          "phonetic_drift_flags": 11
         },
         "khoa": {
           "phonetic_drift_flags": 1
@@ -119,19 +119,6 @@
           "dich_am": "Cửu thập tụ thuần Ngũ tam hi độc"
         },
         {
-          "stt": 709,
-          "page_han": 265,
-          "page_viet": 266,
-          "member": "hieu",
-          "work_id": 65,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 9,
-          "mismatches": 0,
-          "han": "屋見天根。",
-          "dich_am": "Ốc kiến Thiên Căn. Ốc kiến Thiên Côn (căn)"
-        },
-        {
           "stt": 717,
           "page_han": 267,
           "page_viet": 268,
@@ -143,19 +130,6 @@
           "mismatches": 6,
           "han": "水去東南無畫夜",
           "dich_am": "(Sinh tra tử) Thuỷ khứ đông nam vô trú dạ,"
-        },
-        {
-          "stt": 728,
-          "page_han": 269,
-          "page_viet": 270,
-          "member": "hieu",
-          "work_id": 67,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 8,
-          "mismatches": 3,
-          "han": "朝庭赤子",
-          "dich_am": "Quốc gia phiên li, Triều đình xích tử,"
         },
         {
           "stt": 807,
@@ -234,19 +208,6 @@
           "mismatches": 5,
           "han": "捲盡浮雲見月光，",
           "dich_am": "(Cán khê sa) Quyền tân phù vân kiến nguyệt quang."
-        },
-        {
-          "stt": 1303,
-          "page_han": 371,
-          "page_viet": 372,
-          "member": "khanh",
-          "work_id": 112,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 11,
-          "mismatches": 0,
-          "han": "瞻望東堂。",
-          "dich_am": "Chiêm vọng Đông Đường Lữ du hà cảm độc ân quang."
         },
         {
           "stt": 1307,
@@ -508,7 +469,7 @@
       "median_dn_chars": 36.0,
       "median_dt_chars": 31.0,
       "counts": {
-        "phonetic_drift_flags": 14,
+        "phonetic_drift_flags": 10,
         "phonetic_drift_runs_ge3": 0,
         "type_c_dumps": 0,
         "type_b_leakages": 0,
@@ -520,13 +481,13 @@
           "phonetic_drift_flags": 1
         },
         "khanh": {
-          "phonetic_drift_flags": 5
+          "phonetic_drift_flags": 3
         },
         "khoa": {
           "phonetic_drift_flags": 4
         },
         "kin": {
-          "phonetic_drift_flags": 4,
+          "phonetic_drift_flags": 2,
           "tiny_han_long_viet": 1
         }
       },
@@ -624,32 +585,6 @@
           "dich_am": "Sinh như trước sam. Tỷ như thoát khô (khóa)"
         },
         {
-          "stt": 4096,
-          "page_han": 558,
-          "page_viet": 558,
-          "member": "khanh",
-          "work_id": 188,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 7,
-          "mismatches": 2,
-          "han": "勢壓外城",
-          "dich_am": "Thế áp Vân-nam tái ngoại thành."
-        },
-        {
-          "stt": 4350,
-          "page_han": 604,
-          "page_viet": 604,
-          "member": "khanh",
-          "work_id": 213,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 7,
-          "mismatches": 0,
-          "han": "水漲方池",
-          "dich_am": "Thủy trưởng phương trì nhất nhấn khai."
-        },
-        {
           "stt": 4376,
           "page_han": 610,
           "page_viet": 610,
@@ -687,32 +622,6 @@
           "mismatches": 6,
           "han": "紹豐三年日月左司郎中左諫議大夫張漢超升市記。",
           "dich_am": "Thiệu Phong tam niên nhật Tả ty lang trùng, Tả giản nghị đại phu"
-        },
-        {
-          "stt": 5557,
-          "page_han": 769,
-          "page_viet": 769,
-          "member": "kin",
-          "work_id": 281,
-          "is_title": 0,
-          "char_count": 4,
-          "syllable_count": 7,
-          "mismatches": 1,
-          "han": "穴收名又",
-          "dich_am": "Hồ huyệt thu danh hựu nhất kỳ."
-        },
-        {
-          "stt": 5819,
-          "page_han": 822,
-          "page_viet": 822,
-          "member": "kin",
-          "work_id": 312,
-          "is_title": 0,
-          "char_count": 8,
-          "syllable_count": 8,
-          "mismatches": 4,
-          "han": "幾長江如練水映空",
-          "dich_am": "Trường giang như luyện thúy ảnh 2a không,"
         }
       ],
       "type_c_dumps": [],
@@ -735,7 +644,7 @@
     }
   },
   "totals": {
-    "phonetic_drift_flags": 47,
+    "phonetic_drift_flags": 40,
     "phonetic_drift_runs_ge3": 0,
     "type_c_dumps": 0,
     "type_b_leakages": 0,

@@ -30,7 +30,7 @@ Ba bài khuyết một phần chữ Hán và 3 câu khuyết Dịch âm tại ra
 
 Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Nguyên bản chữ Hán)*, ở trang sách 545–596 (PDF 552–604), dùng để đối chiếu khi kiểm kê.
 
-## 2. Thống kê và tự kiểm tra (Sau Vòng 3)
+## 2. Thống kê và tự kiểm tra (Sau Vòng 4)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
@@ -39,9 +39,9 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 | Tổng dòng trong TSV và dữ liệu Excel | 2.254 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 2.254 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.075 |
-| Dòng nội dung có cờ QA tự động | 33/2.075 (1,59%) |
+| Dòng nội dung có cờ QA tự động | 31/2.075 (1,49%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 33/2.254 (1,46%) dòng kích hoạt cờ QA tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 31/2.254 (1,38%) dòng kích hoạt cờ QA tự động (đã bổ sung 367 ô hiệu đính OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
 
 ## 3. Phương pháp dóng hàng
 

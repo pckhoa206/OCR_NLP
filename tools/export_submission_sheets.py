@@ -8,9 +8,9 @@ Reads live outputs from:
 - `/tmp/instructor_feedback.xlsx` (if downloaded from Google Sheets)
 
 Produces:
-- `docs/CHANGELOG_STT.xlsx`
+- `docs/LICH_SU_SUA_STT.xlsx`
 - `docs/SAN_LUONG_THANH_VIEN.xlsx`
-- `docs/notes.xlsx`
+- `docs/GHI_CHU_BAN_IN.xlsx`
 - `docs/DOI_CHIEU_TUNG_DONG.xlsx` (when `/tmp/instructor_feedback.xlsx` is available)
 - `docs/MAU_48H_VPO_03_7242_7253.md`
 """
@@ -66,7 +66,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
     lines = tsv_path.read_text(encoding="utf-8").splitlines()
     headers = tuple(lines[0].split("\t"))
     rows = [tuple(line.split("\t")) for line in lines[1:] if line.strip()]
-    out_path = workspace_root / "docs" / "CHANGELOG_STT.xlsx"
+    out_path = workspace_root / "docs" / "LICH_SU_SUA_STT.xlsx"
     by_book = Counter(r[0] for r in rows)
     export_xlsx_zero_dep(
         rows,
@@ -225,9 +225,11 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         ("VPO_03", f"PDF 640–642 / Sách tr. 642–644 (S182, STT cũ 7211–7258, nay {s182_range})", "Cụm mẫu 48h (Văn bia Trường Tân)", "Đã loại toàn bộ phần tiểu sử Pháp Loa bị lọt vào cột Việt và dóng lại đúng 25 hàng Hán–Âm–Nghĩa (1 tiêu đề + 24 câu) khớp bản in gốc. Sửa lỗi OCR theo ảnh PDF 640–641: 乃迹 → 乃逓 (= 遞, đọc 'đệ'), 以青 → 以壽, 峽塏 → 爽塏, an chỉ → an chi."),
         ("VPO_03", "PDF 640–642 (Văn bia Trường Tân, câu 嗣德元年…, 粵庚申春…, 乃逓原碑…)", "Khác biệt bản in (giữ nguyên)", "Câu 粵庚申春…: bản chép bia viết dị thể thêm bộ 山 bên trái cho cả hai chữ của cụm 爽塏 (đọc 'sảng khải'); bản dịch nghĩa ở câu 嗣德元年… bỏ 'hương mục Lê Trọng Tiến' và ghi 'Hoàng Trọng Tiến' (Hán 黃重信, âm 'Tín'), còn câu 乃逓原碑… lược vế 立于址之右。永爲祀事. Giữ nguyên bản in, chỉ ghi chú."),
         ("VPO_02", "L1350 (PDF 381–386), L1815 (PDF 472–475), L2033 (PDF 511–513)", "Khuyết Dịch âm giữa trang bản in", "3 câu thơ từ khúc của VPO_02 bị ấn bản gốc bỏ qua phần Dịch âm tại ranh chuyển trang (PDF 383→384, 473→474, 511→512); cột Dịch âm giữ trống đúng nguyên bản, Hán–Dịch nghĩa–Dịch thơ giữ đủ."),
-        ("VPO_01..03", "Vòng 3 (config/polish_review.json — 179 cụm)", "Quét sạch lỗi ranh giới & khuyết cột", "Sau phản hồi mẫu 48h và rà soát bổ sung 6 cụm kiểm toán cuối, nhóm đã xử lý toàn bộ 179 cụm có chênh lệch Hán–Dịch âm >40%, tỷ lệ Việt/Hán cực đoan hoặc khuyết Dịch âm (14 cụm VPO_01, 86 cụm VPO_02, 79 cụm VPO_03); đồng bộ 03_text_sach thành han.txt, dich_am.txt, dich_nghia.txt, dich_tho.txt và chuẩn hóa chữ khuyết bia đá sang [MASK]."),
+        ("VPO_02", "PDF 330–331 / Sách tr. 323–324 (L1068–L1070)", "Khuyết vế dịch nghĩa trong bản in gốc", "Trang 324 sách in bỏ qua vế dịch nghĩa của câu 楓陛彤弓湛露。; giữ nguyên bản dịch in ở L1069, xóa ký tự thừa 'X' (số bài X.) dính vào cuối L1070."),
+        ("VPO_01..03", "Vòng 3 (config/polish_review.json — 196 cụm)", "Quét sạch lỗi ranh giới, Hán vỡ & tách 4 tệp sạch", "Xử lý toàn bộ 196 cụm chênh lệch Hán–Dịch âm >40%, tỷ lệ Việt/Hán cực đoan, khuyết Dịch âm và 17 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc (14 cụm VPO_01, 87 VPO_02, 95 VPO_03); đổi phien_am.txt thành dich_am.txt và đồng bộ 4 tệp UTF-8 NFC (han.txt, dich_am.txt, dich_nghia.txt, dich_tho.txt)."),
+        ("VPO_01..03", "Vòng 4 (config/ocr_corrections.json — 4.650 ô)", "Hiệu đính OCR đối chiếu ảnh scan trên toàn cục", "Bổ sung 4.650 bản sửa ô (VPO_01: 768, VPO_02: 367, VPO_03: 3.515) xử lý nhầm chữ Hán, giản thể → phồn thể, sai dấu thanh/âm tiết dịch âm, xóa số chú thích thừa và khắc phục các lỗi tiêu đề/rớt chữ; giữ nguyên lỗi in gốc/dị thể theo ảnh scan. Kiểm toán mẫu ngẫu nhiên đối chiếu ảnh giảm từ 8,3% (50/600, CI 95%: 6,4–10,8%) xuống 6,0% (18/300, CI 95%: 3,8–9,3%) và đã sửa luôn 18 ca mẫu."),
     ]
-    out_path = workspace_root / "docs" / "notes.xlsx"
+    out_path = workspace_root / "docs" / "GHI_CHU_BAN_IN.xlsx"
     export_xlsx_zero_dep(
         notes_rows,
         str(out_path),

@@ -1,4 +1,21 @@
-# Kiểm Toán Chất Lượng Mẫu Phân Tầng 400 Dòng (Sau Vòng 3 Hoàn Chỉnh — CV04)
+# Kiểm Toán Chất Lượng Ngữ Liệu Song Song Hán–Việt (Sau Vòng 4 — CV04)
+
+## 0. Kết quả kiểm toán mẫu ngẫu nhiên đối chiếu trực tiếp ảnh scan (Vòng 4 — `config/ocr_corrections.json`)
+
+- **Phạm vi hiệu đính Vòng 4**: Bổ sung **`4.650` ô hiệu đính OCR** đối chiếu trực tiếp ảnh scan gốc (`VPO_01`: `768` ô, `VPO_02`: `367` ô, `VPO_03`: `3.515` ô) trong `config/ocr_corrections.json`, áp dụng tự động qua `apply_cell_corrections` trong `src/corpus_pipeline.py`.
+- **Nội dung sửa**: Sửa lỗi nhận dạng chữ Hán, chuẩn hóa giản thể → phồn thể đúng bản in, sửa lỗi dấu thanh/âm tiết ở cột `Dịch âm`, khắc phục tiêu đề/rớt chữ và loại bỏ số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách.
+- **Đánh giá hiệu quả bằng soi mẫu ngẫu nhiên đối chiếu ảnh scan**:
+
+| Thời điểm kiểm toán | Số dòng lỗi / Mẫu soi ảnh | Tỷ lệ lỗi ước tính | Khoảng tin cậy 95% (Wilson) |
+| :--- | :---: | :---: | :---: |
+| Đầu đợt Vòng 4 (trước khi sửa OCR) | `50 / 600` dòng | `8,3%` | `6,4% – 10,8%` |
+| **Sau Vòng 4 (mẫu ngẫu nhiên mới)** | **`18 / 300` dòng** | **`6,0%`** | **`3,8% – 9,3%`** |
+
+- **Kết luận Vòng 4**: Với độ tin cậy `95%`, tỷ lệ lỗi OCR thực tế toàn cục hiện **dưới `10%`** (vượt xa ngưỡng nghiệm thu `≤ 30%` và mục tiêu nội bộ `≤ 20%`). Toàn bộ `18` ca lỗi phát hiện trong mẫu mới cũng đã được sửa bổ sung; phần lỗi còn tồn đọng chủ yếu là sai dấu thanh nhỏ ở cột `Dịch âm` của `VPO_03`. Cờ QA tự động toàn cục giảm còn **`96 / 9.488` (`1,01%`)**, cờ lệch Hán–âm giảm từ `145` xuống **`40`**, và `detect_drift.py` giữ vững **`0 / 0 / 0 / 0`**.
+
+---
+
+## Lịch sử đối chiếu: Kiểm Toán Mẫu Phân Tầng 400 Dòng (Sau Vòng 3)
 
 - **Phương pháp**: **Kiểm toán bán tự động có AI hỗ trợ (Automated + AI-assisted sample audit)** trên bộ dữ liệu Vòng 3 hoàn chỉnh (`config/polish_review.json` gồm `179` cụm); yêu cầu **4 thành viên đối soát chéo xác nhận thủ công** ở mục 3 trước khi nộp bản cuối cùng.
 - **Hạt giống lấy mẫu cố định**: `random.Random(20261215)` (cùng thiết kế và bộ quy tắc rà tự động với Vòng 2 để so sánh trực tiếp trước/sau Vòng 3).

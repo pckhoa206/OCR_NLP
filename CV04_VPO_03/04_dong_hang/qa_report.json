@@ -2,12 +2,12 @@
   "total_pairs": 6057,
   "valid_pairs": 6057,
   "valid_checked_pairs": 6057,
-  "error_pairs": 43,
-  "num_error_pairs": 43,
-  "clean_pairs": 6014,
+  "error_pairs": 42,
+  "num_error_pairs": 42,
+  "clean_pairs": 6015,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.007099,
-  "heuristic_flag_rate": 0.007099,
+  "error_rate": 0.006934,
+  "heuristic_flag_rate": 0.006934,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 37,
+    "OMISSION": 36,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 37,
+    "OMISSION": 36,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 6
   },
   "missing_count": 0,
-  "omission_count": 37,
+  "omission_count": 36,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -102,14 +102,6 @@
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
       "han": "遞相食敢那時追悔。",
       "viet": "cần xê làm nhan."
-    },
-    {
-      "row_index": 582,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.39 < 0.7 (7 Viet words / 18 Han chars).",
-      "han": "誰教一物尚存。佛亦非心亦非。真也入假也入。",
-      "viet": "thi khiến sao một vài văn còn,"
     },
     {
       "row_index": 1059,
@@ -449,14 +441,6 @@
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
       "han": "遞相食敢那時追悔。",
       "viet": "cần xê làm nhan."
-    },
-    {
-      "row_index": 582,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.39 < 0.7 (7 Viet words / 18 Han chars).",
-      "han": "誰教一物尚存。佛亦非心亦非。真也入假也入。",
-      "viet": "thi khiến sao một vài văn còn,"
     },
     {
       "row_index": 1059,
@@ -1066,14 +1050,14 @@
     "body_rows": 5728,
     "body_rows_without_structural_errors": 5728,
     "body_rows_with_translation": 5728,
-    "body_rows_flagged_by_qa": 40,
-    "body_qa_flag_rate": 0.006983,
+    "body_rows_flagged_by_qa": 39,
+    "body_qa_flag_rate": 0.006809,
     "print_review_spans": 374,
     "print_review_rows": 4771,
     "print_review_net_rows": 877
   },
   "phonetic_review": {
-    "body_candidate_count": 14,
+    "body_candidate_count": 10,
     "tsv_lines": [
       730,
       1203,
@@ -1082,13 +1066,9 @@
       3059,
       3194,
       3549,
-      4096,
-      4350,
       4376,
       5253,
-      5490,
-      5557,
-      5819
+      5490
     ]
   },
   "source_review": {
@@ -5876,7 +5856,6 @@
       187,
       259,
       461,
-      583,
       730,
       1060,
       1089,
@@ -5903,9 +5882,7 @@
       3779,
       3794,
       4035,
-      4096,
       4318,
-      4350,
       4376,
       4631,
       4806,
@@ -5914,8 +5891,6 @@
       5375,
       5376,
       5490,
-      5557,
-      5819,
       5907,
       5993,
       6045,

@@ -338,13 +338,13 @@ def audit_all_books(workspace_root: Path = ROOT_DIR) -> Dict[str, Any]:
     report["totals"] = dict(report["totals"])
     docs_dir = workspace_root / "docs"
     docs_dir.mkdir(parents=True, exist_ok=True)
-    json_out = docs_dir / "4_KIEM_TOAN_DRIFT.json"
+    json_out = docs_dir / "4_KIEM_TOAN_LECH_HANG.json"
     json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines: List[str] = [
-        "# Kiểm toán lỗi tồn đọng sau Vòng 2 (`tools/detect_drift.py`)",
+        "# Kiểm toán lỗi tồn đọng toàn cục sau Vòng 4 (`tools/detect_drift.py`)",
         "",
-        "Báo cáo tự động quét 5 nhóm lỗi tiềm ẩn trên toàn bộ ngữ liệu sau vòng 2:",
+        "Báo cáo tự động quét 5 nhóm lỗi tiềm ẩn trên toàn bộ ngữ liệu sau vòng 4:",
         "",
         "| Cuốn | Dòng nội dung | Cờ lệch Hán–Âm | Cụm lệch Hán–Âm (≥3) | Dồn vần/dịch (Type C) | Lọt tiểu sử/chú thích (Type B) | Hán vỡ/ngắn ≤2 chữ | Lỗi ranh trang VPO_02 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -400,7 +400,7 @@ def audit_all_books(workspace_root: Path = ROOT_DIR) -> Dict[str, Any]:
                 )
         md_lines.append("")
 
-    md_out = docs_dir / "4_KIEM_TOAN_DRIFT.md"
+    md_out = docs_dir / "4_KIEM_TOAN_LECH_HANG.md"
     md_out.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     return report
 

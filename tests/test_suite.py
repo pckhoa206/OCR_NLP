@@ -490,9 +490,9 @@ class TestCV04PipelineSuite(unittest.TestCase):
     def test_round2_submission_spreadsheets_and_zero_pending(self) -> None:
         docs_dir = ROOT_DIR / "docs"
         for fname in (
-            "CHANGELOG_STT.xlsx",
+            "LICH_SU_SUA_STT.xlsx",
             "SAN_LUONG_THANH_VIEN.xlsx",
-            "notes.xlsx",
+            "GHI_CHU_BAN_IN.xlsx",
             "DOI_CHIEU_TUNG_DONG.xlsx",
         ):
             p = docs_dir / fname
