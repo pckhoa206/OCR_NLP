@@ -12,22 +12,26 @@
 | 25 | Chọn trang OCR | Trang scan trắng; bổ sung Dịch nghĩa từ tệp riêng, giữ trống Dịch âm `L89–L149` |
 | 493–525 | Chọn trang OCR / Khôi phục | PDF 493–495 đã chép bổ sung cuối bài *Thầy trò hỏi đáp*; PDF 496–525 là *Cư trần lạc đạo phú* và *Đắc thú lâm tuyền thành đạo ca* (Chữ Nôm) |
 | 688–703 | Đã khôi phục (Batch A) | 16 trang thơ Hán–Việt thuần túy (Bài 268 *Mai hoa* đến hết Bài 284, `89` dòng sạch gồm tiêu đề) |
-| 323–324, 526–535, 704–714, 716 | Loại trừ hợp lệ | Trang thuần khảo đính/chú thích hoặc Chữ Nôm *Vịnh Vân-yên tự phú* |
+| 323–324, 526–535, 704–714, 716 | Loại trừ hợp lệ | Trang thuần khảo đính/chú thích hoặc Chữ Nôm *Vịnh Vân-yên tự phú* và *Tức cảnh* (bài 286, PDF 716) |
 | 862–965 | Ngoài phạm vi | *Giáo tử phú* (Chữ Nôm), khảo đính, sách dẫn và mục lục cuối sách |
+
+### Các bài chép bổ sung
+
+Sau *Phiến minh*, dòng 6058–6126 gồm 11 bài khôi phục từ ảnh theo thứ tự trang PDF. Có 58 dòng nội dung, trong đó 48 dòng thơ có đủ bốn lớp và 10 dòng văn xuôi của bài 343 không có dịch thơ. Cột `page_han` và `page_viet` của bảng truy vết ghi trang nguồn của từng dòng. Riêng bài *Mai*, nghĩa ở PDF 460 và thơ ở PDF 461. Xem danh sách trong [kiểm kê nguồn](../docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md).
 
 ## 2. Thống kê và tự kiểm tra (Sau đợt đối chiếu cuối)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **5.728** |
-| Cặp hợp lệ sau khi loại trùng | 5.560 |
-| Dòng tiêu đề bài | 329 |
-| Tổng dòng trong TSV và dữ liệu Excel | 6.057 |
-| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.057 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.728 |
-| Dòng nội dung có cờ QA tự động | 26/5.728 (0,45%) |
+| Cặp nội dung, không tính tiêu đề | **5.786** |
+| Cặp hợp lệ sau khi loại trùng | 5.618 |
+| Dòng tiêu đề bài | 340 |
+| Tổng dòng trong TSV và dữ liệu Excel | 6.126 |
+| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.126 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.786 |
+| Dòng nội dung có cờ QA tự động | 25/5.786 (0,43%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 29/6.057 (0,48%) dòng kích hoạt cờ QA tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 28/6.126 (0,46%) dòng kích hoạt cờ QA tự động.
 
 ## 3. Phương pháp dóng hàng
 
@@ -40,7 +44,7 @@ Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn 
 
 1. Phân đoạn tác phẩm theo mốc mục lục, tiêu đề và tọa độ hai cột; dóng thơ/kệ theo dòng và văn xuôi theo ranh câu bản dịch nghĩa.
 2. **Vòng 2 (`realign_review.json`)**: Khôi phục Batch A (`688–703`), Batch B1 (14 cụm / 295 hàng *Thơ Tuệ Trung*, *Tuệ Trung ngữ lục*, *Lê Văn Hưu sử luận*), Batch B2 và cụm hiệu đính trọng điểm *Văn bia Trường Tân* (`PDF 640–642`).
-3. **Vòng 3 (`polish_review.json`)**: Rà thêm **102 cụm** (xử lý dứt điểm các đoạn gộp/dồn câu ở `L3059–3086`, `L3365–3385`, `L5096–5131`, *Niệm Phật luận*, *Sám hối tị căn tội*, *Dĩ Lý đức giám Lê luận*, *Quá Bành-trạch phỏng Đào Tiềm cựu cư*, toàn bộ 16 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc, loại chú thích lọt nhầm, chuẩn hóa ký tự khuyết bia đá sang `[MASK]` ở `PDF 624–638`).
+3. **Vòng 3 (`polish_review.json`)**: Rà thêm **103 cụm** (xử lý dứt điểm các đoạn gộp/dồn câu ở `L3059–3086`, `L3365–3385`, `L5096–5131`, *Niệm Phật luận*, *Sám hối tị căn tội*, *Dĩ Lý đức giám Lê luận*, *Quá Bành-trạch phỏng Đào Tiềm cựu cư*, toàn bộ 16 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc, loại chú thích lọt nhầm, chuẩn hóa ký tự khuyết bia đá sang `[MASK]` ở `PDF 624–638`).
 4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.419 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
 
 ## 4. Cấu trúc thư mục

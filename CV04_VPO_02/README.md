@@ -25,6 +25,8 @@ Ba bài khuyết một phần chữ Hán trong bản in được giữ đúng ng
 | Nguyễn Huy Oánh, *Toại sơ hành trạng* (*Quế chi hương*) | 214–218 / 221–225 | Khuyết một chữ ở câu cuối, ghi `霸橋[MASK]詩` |
 | Phạm Nguyễn Du, *Hành hương tử* | 296–297 / 303–304 | Khuyết hạ phiến (tám câu sau) do mất tờ 30 |
 
+Ở dòng 13, câu “Chim ba chân đậu trên mũ.” trên PDF 140 kết thúc phần còn lại của thượng phiến. Dòng 306 đã có đủ hai vế mặt trời và mặt trăng trên PDF 192. Bài *Tam Điệp sơn* giữ đúng hai lần lặp ở dòng 1269–1270 theo PDF 366–368.
+
 ### 1.2. Ảnh nguyên bản chữ Hán trong Phụ lục 3 của sách
 
 Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Nguyên bản chữ Hán)*, ở trang sách 545–596 (PDF 552–604), dùng để đối chiếu khi kiểm kê.
@@ -39,9 +41,9 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 | Tổng dòng trong TSV và dữ liệu Excel | 2.254 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 2.254 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.075 |
-| Dòng nội dung có cờ QA tự động | 6/2.075 (0,29%) |
+| Dòng nội dung có cờ QA tự động | 4/2.075 (0,19%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 7/2.254 (0,31%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.547 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 5/2.254 (0,22%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.547 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
 
 ## 3. Phương pháp dóng hàng
 

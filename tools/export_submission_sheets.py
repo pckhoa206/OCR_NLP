@@ -58,6 +58,8 @@ def revisions(root: Path):
 
 
 def span_size(span: str) -> int:
+    if not span:
+        return 0
     ends = span.split("–")
     return int(ends[-1]) - int(ends[0]) + 1
 
@@ -70,7 +72,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         values = iter(wb["DONG_HANG"].values)
         headers = next(values)[:9] + ("Đợt", "Xử lý")
         rows = [tuple(row[:9]) + ("Lịch sử · STT toàn nhóm", "")
-                for row in values if not str(row[1]).startswith("R5-")]
+                for row in values if not str(row[1]).startswith(("R5-", "R6-"))]
         wb.close()
     assert len(rows) == 452
     titles = {}
@@ -83,14 +85,19 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             if meta["is_title"] == "1":
                 title = cells[2] or cells[1] or cells[0]
             titles[code, meta["stt"]] = (title, meta["member"])
-    for index, item in enumerate(revisions(workspace_root), 1):
+    rounds = Counter()
+    for item in revisions(workspace_root):
+        phase = "R6" if item["group"] == "R6" else "R5"
+        rounds[phase] += 1
+        label = ("Bổ sung sau 7ad7d88" if phase == "R6"
+                 else f'{item["group"]} · 6414997 → 7ad7d88')
         code, old, new = item["book"], item["baseline"], item["current"]
         first = int(new.split("–")[0])
         sources = [titles[code, str(i)] for i in range(first, first + span_size(new))]
         title = " / ".join(dict.fromkeys(t for t, m in sources))
         owner = ", ".join(dict.fromkeys(m for t, m in sources))
-        rows.append((code, f"R5-{index:03}", title, item["pages"], owner, old, new,
-                     str(span_size(old)), str(span_size(new)), f'{item["group"]} · 6414997 → hiện tại · dòng từng cuốn',
+        rows.append((code, f"{phase}-{rounds[phase]:03}", title, item["pages"], owner, old, new,
+                     str(span_size(old)), str(span_size(new)), label + " · dòng từng cuốn",
                      item["action"] + ". " + item["note"]))
     by_book = Counter(r[0] for r in rows)
     export_xlsx_zero_dep(
@@ -99,12 +106,13 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         headers=headers,
         stats={
             "Tổng số cụm đã ghi nhận": len(rows),
-            "Cụm đối chiếu đợt cuối": len(rows) - 452,
+            "Dải đối chiếu R5": rounds["R5"],
+            "Dải bổ sung R6": rounds["R6"],
             "Số cụm VPO_01": by_book.get("VPO_01", 0),
             "Số cụm VPO_02": by_book.get("VPO_02", 0),
             "Số cụm VPO_03": by_book.get("VPO_03", 0),
-            "Dòng trước đợt cuối (6414997)": sum(int(r[7]) for r in rows[452:]),
-            "Dòng sau đợt cuối": sum(int(r[8]) for r in rows[452:]),
+            "Dòng đã sửa tại R6": sum(int(r[7]) for r in rows if r[1].startswith("R6-")),
+            "Dòng thêm tại R6": sum(int(r[8])-int(r[7]) for r in rows if r[1].startswith("R6-")),
         },
     )
     return out_path
@@ -244,7 +252,9 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         ("VPO_02", "PDF 545–547 (Sách tr. 538–540)", "Loại trừ hợp lệ (Phụ lục)", "Bảng danh mục thư tịch và các điệu từ (Phụ lục 2), không phải văn bản song ngữ Hán–Việt."),
         ("VPO_03", "PDF 25 (Sách tr. 27)", "Bổ sung trang trắng bản in", "Trang 25 PDF gốc bị trắng; đã bổ sung bản dịch nghĩa bài 3 (Thiền tông chỉ nam tự) từ nguồn đối chiếu của nhóm."),
         ("VPO_03", "PDF 323–324, 526–535, 704–714", "Loại trừ hợp lệ (Chú thích / Chữ Nôm)", "PDF 323–324 & 526–535 là thuần CHÚ THÍCH; PDF 496–525 là Cư trần lạc đạo phú (Chữ Nôm); PDF 704–714 là Vịnh Vân Yên tự phú (Chữ Nôm + chú thích)."),
-        ("VPO_03", "PDF 716 (Sách tr. 718)", "Loại trừ hợp lệ (Chữ Nôm)", "Trang PDF 716 thuộc phần nối tiếp Vịnh Vân Yên tự phú / chú thích Chữ Nôm nên nằm trong phạm vi loại trừ hợp lệ, không đưa vào dóng hàng."),
+        ("VPO_03", "PDF 716 (Sách tr. 718)", "Loại trừ chữ Nôm", "Bài 286 Tức cảnh có văn bản chữ Nôm và phần đọc Quốc ngữ. Không đưa vào các cặp Hán–Việt."),
+        ("VPO_01", "PDF 178–179 · TSV 498", "Dịch thơ gộp ý", "Hai vế Hán cùng ứng với một dòng thơ Trăng mờ còn lúc tỏ ra, không lặp lại bản dịch."),
+        ("VPO_02", "PDF 527–529 · TSV 2115", "Bản dịch lược ý", "Phần âm có cả dụng chi chúc tụng và dụng chi yến thưởng. Phần nghĩa chuyển từ dùng khi chúc tụng sang dùng khi sự vụ quốc gia. Giữ nguyên bản in."),
         ("VPO_03", "PDF 688–703 (Sách tr. 690–705)", "Đã khôi phục (Batch A)", "Đã bổ sung OCR/phiên tả và dóng lại toàn bộ 16 trang thơ Hán–Việt thuần túy (Bài 268 Mai hoa đến hết Bài 284, gồm 89 dòng sạch tính cả tiêu đề) thuộc phân công của Kin."),
         ("VPO_03", "PDF 393–396 (S117, Trần Quốc Tuấn)", "Đã chép tay & dóng lại", "Đã chép lại nguyên văn Hán–Phiên âm–Dịch nghĩa hai bài Đáp quốc vương tặc thế chi vấn (Bài 140) và Lâm chung di chúc (Bài 141) trực tiếp từ ảnh 0393–0395.png."),
         ("VPO_03", "STT cũ 5398–5675, 5702–5800, 5939–6049 (S096–S105, S113–S116)", "Đã chép tay & dóng lại (Batch B1)", "Đã hoàn tất đối chiếu ảnh PNG gốc và dóng lại cả 3 khối Hán hỏng (Thơ Tuệ Trung, Tuệ Trung ngữ lục, Lê Văn Hưu sử luận — 14 cụm / 295 hàng trong bảng rà soát đối chiếu); còn 0 cụm chờ Batch B."),
@@ -482,7 +492,14 @@ def export_doi_chieu_xlsx(
             entries = decisions[stt]
             assert all(i["book"] == b for i in entries)
             reply = " / ".join(i["action"] + ". " + i["note"] for i in entries)
-            page_str = " / ".join(f'PDF {i["pages"]} (TSV {i["current"]})' for i in entries)
+            references = []
+            for item in entries:
+                line = item["current"]
+                original = item["original"].split(",")
+                if item["group"] == "R6" and len(original) == span_size(line):
+                    line = str(int(line.split("–")[0]) + original.index(stt))
+                references.append(f'PDF {item["pages"]} (TSV {line})')
+            page_str = " / ".join(references)
         out_rows.append(
             (stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref, reply, page_str)
         )
@@ -508,7 +525,7 @@ def export_doi_chieu_xlsx(
         headers=headers,
         stats={
             "Tổng số hàng đối chiếu": len(out_rows),
-            "Khớp giữ nguyên": counts["khop"],
+            "Khớp ranh ở bản đầu": counts["khop"],
             "Ngoài mẫu số": counts["ngoai_mau_so"],
             "Sai ghép/ranh đã dóng lại (Vòng 2)": counts["fixed_in_round2"],
             "Không tìm thấy neo Hán trực tiếp ở vòng 2": counts["pending_batch_b"],

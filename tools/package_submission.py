@@ -1,9 +1,11 @@
-"""Build and reread a local submission ZIP, leaving previous root archives intact."""
+"""Verify a temporary submission ZIP before publishing it at the project root."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
+import fitz
+
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "staging/CV04_24122033_24122005_24122038_24122040.zip"
+ARCHIVE = ROOT / "CV04_24122033_24122005_24122038_24122040.zip"
 
 
 def files():
@@ -43,8 +45,10 @@ def files():
 
 
 def main():
+    with fitz.open(ROOT / "docs/CV04_Report.pdf") as report:
+        if report.page_count != 4:
+            raise ValueError("CV04_Report.pdf must have exactly four pages")
     manifest = list(files())
-    ARCHIVE.parent.mkdir(exist_ok=True)
     draft = ARCHIVE.with_suffix(".zip.part")
     with ZipFile(draft, "w", compression=ZIP_DEFLATED, compresslevel=5) as archive:
         for path, name in manifest:

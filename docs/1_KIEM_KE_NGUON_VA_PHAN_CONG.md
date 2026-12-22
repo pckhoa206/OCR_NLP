@@ -33,7 +33,7 @@ Tài liệu tổng hợp kiểm kê 3 bộ sách nguồn scan, danh sách các t
 | `VPO_03` | `496–525` | `498–527` | Bài 205 *Cư trần lạc đạo phú* (thuần Chữ Nôm) | Loại trừ hợp lệ |
 | `VPO_03` | `526–535` | `528–537` | Thuần `CHÚ THÍCH` cho *Cư trần lạc đạo phú* | Loại trừ hợp lệ |
 | `VPO_03` | `688–703` | `690–705` | Thơ Hán–Việt thuần túy từ Bài 268 (*Mai hoa*) đến hết Bài 284 (đủ 4 lớp văn bản) | **Đã khôi phục (Batch A — 16 trang, 89 dòng sạch)** |
-| `VPO_03` | `704–714`, `716` | `706–716`, `718` | Bài 285 *Vịnh Vân Yên tự phú* (thuần Chữ Nôm) và chú thích | Loại trừ hợp lệ |
+| `VPO_03` | `704–714`, `716` | `706–716`, `718` | Bài 285 *Vịnh Vân Yên tự phú* và chú thích, bài 286 *Tức cảnh* (PDF 716) đều bằng chữ Nôm hoặc không có cặp Hán–Việt | Loại trừ hợp lệ |
 
 ### 2.2. Bài từ khuyết một phần chữ Hán & Phụ lục 3 (`VPO_02`)
 
@@ -63,12 +63,12 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 | Thành viên | Mã | `VPO_01` (PDF / cặp hợp lệ) | `VPO_02` (PDF / cặp hợp lệ) | `VPO_03` (PDF / cặp hợp lệ) | Trang OCR | Tổng nội dung | Cặp hợp lệ (bỏ trùng) | Tiêu đề | Định mức ≥ 2.000 |
 | :--- | :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
 | **Trần Trung Hiếu** | `hieu` | `102–195` (`292`) | `238–341` (`533`) | `153–322` (`1.312`) | `368` | `2.153` | **`2.137`** | `126` | Đạt (`+137`) |
-| **Lê Gia Khánh** | `khanh` | `196–289` (`299`) | `342–444` (`507`) | `323–647` (`1.434`) | `489` | `2.253` | **`2.240`** | `179` | Đạt (`+240`) |
+| **Lê Gia Khánh** | `khanh` | `196–289` (`299`) | `342–444` (`507`) | `323–647` (`1.454`) | `489` | `2.273` | **`2.260`** | `184` | Đạt (`+260`) |
 | **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`246`) | `134–237` (`499`) | `17–152` (`1.465`) | `334` | `2.346` | **`2.210`** | `88` | Đạt (`+210`) |
-| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`533`) | `648–861` (`1.349`) | `409` | `2.203` | **`2.197`** | `140` | Đạt (`+197`) |
-| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.560** | **1.600** | **8.955** | **`8.784`** | **533** | **Đạt 4/4** |
+| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`533`) | `648–861` (`1.387`) | `409` | `2.241` | **`2.235`** | `146` | Đạt (`+235`) |
+| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.618** | **1.600** | **9.013** | **`8.842`** | **544** | **Đạt 4/4** |
 
-- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.488 dòng** (`533` dòng tiêu đề + `8.955` dòng nội dung = **`8.784` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
+- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.557 dòng** (`544` dòng tiêu đề + `9.013` dòng nội dung = **`8.842` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
 - Chi tiết sản lượng và đối chiếu lưu tại [SAN_LUONG_THANH_VIEN.xlsx](SAN_LUONG_THANH_VIEN.xlsx), [LICH_SU_SUA_STT.xlsx](LICH_SU_SUA_STT.xlsx) và [GHI_CHU_BAN_IN.xlsx](GHI_CHU_BAN_IN.xlsx).
 
 ---
@@ -78,3 +78,22 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 - **Đồng bộ tệp bàn giao**: Mỗi thư mục `CV04_VPO_0x/` gồm `01_nguon/` (PNG 300 DPI), `02_ocr_tho/{han,viet}/` (JSON OCR thô), `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` (UTF-8 NFC, khớp 1–1 từng dòng với bảng dóng hàng), `04_dong_hang/VPO_0x_parallel.{tsv,xlsx}` (khớp 100% từng ô), `VPO_0x_provenance.tsv`, `qa_report.json`, `word_coverage_report.json` và `README.md`.
 
 Khi tính sản lượng, nhóm chỉ tính lần xuất hiện đầu tiên của một bộ bốn trường nội dung. Sau khi nối trọn cụm “bọn chúng tôi”, VPO_03 dòng 1982 và 2250 trùng nhau. Toàn bộ ba cuốn có 171 dòng lặp. Các trang nguồn đã kiểm tra bằng ảnh được ưu tiên khi xác định thành viên.
+
+## Các tác phẩm khôi phục từ ảnh VPO_03
+
+Các bài này dùng ảnh đã có trong 811 trang OCR. Để giữ số dòng đã đối chiếu, nhóm đặt các bài sau *Phiến minh* theo thứ tự trang PDF và giữ số bài của sách trong bảng dưới. Mỗi dải TSV gồm một tiêu đề và các dòng nội dung. Khánh phụ trách 20 dòng nội dung đầu, Kin phụ trách 38 dòng tiếp theo.
+
+| Bài in | Tác phẩm | PDF | Dòng TSV | Nội dung |
+| ---: | --- | ---: | ---: | ---: |
+| 155 | *Tặng Trần Quang Khải* | 414–415 | 6058–6060 | 2 |
+| 182 | *Mai* | 460–461 | 6061–6065 | 4 |
+| 193 | *Thiên-trường phủ* | 470–471 | 6066–6074 | 8 |
+| 199 | *Quân tu ký* | 480 | 6075–6077 | 2 |
+| 201 | *Trúc nô minh* | 482 | 6078–6082 | 4 |
+| 302 | *Nguyệt trung quế* | 757–758 | 6083–6087 | 4 |
+| 306 | *Vãn Tư đồ Văn Huệ Vương* | 763 | 6088–6096 | 8 |
+| 314 | *Chu trung tức sự* | 775 | 6097–6105 | 8 |
+| 315 | *Cúc* | 778 | 6106–6110 | 4 |
+| 322 | *Nghệ-an hành điện* | 785 | 6111–6115 | 4 |
+| 343 | *Cử thiện ác nhân vật dĩ thị hoàng tử luận* | 817 | 6116–6126 | 10 |
+| | **Tổng** | | **69 dòng** | **58** |

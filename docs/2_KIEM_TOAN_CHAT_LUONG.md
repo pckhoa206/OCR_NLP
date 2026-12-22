@@ -1,6 +1,6 @@
 # Kiểm Toán Chất Lượng Và Quét Lệch Hàng Toàn Cục (Nhóm CV04 — Sau đợt đối chiếu cuối)
 
-Tài liệu tổng hợp kết quả kiểm định tự động (`main.py validate`, `tools/detect_drift.py`) trên toàn bộ **9.488 dòng** và kết quả kiểm toán mẫu độc lập đối chiếu trực tiếp ảnh scan gốc sau 4 vòng hiệu đính.
+Tài liệu tổng hợp kết quả kiểm định tự động (`main.py validate`, `tools/detect_drift.py`) trên toàn bộ **9.557 dòng** và kết quả kiểm toán mẫu độc lập đối chiếu trực tiếp ảnh scan gốc sau 4 vòng hiệu đính.
 
 ---
 
@@ -9,11 +9,11 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | Cuốn | Tổng dòng | Tiêu đề | Dòng nội dung | Cờ QA tự động (toàn bảng) | Cờ lệch Hán–Âm | Cụm lệch ≥3 | Dồn đoạn (Type C) | Lọt tiểu sử/chú thích (Type B) | Hán ≤2 chữ* | Lỗi ranh trang `VPO_02` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `VPO_01` | 1.177 | 25 | 1.152 | 23 (1,95%) | 0 | 0 | 0 | 0 | 0 | 0 |
-| `VPO_02` | 2.254 | 179 | 2.075 | 7 (0,31%) | 0 | 0 | 0 | 0 | 1 | 0 |
-| `VPO_03` | 6.057 | 329 | 5.728 | 29 (0,48%) | 0 | 0 | 0 | 0 | 1 | 0 |
-| **Tổng** | **9.488** | **533** | **8.955** | **59 (0,62%)** | **0** | **0** | **0** | **0** | **2** | **0** |
+| `VPO_02` | 2.254 | 179 | 2.075 | 5 (0,22%) | 0 | 0 | 0 | 0 | 1 | 0 |
+| `VPO_03` | 6.126 | 340 | 5.786 | 28 (0,46%) | 0 | 0 | 0 | 0 | 1 | 0 |
+| **Tổng** | **9.557** | **544** | **9.013** | **56 (0,59%)** | **0** | **0** | **0** | **0** | **2** | **0** |
 
-- **Cờ QA riêng thân bài (loại trừ dòng tiêu đề)**: `54 / 8.955` (`0,60%`), gồm `VPO_01`: `22/1.152` (`1,91%`), `VPO_02`: `6/2.075` (`0,29%`), `VPO_03`: `26/5.728` (`0,45%`).
+- **Cờ QA riêng thân bài (loại trừ dòng tiêu đề)**: `51 / 9.013` (`0,57%`), gồm `VPO_01`: `22/1.152` (`1,91%`), `VPO_02`: `4/2.075` (`0,19%`), `VPO_03`: `25/5.786` (`0,43%`).
 - **Đồng nhất tệp bàn giao**: 3/3 bộ sách đạt `is_valid = true`, `TSV == XLSX` 100%, 4 tệp `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` chuẩn UTF-8 NFC khớp 100% từng ký tự với TSV; `0` lỗi thiếu vế, `0` lỗi định dạng, `0` sót nhãn chú thích; **20/20** ca kiểm thử `unittest` đạt 100%.
 - *Ghi chú cột `Hán ≤2 chữ` & `Cờ lệch Hán–Âm`*: Cả 2 dòng `Hán ≤2 chữ` đều là câu nguyên bản thật sự có đúng 2 chữ Hán trong sách in (`VPO_02 L1870` `識得，` / *Thức đắc;* và `VPO_03 L4720` `拈香。` / *Niêm hương:*), không có dòng Hán vỡ/rớt chữ. Cả 3 sách đạt **`0` cờ lệch Hán–Âm**.
 
@@ -32,7 +32,7 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 
 - **Cách đếm mẫu cuối**: `13` dòng sai nội dung (chữ Hán, âm đọc, từ dịch hoặc ranh câu). Tính thêm `5` dòng chỉ sai dấu câu, ngoặc hoặc chính tả nhỏ thì là `18/150` (`12,0%`, CI `7,7% – 18,2%`).
 - **Kết luận**: Cận trên của khoảng tin cậy nằm dưới mục tiêu nội bộ `≤ 20%` và ngưỡng nghiệm thu `≤ 30%`. Các lỗi tìm thấy và lỗi cùng dạng trên cả 3 sách đã được sửa **sau khi đo** (`113` ô); chưa lấy mẫu mới sau lần sửa này nên không suy ra con số thấp hơn. Hai mẫu `600` và `300` dòng chỉ soi cột Hán và Dịch âm, không đại diện cho hai cột dịch.
-- **Phần còn thiếu đã biết ở `VPO_03`**: (1) trang PDF 25 scan trắng nên `61` dòng `L89–L149` trống Dịch âm; Dịch nghĩa `L12–L23` cũng lấy từ bản bổ sung của nhóm, không đối chiếu được với ảnh. (2) Ít nhất `11` tác phẩm ngắn có trong bản in nhưng chưa có trong bảng: *Mai* (số 182), *Thiên Trường phủ*, *Quân tu ký*, *Trúc nô minh*, *Nguyệt trung quế*, *Vãn Tư đồ Văn Huệ Vương*, *Chu trung tức sự*, *Cúc*, *Nghệ-an hành điện*, *Cử thiện ác nhân vật…*, *Tặng Trần Quang Khải*.
+- **Nguồn bổ sung của VPO_03.** Đã khôi phục cả 11 bài từng ghi nhận thiếu. [Bảng kiểm kê](1_KIEM_KE_NGUON_VA_PHAN_CONG.md) ghi rõ trang và dải dòng. PDF 25 trong tệp gốc trắng nên 61 dòng L89–149 vẫn trống Dịch âm. Dịch nghĩa L12–23 theo bản bổ sung của nhóm, chưa thể so với ảnh trang đó.
 
 ---
 
@@ -49,8 +49,11 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | **Tổng (tỷ lệ / 400)** | **`53 / 92 / 255`** | **400** | **345 (86,25%)** | **17 (4,25%)** | **4 (1,00%)** | **30 (7,50%)** | **4 (1,00%)** |
 
 - \* 4 dòng thuộc *Thiền tông chỉ nam tự* (`VPO_03 PDF 25` bị trắng trong bản in gốc nên giữ trống `Dịch âm`).
-- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `203` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`12.068` bản sửa).
+- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `204` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`12.068` bản sửa).
 
 ## Kiểm tra hồi quy theo dòng
 
-Đối chiếu bốn trường của 4.040 dòng đã khớp với bản `6414997` sau khi ánh xạ lại các vị trí tách và gộp. Có 4.039 dòng giữ nguyên từng ký tự. Riêng VPO_03 dòng 5962 đổi 空水 thành 空翠 và Không thủy thành Không thúy, giữ nguyên hai lớp dịch. Không có thay đổi ngoài 270 dòng nguồn trong phạm vi rà soát. Cả 12.068 thao tác sửa ô đều áp dụng được. Các mẫu ngẫu nhiên ở trên phản ánh thời điểm lấy mẫu trước đợt đối chiếu cuối.
+- Từ `6414997` đến `7ad7d88`, sau khi ánh xạ các dòng tách và gộp, 4.039 dòng đã xác nhận giữ nguyên cả bốn trường. Riêng VPO_03 dòng 5962 đổi 空水 thành 空翠 và Không thủy thành Không thúy, giữ nguyên hai lớp dịch.
+- Từ `7ad7d88` đến bản bổ sung, cả 4.040 dòng trên và 140 dải đối chiếu giữ nguyên. So với 9.488 dòng trước khi bổ sung, chỉ tám ô thuộc sáu dòng thay đổi. VPO_02 có hai ô dịch nghĩa và hai ô lặp thừa. VPO_03 có một ô dịch âm và ba ô dịch nghĩa của lạc khoản. Không dời dòng cũ.
+- Kiểm tra riêng 69 dòng mới với chỉ số tiêu đề, trang nguồn và bốn lớp văn bản. Không có cặp mới trùng dữ liệu cũ. Cả 12.068 thao tác sửa ô áp dụng được. Mẫu kiểm toán ngẫu nhiên ở trên phản ánh thời điểm trước đợt bổ sung.
+- Các cờ còn lại cần đọc theo ngữ cảnh. Ví dụ, hai câu Hán ở VPO_01 dòng 498 có chung một câu thơ Việt trên PDF 179. VPO_02 dòng 2115 có âm của cả hai vế nhưng PDF 529 chỉ in nghĩa của vế chúc tụng. Nhóm giữ theo bản in.

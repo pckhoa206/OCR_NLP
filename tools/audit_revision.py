@@ -15,8 +15,71 @@ BASE = "6414997"
 BOOKS = ("VPO_01", "VPO_02", "VPO_03")
 
 
-def baseline(path):
-    return subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
+def baseline(path, revision=BASE):
+    return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+
+
+def verify_followup(book, prefix, current, records):
+    """Compare with the previous release independently of the original review."""
+    def previous(suffix):
+        raw = baseline(prefix + suffix, "7ad7d88").decode("utf8")
+        return [line.split("\t") for line in raw.splitlines()]
+
+    before = previous("parallel.tsv")
+    expected = {
+        "VPO_01": set(),
+        "VPO_02": {(13, 2), (306, 2), (1270, 0), (1270, 1)},
+        "VPO_03": {(3793, 1), (3793, 2), (3794, 2), (3795, 2)},
+    }[book]
+    assert len(current) >= len(before)
+    changes = {(n, col) for n, row in enumerate(before, 1)
+               for col in range(4) if current[n-1][col] != row[col]}
+    assert changes == expected, changes ^ expected
+    if book == "VPO_02":
+        assert current[12][2] == before[12][2] + " Chim ba chân đậu trên mũ."
+        assert current[305][2] == "Mặt trời lặn về phía tây, " + before[305][2]
+        assert current[1269][0:2] == ["疊疊山，", "Điệp điệp san (sơn),"]
+    old_prov = previous("provenance.tsv")
+    prov = [line.split("\t") for line in (ROOT / (prefix + "provenance.tsv"))
+            .read_text(encoding="utf8").splitlines()]
+    assert len(prov) == len(current)+1
+    updated, added, titles = set(), set(), set()
+    for item in records:
+        lines = expand(item["current"])
+        if item["baseline"]:
+            assert item["baseline"] == item["current"] and item["original"]
+            updated.update(lines)
+        else:
+            assert not (added & lines)
+            added.update(lines)
+            titles.add(min(lines))
+        pages = expand(item["pages"])
+        for page in pages:
+            assert (ROOT / f"CV04_{book}/01_nguon/{page:04d}.png").is_file()
+        for n in lines:
+            assert set(map(int, prov[n][1:3])) <= pages
+    assert updated == {n for n, col in changes}
+    assert added == set(range(len(before)+1, len(current)+1))
+    for n, meta in enumerate(old_prov):
+        if n in updated:
+            assert meta[:2] + meta[3:] == prov[n][:2] + prov[n][3:]
+        else:
+            assert meta == prov[n], (book, n)
+    if book == "VPO_03":
+        assert len(titles) == 11 and len(added) == 69
+        assert current[3793][2].startswith("Ngày 12 tháng Tư") and current[3793][2].endswith("lập bia")
+        assert current[3794][2].startswith("Ngày 1 tháng Sáu")
+        seen = {tuple(r) for r in before}
+        for n in sorted(added):
+            row = current[n-1]
+            assert int(prov[n][0]) == n and int(prov[n][5]) == int(n in titles)
+            assert all(row[:3]) and bool(row[3]) == (n not in titles and n < 6116)
+            assert tuple(row) not in seen
+            seen.add(tuple(row))
+    else:
+        assert not added
+    print(book, len(changes), "changed cells,", len(added), "added rows since 7ad7d88")
+    return before
 
 
 def expand(text):
@@ -93,26 +156,30 @@ def run(snapshot):
             raw = (ROOT / tsv).read_bytes()
             assert unicodedata.is_normalized("NFC", raw.decode())
             current = [s.split("\t") for s in raw.decode().splitlines()]
-            assert len(rows) == len(current)
             assert check["frozen"] == {str(n): rows[n-1] for n in keep}
             assert set(map(int, check["detail"])) == target
             with (ROOT / "config/revision_log.tsv").open(encoding="utf8") as stream:
                 log = [item for item in csv.DictReader(stream, delimiter="\t") if item["book"] == book]
+            followup = [item for item in log if item["group"] == "R6"]
+            log = [item for item in log if item["group"] != "R6"]
+            previous = verify_followup(book, prefix, current, followup)
+            assert len(rows) == len(previous)
             covered, mapped = set(), {}
             old = new = 1
             for item in log:
                 src, dst = expand(item["baseline"]), expand(item["current"])
                 assert item["original"] and item["note"] and not (covered & src)
                 assert old <= min(src) and new <= min(dst)
-                assert rows[old-1:min(src)-1] == current[new-1:min(dst)-1], (book, old, new)
+                assert rows[old-1:min(src)-1] == previous[new-1:min(dst)-1], (book, old, new)
                 mapped.update((n, n + new - old) for n in range(old, min(src)))
-                same = rows[min(src)-1:max(src)] == current[min(dst)-1:max(dst)]
+                same = rows[min(src)-1:max(src)] == previous[min(dst)-1:max(dst)]
+                assert previous[min(dst)-1:max(dst)] == current[min(dst)-1:max(dst)]
                 assert same == (item["action"] == "Giữ theo bản in"), item
                 for page in expand(item["pages"]):
                     assert (ROOT / f"CV04_{book}/01_nguon/{page:04d}.png").is_file()
                 old, new = max(src)+1, max(dst)+1
                 covered.update(src)
-            assert rows[old-1:] == current[new-1:]
+            assert rows[old-1:] == previous[new-1:]
             mapped.update((n, n + new - old) for n in range(old, len(rows)+1))
             for n in keep - {5962}:
                 assert current[mapped[n]-1] == check["frozen"][str(n)], (book, n)
@@ -147,7 +214,7 @@ def run(snapshot):
                 layer = ROOT / f"CV04_{book}/03_text_sach/{name}.txt"
                 expected = "".join(x[col] + "\n" for x in current).encode()
                 assert layer.read_bytes().replace(b"\r\n", b"\n") == expected, layer
-            print(book, len(log), "reviewed spans, all other rows preserved")
+            print(book, len(log), "reviewed spans preserved, frozen layers verified")
         print(book, "protected", len(keep), "A", len(a), "B", len(b), "scope", len(target), flush=True)
 
 
@@ -156,4 +223,8 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O to enable assertions")
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", action="store_true")
-    run(parser.parse_args().snapshot)
+    snapshot = parser.parse_args().snapshot
+    if not snapshot and any(not (ROOT / "temp/revision" / (book + ".json")).exists()
+                            for book in BOOKS):
+        run(True)  # Recreate the frozen data from Git on a clean checkout.
+    run(snapshot)

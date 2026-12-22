@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 7,
-  "num_error_pairs": 7,
-  "clean_pairs": 2247,
+  "error_pairs": 5,
+  "num_error_pairs": 5,
+  "clean_pairs": 2249,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.003106,
-  "heuristic_flag_rate": 0.003106,
+  "error_rate": 0.002218,
+  "heuristic_flag_rate": 0.002218,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 7,
+    "OMISSION": 5,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,27 +26,19 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 7,
+    "OMISSION": 5,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 7,
+  "omission_count": 5,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
   "number_mismatch_count": 0,
   "issues": [
-    {
-      "row_index": 12,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
-      "han": "古稱孝子有曾參，三足之鳥冠止。",
-      "viet": "Xưa có Tăng Sâm được khen là con hiếu,"
-    },
     {
       "row_index": 41,
       "category": "OMISSION",
@@ -70,14 +62,6 @@
       "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
       "han": "陽光和煦承恩貺，楓陛彤弓湛露。",
       "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
-    },
-    {
-      "row_index": 1269,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "疊疊山，疊疊山，",
-      "viet": "Núi trùng điệp,"
     },
     {
       "row_index": 2114,
@@ -99,14 +83,6 @@
   "errors": [],
   "warnings": [
     {
-      "row_index": 12,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
-      "han": "古稱孝子有曾參，三足之鳥冠止。",
-      "viet": "Xưa có Tăng Sâm được khen là con hiếu,"
-    },
-    {
       "row_index": 41,
       "category": "OMISSION",
       "severity": "warning",
@@ -129,14 +105,6 @@
       "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
       "han": "陽光和煦承恩貺，楓陛彤弓湛露。",
       "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
-    },
-    {
-      "row_index": 1269,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "疊疊山，疊疊山，",
-      "viet": "Núi trùng điệp,"
     },
     {
       "row_index": 2114,
@@ -340,8 +308,8 @@
     "body_rows": 2075,
     "body_rows_without_structural_errors": 2075,
     "body_rows_with_translation": 2075,
-    "body_rows_flagged_by_qa": 6,
-    "body_qa_flag_rate": 0.002892,
+    "body_rows_flagged_by_qa": 4,
+    "body_qa_flag_rate": 0.001928,
     "print_review_spans": 232,
     "print_review_rows": 1965,
     "print_review_net_rows": 80
@@ -2321,10 +2289,8 @@
     ],
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [
-      13,
       42,
       1069,
-      1270,
       2115,
       2212
     ]
