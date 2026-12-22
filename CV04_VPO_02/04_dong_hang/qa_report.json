@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 5,
-  "num_error_pairs": 5,
-  "clean_pairs": 2249,
+  "error_pairs": 4,
+  "num_error_pairs": 4,
+  "clean_pairs": 2250,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.002218,
-  "heuristic_flag_rate": 0.002218,
+  "error_rate": 0.001775,
+  "heuristic_flag_rate": 0.001775,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 5,
+    "OMISSION": 4,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 5,
+    "OMISSION": 4,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 5,
+  "omission_count": 4,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -46,14 +46,6 @@
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
       "han": "二三子，",
       "viet": "Các vị,"
-    },
-    {
-      "row_index": 646,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "偶成懷次室（滿庭芳）",
-      "viet": "ẢM ẢM QUỲNH QUỲNH"
     },
     {
       "row_index": 1068,
@@ -69,7 +61,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
       "han": "用之祝頌，用之宴賞，",
-      "viet": "dùng khi chúc tụng"
+      "viet": "dùng khi chúc tụng,"
     },
     {
       "row_index": 2211,
@@ -91,14 +83,6 @@
       "viet": "Các vị,"
     },
     {
-      "row_index": 646,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
-      "han": "偶成懷次室（滿庭芳）",
-      "viet": "ẢM ẢM QUỲNH QUỲNH"
-    },
-    {
       "row_index": 1068,
       "category": "OMISSION",
       "severity": "warning",
@@ -112,7 +96,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.50 < 0.7 (4 Viet words / 8 Han chars).",
       "han": "用之祝頌，用之宴賞，",
-      "viet": "dùng khi chúc tụng"
+      "viet": "dùng khi chúc tụng,"
     },
     {
       "row_index": 2211,

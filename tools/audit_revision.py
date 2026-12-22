@@ -12,11 +12,90 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "6414997"
+SCAN_BASE = "62e112b"
 BOOKS = ("VPO_01", "VPO_02", "VPO_03")
 
 
 def baseline(path, revision=BASE):
     return subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
+
+
+def verify_scan_edits(book, prefix, current):
+    """Replay only the two OCR commits after the 11-work supplement."""
+    source = "4c95cf1"
+    prior = [s.split("\t") for s in baseline(prefix + "parallel.tsv", source).decode().splitlines()]
+    expected = {
+        "VPO_01": {(30, 2), (75, 1), (487, 3), (516, 1), (720, 1), (722, 1),
+                   (838, 3), (979, 2), (984, 2), (996, 2), (1068, 2)},
+        "VPO_02": {(2053, 2)},
+        "VPO_03": {(3762, 0), (3793, 1), (4715, 1), (4807, 1), (5434, 0)},
+    }[book]
+    config = "config/ocr_corrections.json"
+    old = json.loads(baseline(config, source))[book]
+    fixes = json.loads(baseline(config, SCAN_BASE))[book]
+    assert fixes[:len(old)] == old
+    replay = [row.copy() for row in prior]
+    for fix in fixes[len(old):]:
+        n, col = fix["stt"], fix["col"]
+        expected.remove((n, col))
+        assert replay[n-1][col] == fix["old"] != fix["new"], (book, n, col)
+        replay[n-1][col] = fix["new"]
+    assert not expected and replay == current, book
+    prov = prefix + "provenance.tsv"
+    assert baseline(prov, SCAN_BASE) == baseline(prov, source)
+    print(book, len(fixes) - len(old), "scan edits verified since", source)
+    return prior
+
+
+def verify_final(book, prefix, current, records, protected):
+    """Require a logged scan edit for each changed row and a precise page anchor for metadata."""
+    prior = [s.split("\t") for s in baseline(prefix + "parallel.tsv", SCAN_BASE).decode().splitlines()]
+    assert len(prior) == len(current)
+    config = "config/ocr_corrections.json"
+    old = json.loads(baseline(config, SCAN_BASE))[book]
+    fixes = json.loads((ROOT / config).read_bytes())[book]
+    assert fixes[:len(old)] == old
+    replay = [r.copy() for r in prior]
+    changed = set()
+    for fix in fixes[len(old):]:
+        n, col = fix["stt"], fix["col"]
+        assert n not in protected and (n, col) not in changed
+        assert replay[n-1][col] == fix["old"] != fix["new"], (book, n, col)
+        changed.add((n, col))
+        replay[n-1][col] = fix["new"]
+    assert replay == current, book
+    logged = {int(item["current"]) for item in records}
+    assert len(records) == len(logged) and logged == {n for n, col in changed}
+    assert len(changed) == dict(VPO_01=36, VPO_02=5, VPO_03=32)[book]
+    ref = ROOT / "config/reviewed_pages.tsv"
+    anchors = {}
+    for row in csv.DictReader(ref.read_text(encoding="utf8").splitlines(), delimiter="\t"):
+        if row["book"] == book:
+            n = int(row["line"])
+            assert n not in anchors and current[n-1][0] == row["han"]
+            anchors[n] = [row["page_han"], row["page_viet"]]
+    splits = json.loads((ROOT / "config/member_splits.json").read_bytes())
+    owners = {p: m for m, meta in splits["members"].items()
+              for p in meta["books"][book]["pdf_pages"]}
+    prov = prefix + "provenance.tsv"
+    before = baseline(prov, SCAN_BASE).decode().splitlines()
+    after = (ROOT / prov).read_text(encoding="utf8").splitlines()
+    assert len(after) == len(current) + 1 and after[0] == before[0]
+    updated = set()
+    for n, (a, b) in enumerate(zip(before[1:], after[1:], strict=True), 1):
+        meta = b.split("\t")
+        if n in anchors:
+            assert meta[1:3] == anchors[n], (book, n)
+        if a != b:
+            updated.add(n)
+            assert n in anchors and n not in protected, (book, n)
+            assert meta[0] == str(n) and meta[4:] == a.split("\t")[4:]
+            assert owners[int(meta[1])] == meta[3], (book, n)
+        if n in updated or n in logged:
+            for p in anchors[n]:
+                assert (ROOT / f"CV04_{book}/01_nguon/{int(p):04d}.png").is_file()
+    print(book, len(changed), "final cell edits,", len(updated), "source links updated")
+    return prior
 
 
 def verify_followup(book, prefix, current, records):
@@ -40,8 +119,7 @@ def verify_followup(book, prefix, current, records):
         assert current[305][2] == "Mặt trời lặn về phía tây, " + before[305][2]
         assert current[1269][0:2] == ["疊疊山，", "Điệp điệp san (sơn),"]
     old_prov = previous("provenance.tsv")
-    prov = [line.split("\t") for line in (ROOT / (prefix + "provenance.tsv"))
-            .read_text(encoding="utf8").splitlines()]
+    prov = [line.split("\t") for line in baseline(prefix + "provenance.tsv", "4c95cf1").decode().splitlines()]
     assert len(prov) == len(current)+1
     updated, added, titles = set(), set(), set()
     for item in records:
@@ -130,10 +208,32 @@ def links(old, rows):
     return [[old[i] for i in sorted(group)] for group in found]
 
 
+def verify_register():
+    """Keep original feedback intact and catch lost page links after OCR edits."""
+    path = "docs/DOI_CHIEU_TUNG_DONG.xlsx"
+    before = load_workbook(BytesIO(baseline(path, SCAN_BASE)), read_only=True)
+    after = load_workbook(ROOT / path, read_only=True)
+    try:
+        old = before["DONG_HANG"].iter_rows(min_row=2, values_only=True)
+        new = after["DONG_HANG"].iter_rows(min_row=2, values_only=True)
+        count = 0
+        for left, right in zip(old, new, strict=True):
+            assert left[:10] == right[:10], ("feedback changed", left[0])
+            assert not left[11] or right[11], ("missing page link", left[0])
+            count += 1
+        assert count == 8530
+        print(count, "original entries preserved, no page links lost")
+    finally:
+        before.close()
+        after.close()
+
+
 def run(snapshot):
     folder = ROOT / "temp/revision"
     folder.mkdir(parents=True, exist_ok=True)
     refs = index_old() if snapshot else None
+    if not snapshot:
+        verify_register()
     for book, a, b, keep in scopes():
         prefix = f"CV04_{book}/04_dong_hang/{book}_"
         tsv = prefix + "parallel.tsv"
@@ -161,8 +261,11 @@ def run(snapshot):
             with (ROOT / "config/revision_log.tsv").open(encoding="utf8") as stream:
                 log = [item for item in csv.DictReader(stream, delimiter="\t") if item["book"] == book]
             followup = [item for item in log if item["group"] == "R6"]
-            log = [item for item in log if item["group"] != "R6"]
-            previous = verify_followup(book, prefix, current, followup)
+            final = [item for item in log if item["group"] == "R7"]
+            log = [item for item in log if item["group"] not in ("R6", "R7")]
+            scan = [s.split("\t") for s in baseline(tsv, SCAN_BASE).decode().splitlines()]
+            supplement = verify_scan_edits(book, prefix, scan)
+            previous = verify_followup(book, prefix, supplement, followup)
             assert len(rows) == len(previous)
             covered, mapped = set(), {}
             old = new = 1
@@ -173,7 +276,7 @@ def run(snapshot):
                 assert rows[old-1:min(src)-1] == previous[new-1:min(dst)-1], (book, old, new)
                 mapped.update((n, n + new - old) for n in range(old, min(src)))
                 same = rows[min(src)-1:max(src)] == previous[min(dst)-1:max(dst)]
-                assert previous[min(dst)-1:max(dst)] == current[min(dst)-1:max(dst)]
+                assert previous[min(dst)-1:max(dst)] == supplement[min(dst)-1:max(dst)]
                 assert same == (item["action"] == "Giữ theo bản in"), item
                 for page in expand(item["pages"]):
                     assert (ROOT / f"CV04_{book}/01_nguon/{page:04d}.png").is_file()
@@ -184,6 +287,11 @@ def run(snapshot):
             for n in keep - {5962}:
                 assert current[mapped[n]-1] == check["frozen"][str(n)], (book, n)
             assert covered == target
+            protected = {mapped[n] for n in keep if n != 5962}
+            if book == "VPO_03":
+                protected.add(5962)
+            assert len(protected) == len(keep)
+            assert verify_final(book, prefix, current, final, protected) == scan
             for tag, group in (("A", a), ("B", b)):
                 assert set().union(*(expand(i["baseline"]) for i in log if tag in i["group"])) == group
             if book == "VPO_03":

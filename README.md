@@ -25,11 +25,11 @@ Toàn bộ `9.013` dòng nội dung đều có ít nhất một cột `Dịch ng
 
 ### Kiểm tra toàn bộ và đối soát bản in (Sau đợt đối chiếu cuối)
 
-- **Kiểm tra tự động & quét lệch (`detect_drift.py`)**: `0` lỗi cấu trúc/thiếu vế/định dạng; cả 3 cuốn đạt **`0 / 0 / 0 / 0`** (0 cụm lệch Hán–âm liên tiếp ≥3, 0 rò rỉ tiểu sử Type B, 0 dồn đoạn Type C, 0 lỗi ranh giới trang `VPO_02`, 0 dòng Hán vỡ/rớt chữ; cờ lệch Hán–âm của cả 3 sách đạt **`0`**). Trên `9.557` dòng (gồm tiêu đề) chỉ còn `56` dòng kích hoạt cờ QA tự động (**`0,59%`**; riêng thân bài `51/9.013` = **`0,57%`**).
-- **Hiệu đính 4 vòng**: Vòng 1 (`config/print_review.json`, `64` cụm), Vòng 2 (`config/realign_review.json`, `451` cụm phủ `3.649/3.649` dòng sai ghép/ranh + khôi phục Batch A `VPO_03` PDF `688–703`), Vòng 3 (`config/polish_review.json`, `204` cụm trên 3 cuốn + đổi `phien_am.txt` → `dich_am.txt`), và **Vòng 4 (`config/ocr_corrections.json`, `12.068` bản sửa đối chiếu ảnh scan: VPO_01 `2.102`, VPO_02 `1.547`, VPO_03 `8.419`)**.
+- **Kiểm tra tự động & quét lệch (`detect_drift.py`)**: `0` lỗi cấu trúc/thiếu vế/định dạng; cả 3 cuốn đạt **`0 / 0 / 0 / 0`** (0 cụm lệch Hán–âm liên tiếp ≥3, 0 rò rỉ tiểu sử Type B, 0 dồn đoạn Type C, 0 lỗi ranh giới trang `VPO_02`, 0 dòng Hán vỡ/rớt chữ; cờ lệch Hán–âm của cả 3 sách đạt **`0`**). Trên `9.557` dòng (gồm tiêu đề) chỉ còn `55` dòng kích hoạt cờ QA tự động (**`0,58%`**; riêng thân bài `51/9.013` = **`0,57%`**).
+- **Hiệu đính 4 vòng**: Vòng 1 (`config/print_review.json`, `64` cụm), Vòng 2 (`config/realign_review.json`, `451` cụm phủ `3.649/3.649` dòng sai ghép/ranh + khôi phục Batch A `VPO_03` PDF `688–703`), Vòng 3 (`config/polish_review.json`, `204` cụm trên 3 cuốn + đổi `phien_am.txt` → `dich_am.txt`), và **Vòng 4 (`config/ocr_corrections.json`, `12.158` bản sửa đối chiếu ảnh scan: VPO_01 `2.149`, VPO_02 `1.553`, VPO_03 `8.456`)**.
 - **Kiểm toán mẫu ngẫu nhiên đối chiếu ảnh scan (Vòng 4)**: cột Hán và Dịch âm giảm từ `8,3%` (`50/600`) xuống `6,0%` (`18/300`, CI 95%: `3,8–9,3%`); mẫu cuối soi **cả 4 cột** có **`8,7%`** dòng sai nội dung (`13/150`, Wilson CI 95%: `5,1–14,3%`), hoặc `12,0%` nếu tính cả lỗi dấu câu nhỏ. Các lỗi tìm thấy đã được sửa sau khi đo. Chi tiết tại [`docs/LICH_SU_SUA_STT.xlsx`](docs/LICH_SU_SUA_STT.xlsx), [`docs/2_KIEM_TOAN_CHAT_LUONG.md`](docs/2_KIEM_TOAN_CHAT_LUONG.md) và [`docs/3_TONG_HOP_SUA_BAI_VA_PHUONG_PHAP.md`](docs/3_TONG_HOP_SUA_BAI_VA_PHUONG_PHAP.md).
 
-> **Phân công đóng góp (4/4 thành viên đạt ≥ 2.000 cặp hợp lệ)**: Khoa `2.210` cặp (`334` trang OCR), Hiếu `2.137` cặp (`368` trang OCR), Khánh `2.260` cặp (`489` trang OCR), Kin `2.235` cặp (`409` trang OCR). Chi tiết tại [`docs/SAN_LUONG_THANH_VIEN.xlsx`](docs/SAN_LUONG_THANH_VIEN.xlsx) và [`docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md`](docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md).
+> **Phân công đóng góp (4/4 thành viên đạt ≥ 2.000 cặp hợp lệ)**: Khoa `2.185` cặp (`334` trang OCR), Hiếu `2.154` cặp (`368` trang OCR), Khánh `2.273` cặp (`489` trang OCR), Kin `2.230` cặp (`409` trang OCR). Chi tiết tại [`docs/SAN_LUONG_THANH_VIEN.xlsx`](docs/SAN_LUONG_THANH_VIEN.xlsx) và [`docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md`](docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md).
 
 ---
 
@@ -48,7 +48,7 @@ Toàn bộ `9.013` dòng nội dung đều có ít nhất một cột `Dịch ng
 │   ├── polish_review.json            # Hiệu đính Vòng 3 (204 cụm quét sạch toàn bộ ba cuốn)
 │   ├── reviewed_pages.tsv            # Trang nguồn đã xác minh theo dòng mới
 │   ├── revision_log.tsv             # Ánh xạ dải dòng và quyết định biên tập
-│   └── ocr_corrections.json          # Hiệu đính OCR Vòng 4 (12.068 bản sửa đối chiếu trực tiếp ảnh scan)
+│   └── ocr_corrections.json          # Hiệu đính OCR Vòng 4 (12.158 bản sửa đối chiếu trực tiếp ảnh scan)
 ├── raw_data/                         # (git-ignored) 3 PDF gốc, Thông tin dữ liệu.png, Thiền Tông Chỉ Nam Tự.txt
 ├── CV04_VPO_01/                      # 01_nguon/, 02_ocr_tho/, 03_text_sach/, 04_dong_hang/, README.md
 ├── CV04_VPO_02/                      # (tương tự, từ Phần Ba đến đầu Phụ lục 2, PDF 134–547)

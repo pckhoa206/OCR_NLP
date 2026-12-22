@@ -72,7 +72,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         values = iter(wb["DONG_HANG"].values)
         headers = next(values)[:9] + ("Đợt", "Xử lý")
         rows = [tuple(row[:9]) + ("Lịch sử · STT toàn nhóm", "")
-                for row in values if not str(row[1]).startswith(("R5-", "R6-"))]
+                for row in values if not str(row[1]).startswith(("R5-", "R6-", "R7-"))]
         wb.close()
     assert len(rows) == 452
     titles = {}
@@ -87,10 +87,11 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             titles[code, meta["stt"]] = (title, meta["member"])
     rounds = Counter()
     for item in revisions(workspace_root):
-        phase = "R6" if item["group"] == "R6" else "R5"
+        phase = item["group"] if item["group"] in {"R6", "R7"} else "R5"
         rounds[phase] += 1
-        label = ("Bổ sung sau 7ad7d88" if phase == "R6"
-                 else f'{item["group"]} · 6414997 → 7ad7d88')
+        label = {"R5": f'{item["group"]} · 6414997 → 7ad7d88',
+                 "R6": "Bổ sung sau 7ad7d88",
+                 "R7": "Rà bản in sau 62e112b"}[phase]
         code, old, new = item["book"], item["baseline"], item["current"]
         first = int(new.split("–")[0])
         sources = [titles[code, str(i)] for i in range(first, first + span_size(new))]
@@ -108,6 +109,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             "Tổng số cụm đã ghi nhận": len(rows),
             "Dải đối chiếu R5": rounds["R5"],
             "Dải bổ sung R6": rounds["R6"],
+            "Dòng hiệu đính R7": rounds["R7"],
             "Số cụm VPO_01": by_book.get("VPO_01", 0),
             "Số cụm VPO_02": by_book.get("VPO_02", 0),
             "Số cụm VPO_03": by_book.get("VPO_03", 0),
@@ -260,7 +262,13 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         ("VPO_03", "STT cũ 5398–5675, 5702–5800, 5939–6049 (S096–S105, S113–S116)", "Đã chép tay & dóng lại (Batch B1)", "Đã hoàn tất đối chiếu ảnh PNG gốc và dóng lại cả 3 khối Hán hỏng (Thơ Tuệ Trung, Tuệ Trung ngữ lục, Lê Văn Hưu sử luận — 14 cụm / 295 hàng trong bảng rà soát đối chiếu); còn 0 cụm chờ Batch B."),
         ("VPO_03", f"PDF 640–642 / Sách tr. 642–644 (S182, STT cũ 7211–7258, nay {s182_range})", "Hiệu đính trọng điểm (Văn bia Trường Tân)", "Đã loại toàn bộ phần tiểu sử Pháp Loa bị lọt vào cột Việt và dóng lại đúng 25 hàng Hán–Âm–Nghĩa (1 tiêu đề + 24 câu) khớp bản in gốc. Sửa lỗi OCR theo ảnh PDF 640–641: 乃迹 → 乃逓 (= 遞, đọc 'đệ'), 以青 → 以壽, 峽塏 → 爽塏, an chỉ → an chi."),
         ("VPO_03", "PDF 640–642 (Văn bia Trường Tân, câu 嗣德元年…, 粵庚申春…, 乃逓原碑…)", "Khác biệt bản in (giữ nguyên)", "Câu 粵庚申春…: bản chép bia viết dị thể thêm bộ 山 bên trái cho cả hai chữ của cụm 爽塏 (đọc 'sảng khải'); bản dịch nghĩa ở câu 嗣德元年… bỏ 'hương mục Lê Trọng Tiến' và ghi 'Hoàng Trọng Tiến' (Hán 黃重信, âm 'Tín'), còn câu 乃逓原碑… lược vế 立于址之右。永爲祀事. Giữ nguyên bản in, chỉ ghi chú."),
-        ("VPO_02", "L1350 (PDF 381–386), L1815 (PDF 472–475), L2033 (PDF 511–513)", "Khuyết Dịch âm giữa trang bản in", "3 câu thơ từ khúc của VPO_02 bị ấn bản gốc bỏ qua phần Dịch âm tại ranh chuyển trang (PDF 383→384, 473→474, 511→512); cột Dịch âm giữ trống đúng nguyên bản, Hán–Dịch nghĩa–Dịch thơ giữ đủ."),
+        ("VPO_02", "L1350, L1815, L2033", "Dịch âm đầu trang", "Ba câu đều có âm đọc ở đầu các trang PDF 384, 474 và 512. Đã xác nhận cả ba ô khớp ảnh và giữ nguyên."),
+        ("VPO_02", "PDF 256–257 · TSV 658", "Đối chiếu dòng đã khóa", "Ảnh ghi 雙雙成踽踽 và “Song song thành củ củ,”. Dòng đã khóa ghi 雙雙成瑪瑪 và “Song song thành mã mã,”. Giữ nguyên bốn ô theo danh sách bảo toàn và ghi nhận khác biệt tại đây."),
+        ("VPO_02", "PDF 484 · TSV 1870", "Dấu câu ở dòng đã khóa", "Sau cụm “gió đông]” và sau “Bắt gặp”, bản in dùng dấu phẩy. Giữ hai dấu chấm trong dữ liệu đã khóa."),
+        ("VPO_02", "PDF 409–410 · TSV 1479", "Âm đọc của bản in", "Nguyên văn kết thúc bằng chữ 人. Phần âm in “trạch lưu lân.”. Giữ cả hai theo sách."),
+        ("VPO_02", "PDF 483, 507–509 · TSV 1863, 2004", "Nhan đề khác thứ tự hoặc khác chữ", "Giữ 語落花 với âm “NGỮ HOA LẠC” và 春盡 với âm “XUÂN VỌNG”, nghĩa “XUÂN HẾT”."),
+        ("VPO_03", "PDF 25 · TSV 89–149", "Trang trắng trong tệp PDF", "Không có ảnh chữ ở trang 25. Để trống 61 ô dịch âm. Phần nghĩa các dòng 12–23 dùng tệp bổ sung kèm thư mục nguồn."),
+        ("VPO_03", "PDF 38, 40–41 · TSV 246, 262", "Khác chữ hoặc thứ tự", "Sách ghi 色 nhưng đọc “diễm”, ghi 血氣 nhưng đọc “khí huyết”. Giữ cả hai lớp theo bản in."),
         ("VPO_02", "PDF 330–331 / Sách tr. 323–324 (L1068–L1070)", "Khuyết vế dịch nghĩa trong bản in gốc", "Trang 324 sách in bỏ qua vế dịch nghĩa của câu 楓陛彤弓湛露。; giữ nguyên bản dịch in ở L1069, xóa ký tự thừa 'X' (số bài X.) dính vào cuối L1070."),
     ]
     for filename, description in (("polish_review", "cụm"), ("ocr_corrections", "bản sửa ô")):
@@ -424,7 +432,17 @@ def export_doi_chieu_xlsx(
                 (i for i in range(len(cur) - len(rows_new) + 1) if cur[i:i + len(rows_new)] == rows_new), -1)
         start = cluster_start[key]
         if start < 0:
-            return ""
+            # A neighbouring OCR correction can break an otherwise intact merge.
+            # Use only an exact, unique merged row containing the full old text.
+            if len(cjk_only(han_old)) < 4:
+                return ""
+            candidates = [row for row in cur_rows[b] if han_old in row]
+            if len(candidates) != 1 or candidates[0] not in cl["rows"]:
+                return ""
+            n, page, member = han_to_prov[b][candidates[0]]
+            if cl["pages"] and str(page) not in cl["pages"].split(","):
+                return ""
+            return f"PDF {page} ({member}, TSV {n})"
         hits: List[int] = []
         for piece in re.split(r"[。，、；：！？,.;:!?]", han_old):
             piece = cjk_only(piece)
