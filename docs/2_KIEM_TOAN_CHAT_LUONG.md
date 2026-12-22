@@ -21,7 +21,7 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 
 ## 2. Kiểm Toán Mẫu Ngẫu Nhiên Đối Chiếu Trực Tiếp Ảnh Scan (Vòng 4)
 
-- **Phạm vi hiệu đính Vòng 4 (`config/ocr_corrections.json`)**: Áp dụng tự động **`12.068` bản sửa** trên `11.043` ô khác nhau, đối chiếu ảnh scan gốc (`VPO_01`: `2.102`, `VPO_02`: `1.547`, `VPO_03`: `8.419`) qua `apply_cell_corrections` trong `src/corpus_pipeline.py` (sửa lỗi chữ Hán nhầm nét, giản thể → phồn thể, dấu thanh/âm tiết dịch âm, chính tả cột Dịch nghĩa và Dịch thơ, dòng dịch đầu trang bị rớt ở `VPO_02`, tiêu đề lệch và số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách).
+- **Phạm vi hiệu đính Vòng 4 (`config/ocr_corrections.json`)**: Áp dụng tự động **`12.085` bản sửa** trên `11.044` ô khác nhau, đối chiếu ảnh scan gốc (`VPO_01`: `2.113`, `VPO_02`: `1.548`, `VPO_03`: `8.424`) qua `apply_cell_corrections` trong `src/corpus_pipeline.py` (sửa lỗi chữ Hán nhầm nét, giản thể → phồn thể, dấu thanh/âm tiết dịch âm, chính tả cột Dịch nghĩa và Dịch thơ, dòng dịch đầu trang bị rớt ở `VPO_02`, tiêu đề lệch và số chú thích thừa; giữ nguyên lỗi in gốc và dị thể của sách).
 - **Ước lượng tỷ lệ lỗi thực tế bằng mẫu ngẫu nhiên soi trực tiếp ảnh scan**:
 
 | Thời điểm kiểm toán | Số dòng lỗi / Mẫu soi ảnh | Tỷ lệ lỗi ước tính | Khoảng tin cậy 95% (Wilson) |
@@ -49,11 +49,11 @@ Tài liệu tổng hợp kết quả kiểm định tự động (`main.py valid
 | **Tổng (tỷ lệ / 400)** | **`53 / 92 / 255`** | **400** | **345 (86,25%)** | **17 (4,25%)** | **4 (1,00%)** | **30 (7,50%)** | **4 (1,00%)** |
 
 - \* 4 dòng thuộc *Thiền tông chỉ nam tự* (`VPO_03 PDF 25` bị trắng trong bản in gốc nên giữ trống `Dịch âm`).
-- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `204` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`12.068` bản sửa).
+- \*\* Cả 4 ca lỗi thực chất ghi nhận cuối Vòng 3 (`VPO_02 L1069`; `VPO_03 L4356, L4378, L5603`) đều đã được đối chiếu ảnh scan gốc và khắc phục dứt điểm trong bản cập nhật cuối (`config/polish_review.json`: `204` cụm) trước khi bước sang hiệu đính OCR Vòng 4 (`12.085` bản sửa).
 
 ## Kiểm tra hồi quy theo dòng
 
 - Từ `6414997` đến `7ad7d88`, sau khi ánh xạ các dòng tách và gộp, 4.039 dòng đã xác nhận giữ nguyên cả bốn trường. Riêng VPO_03 dòng 5962 đổi 空水 thành 空翠 và Không thủy thành Không thúy, giữ nguyên hai lớp dịch.
 - Từ `7ad7d88` đến bản bổ sung, cả 4.040 dòng trên và 140 dải đối chiếu giữ nguyên. So với 9.488 dòng trước khi bổ sung, chỉ tám ô thuộc sáu dòng thay đổi. VPO_02 có hai ô dịch nghĩa và hai ô lặp thừa. VPO_03 có một ô dịch âm và ba ô dịch nghĩa của lạc khoản. Không dời dòng cũ.
-- Kiểm tra riêng 69 dòng mới với chỉ số tiêu đề, trang nguồn và bốn lớp văn bản. Không có cặp mới trùng dữ liệu cũ. Cả 12.068 thao tác sửa ô áp dụng được. Mẫu kiểm toán ngẫu nhiên ở trên phản ánh thời điểm trước đợt bổ sung.
+- Kiểm tra riêng 69 dòng mới với chỉ số tiêu đề, trang nguồn và bốn lớp văn bản. Không có cặp mới trùng dữ liệu cũ. Cả 12.085 thao tác sửa ô áp dụng được. Mẫu kiểm toán ngẫu nhiên ở trên phản ánh thời điểm trước đợt bổ sung.
 - Các cờ còn lại cần đọc theo ngữ cảnh. Ví dụ, hai câu Hán ở VPO_01 dòng 498 có chung một câu thơ Việt trên PDF 179. VPO_02 dòng 2115 có âm của cả hai vế nhưng PDF 529 chỉ in nghĩa của vế chúc tụng. Nhóm giữ theo bản in.
