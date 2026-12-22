@@ -56,19 +56,19 @@ Tài liệu tổng hợp kiểm kê 3 bộ sách nguồn scan, danh sách các t
 
 ---
 
-## 3. Phân Công 4 Thành Viên Và Sản Lượng Hợp Lệ (Sau Vòng 4)
+## 3. Phân Công 4 Thành Viên Và Sản Lượng Hợp Lệ (Sau đợt đối chiếu cuối)
 
 Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `PDF 7` của `VPO_01`) được cấu hình trong [`config/member_splits.json`](../config/member_splits.json) và truy vết từng dòng tại `CV04_VPO_0x/04_dong_hang/VPO_0x_provenance.tsv`:
 
 | Thành viên | Mã | `VPO_01` (PDF / cặp hợp lệ) | `VPO_02` (PDF / cặp hợp lệ) | `VPO_03` (PDF / cặp hợp lệ) | Trang OCR | Tổng nội dung | Cặp hợp lệ (bỏ trùng) | Tiêu đề | Định mức ≥ 2.000 |
 | :--- | :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
-| **Trần Trung Hiếu** | `hieu` | `102–195` (`292`) | `238–341` (`533`) | `153–322` (`1.313`) | `368` | `2.153` | **`2.138`** | `126` | Đạt (`+138`) |
-| **Lê Gia Khánh** | `khanh` | `196–289` (`299`) | `342–444` (`507`) | `323–647` (`1.432`) | `489` | `2.251` | **`2.238`** | `179` | Đạt (`+238`) |
-| **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`246`) | `134–237` (`499`) | `17–152` (`1.466`) | `334` | `2.347` | **`2.211`** | `88` | Đạt (`+211`) |
-| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`533`) | `648–861` (`1.350`) | `409` | `2.204` | **`2.198`** | `140` | Đạt (`+198`) |
-| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.561** | **1.600** | **8.955** | **`8.785`** | **533** | **Đạt 4/4** |
+| **Trần Trung Hiếu** | `hieu` | `102–195` (`292`) | `238–341` (`533`) | `153–322` (`1.312`) | `368` | `2.153` | **`2.137`** | `126` | Đạt (`+137`) |
+| **Lê Gia Khánh** | `khanh` | `196–289` (`299`) | `342–444` (`507`) | `323–647` (`1.434`) | `489` | `2.253` | **`2.240`** | `179` | Đạt (`+240`) |
+| **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`246`) | `134–237` (`499`) | `17–152` (`1.465`) | `334` | `2.346` | **`2.210`** | `88` | Đạt (`+210`) |
+| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`533`) | `648–861` (`1.349`) | `409` | `2.203` | **`2.197`** | `140` | Đạt (`+197`) |
+| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.560** | **1.600** | **8.955** | **`8.784`** | **533** | **Đạt 4/4** |
 
-- Toàn bộ tập dữ liệu sau Vòng 4 gồm **9.488 dòng** (`533` dòng tiêu đề + `8.955` dòng nội dung = **`8.785` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
+- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.488 dòng** (`533` dòng tiêu đề + `8.955` dòng nội dung = **`8.784` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
 - Chi tiết sản lượng và đối chiếu lưu tại [SAN_LUONG_THANH_VIEN.xlsx](SAN_LUONG_THANH_VIEN.xlsx), [LICH_SU_SUA_STT.xlsx](LICH_SU_SUA_STT.xlsx) và [GHI_CHU_BAN_IN.xlsx](GHI_CHU_BAN_IN.xlsx).
 
 ---
@@ -76,3 +76,5 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 ## 4. Quy Chuẩn Đầu Ra
 - **4 cột cố định**: `Hán` – `Dịch âm` – `Dịch nghĩa` – `Dịch thơ`; mỗi tác phẩm có 1 dòng tiêu đề riêng trước nội dung chính; cột khuyết ở nguyên bản để `""`; chữ khuyết bản in ghi `[MASK]`.
 - **Đồng bộ tệp bàn giao**: Mỗi thư mục `CV04_VPO_0x/` gồm `01_nguon/` (PNG 300 DPI), `02_ocr_tho/{han,viet}/` (JSON OCR thô), `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` (UTF-8 NFC, khớp 1–1 từng dòng với bảng dóng hàng), `04_dong_hang/VPO_0x_parallel.{tsv,xlsx}` (khớp 100% từng ô), `VPO_0x_provenance.tsv`, `qa_report.json`, `word_coverage_report.json` và `README.md`.
+
+Khi tính sản lượng, nhóm chỉ tính lần xuất hiện đầu tiên của một bộ bốn trường nội dung. Sau khi nối trọn cụm “bọn chúng tôi”, VPO_03 dòng 1982 và 2250 trùng nhau. Toàn bộ ba cuốn có 171 dòng lặp. Các trang nguồn đã kiểm tra bằng ảnh được ưu tiên khi xác định thành viên.

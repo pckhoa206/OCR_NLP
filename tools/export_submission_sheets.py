@@ -1,24 +1,11 @@
-"""Generate Việc 4 submission spreadsheets and the mandatory 48h sample report.
-
-Reads live outputs from:
-- `CV04_VPO_01..03/04_dong_hang/VPO_0x_parallel.tsv`
-- `CV04_VPO_01..03/04_dong_hang/VPO_0x_provenance.tsv`
-- `docs/5_changelog_stt.tsv`
-- `config/realign_review.json`
-- `/tmp/instructor_feedback.xlsx` (if downloaded from Google Sheets)
-
-Produces:
-- `docs/LICH_SU_SUA_STT.xlsx`
-- `docs/SAN_LUONG_THANH_VIEN.xlsx`
-- `docs/GHI_CHU_BAN_IN.xlsx`
-- `docs/DOI_CHIEU_TUNG_DONG.xlsx` (when `/tmp/instructor_feedback.xlsx` is available)
-- `docs/MAU_48H_VPO_03_7242_7253.md`
-"""
+"""Export the four submission workbooks from the corpus and revision register."""
 
 from __future__ import annotations
 
+import csv
 import difflib
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -27,6 +14,10 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple
+
+from openpyxl import load_workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -61,26 +52,59 @@ def _load_provenance(path: Path) -> List[Dict[str, str]]:
     return out
 
 
+def revisions(root: Path):
+    with (root / "config/revision_log.tsv").open(encoding="utf8") as stream:
+        yield from csv.DictReader(stream, delimiter="\t")
+
+
+def span_size(span: str) -> int:
+    ends = span.split("–")
+    return int(ends[-1]) - int(ends[0]) + 1
+
+
 def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
-    tsv_path = workspace_root / "docs" / "5_changelog_stt.tsv"
     out_path = workspace_root / "docs" / "LICH_SU_SUA_STT.xlsx"
-    if not tsv_path.exists() and out_path.exists():
-        return out_path
-    lines = tsv_path.read_text(encoding="utf-8").splitlines()
-    headers = tuple(lines[0].split("\t"))
-    rows = [tuple(line.split("\t")) for line in lines[1:] if line.strip()]
+    # Historical rows use global IDs. Keep their original coordinates on repeated exports.
+    with out_path.open("rb") as stream:
+        wb = load_workbook(stream, read_only=True)
+        values = iter(wb["DONG_HANG"].values)
+        headers = next(values)[:9] + ("Đợt", "Xử lý")
+        rows = [tuple(row[:9]) + ("Lịch sử · STT toàn nhóm", "")
+                for row in values if not str(row[1]).startswith("R5-")]
+        wb.close()
+    assert len(rows) == 452
+    titles = {}
+    for code in ("VPO_01", "VPO_02", "VPO_03"):
+        folder = workspace_root / f"CV04_{code}/04_dong_hang"
+        data = read_tsv(str(folder / f"{code}_parallel.tsv"))
+        prov = _load_provenance(folder / f"{code}_provenance.tsv")
+        title = ""
+        for cells, meta in zip(data, prov, strict=True):
+            if meta["is_title"] == "1":
+                title = cells[2] or cells[1] or cells[0]
+            titles[code, meta["stt"]] = (title, meta["member"])
+    for index, item in enumerate(revisions(workspace_root), 1):
+        code, old, new = item["book"], item["baseline"], item["current"]
+        first = int(new.split("–")[0])
+        sources = [titles[code, str(i)] for i in range(first, first + span_size(new))]
+        title = " / ".join(dict.fromkeys(t for t, m in sources))
+        owner = ", ".join(dict.fromkeys(m for t, m in sources))
+        rows.append((code, f"R5-{index:03}", title, item["pages"], owner, old, new,
+                     str(span_size(old)), str(span_size(new)), f'{item["group"]} · 6414997 → hiện tại · dòng từng cuốn',
+                     item["action"] + ". " + item["note"]))
     by_book = Counter(r[0] for r in rows)
     export_xlsx_zero_dep(
         rows,
         str(out_path),
         headers=headers,
         stats={
-            "Tổng số cụm đã dóng lại": len(rows),
+            "Tổng số cụm đã ghi nhận": len(rows),
+            "Cụm đối chiếu đợt cuối": len(rows) - 452,
             "Số cụm VPO_01": by_book.get("VPO_01", 0),
             "Số cụm VPO_02": by_book.get("VPO_02", 0),
             "Số cụm VPO_03": by_book.get("VPO_03", 0),
-            "Tổng số dòng cũ trong các cụm": sum(int(r[7]) for r in rows),
-            "Tổng số dòng mới trong các cụm": sum(int(r[8]) for r in rows),
+            "Dòng trước đợt cuối (6414997)": sum(int(r[7]) for r in rows[452:]),
+            "Dòng sau đợt cuối": sum(int(r[8]) for r in rows[452:]),
         },
     )
     return out_path
@@ -96,7 +120,7 @@ def export_member_production_xlsx(workspace_root: Path = ROOT_DIR) -> Tuple[Path
         rows = read_tsv(str(workspace_root / f"CV04_{b}" / "04_dong_hang" / f"{b}_parallel.tsv"))
         provs = _load_provenance(workspace_root / f"CV04_{b}" / "04_dong_hang" / f"{b}_provenance.tsv")
         seen_body: set[Tuple[str, ...]] = set()
-        for r, p in zip(rows, provs):
+        for r, p in zip(rows, provs, strict=True):
             m = p["member"]
             bucket = stats_by_member.setdefault(
                 m,
@@ -228,9 +252,16 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         ("VPO_03", "PDF 640–642 (Văn bia Trường Tân, câu 嗣德元年…, 粵庚申春…, 乃逓原碑…)", "Khác biệt bản in (giữ nguyên)", "Câu 粵庚申春…: bản chép bia viết dị thể thêm bộ 山 bên trái cho cả hai chữ của cụm 爽塏 (đọc 'sảng khải'); bản dịch nghĩa ở câu 嗣德元年… bỏ 'hương mục Lê Trọng Tiến' và ghi 'Hoàng Trọng Tiến' (Hán 黃重信, âm 'Tín'), còn câu 乃逓原碑… lược vế 立于址之右。永爲祀事. Giữ nguyên bản in, chỉ ghi chú."),
         ("VPO_02", "L1350 (PDF 381–386), L1815 (PDF 472–475), L2033 (PDF 511–513)", "Khuyết Dịch âm giữa trang bản in", "3 câu thơ từ khúc của VPO_02 bị ấn bản gốc bỏ qua phần Dịch âm tại ranh chuyển trang (PDF 383→384, 473→474, 511→512); cột Dịch âm giữ trống đúng nguyên bản, Hán–Dịch nghĩa–Dịch thơ giữ đủ."),
         ("VPO_02", "PDF 330–331 / Sách tr. 323–324 (L1068–L1070)", "Khuyết vế dịch nghĩa trong bản in gốc", "Trang 324 sách in bỏ qua vế dịch nghĩa của câu 楓陛彤弓湛露。; giữ nguyên bản dịch in ở L1069, xóa ký tự thừa 'X' (số bài X.) dính vào cuối L1070."),
-        ("VPO_01..03", "Vòng 3 (config/polish_review.json — 196 cụm)", "Quét sạch lỗi ranh giới, Hán vỡ & tách 4 tệp sạch", "Xử lý toàn bộ 196 cụm chênh lệch Hán–Dịch âm >40%, tỷ lệ Việt/Hán cực đoan, khuyết Dịch âm và 17 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc (14 cụm VPO_01, 87 VPO_02, 95 VPO_03); đổi phien_am.txt thành dich_am.txt và đồng bộ 4 tệp UTF-8 NFC (han.txt, dich_am.txt, dich_nghia.txt, dich_tho.txt)."),
-        ("VPO_01..03", "Vòng 4 (config/ocr_corrections.json — 4.716 ô)", "Hiệu đính OCR đối chiếu ảnh scan trên toàn cục", "Bổ sung 4.716 bản sửa ô (VPO_01: 772, VPO_02: 391, VPO_03: 3.553) xử lý nhầm chữ Hán, giản thể → phồn thể, sai dấu thanh/âm tiết dịch âm, xóa số chú thích thừa và khắc phục các lỗi tiêu đề/rớt chữ; giữ nguyên lỗi in gốc/dị thể theo ảnh scan. Kiểm toán mẫu ngẫu nhiên đối chiếu ảnh giảm từ 8,3% (50/600, CI 95%: 6,4–10,8%) xuống 6,0% (18/300, CI 95%: 3,8–9,3%) và đã sửa luôn 18 ca mẫu."),
     ]
+    for filename, description in (("polish_review", "cụm"), ("ocr_corrections", "bản sửa ô")):
+        records = json.loads((workspace_root / "config" / (filename + ".json")).read_bytes())
+        counts = ", ".join(f"{key} có {len(items):,}".replace(",", ".") for key, items in records.items())
+        total = f"{sum(map(len, records.values())):,}".replace(",", ".")
+        notes_rows.append(("VPO_01..03", f"config/{filename}.json", f"{total} {description}",
+                           counts + ". Các dải dưới đây dùng số dòng sau khi tái tạo."))
+    for item in revisions(workspace_root):
+        notes_rows.append((item["book"], f'PDF {item["pages"]} · TSV {item["current"]}',
+                           item["action"], item["note"]))
     out_path = workspace_root / "docs" / "GHI_CHU_BAN_IN.xlsx"
     export_xlsx_zero_dep(
         notes_rows,
@@ -255,9 +286,9 @@ def _col_to_idx(ref: str) -> int:
 
 def export_doi_chieu_xlsx(
     workspace_root: Path = ROOT_DIR,
-    feedback_xlsx: Path = Path("/tmp/instructor_feedback.xlsx"),
 ) -> Path | None:
     existing_dc = workspace_root / "docs" / "DOI_CHIEU_TUNG_DONG.xlsx"
+    feedback_xlsx = workspace_root / "docs" / "Hồ sơ sửa bài.xlsx"
     if feedback_xlsx.is_file():
         src_xlsx = feedback_xlsx
         sheet_target_name = "Đối chiếu từng dòng"
@@ -413,6 +444,11 @@ def export_doi_chieu_xlsx(
         return f"PDF {p['page_han']} ({p['member']}, TSV {span})"
 
     out_rows: List[Tuple[str, ...]] = []
+    decisions = {}
+    for item in revisions(workspace_root):
+        for number in item["original"].split(","):
+            if number:
+                decisions.setdefault(number, []).append(item)
     counts = Counter()
     for stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref in base_rows:
         b = bf.replace("_parallel.tsv", "")
@@ -437,11 +473,16 @@ def export_doi_chieu_xlsx(
                     page_str = f"PDF {cl['pages']}"
                 counts["fixed_in_round2"] += 1
             else:
-                reply = "Chờ Batch B: chép lại chữ Hán từ ảnh gốc (S096–S105 / S113–S116)"
+                reply = "Đối chiếu theo cụm trong lịch sử sửa (không có neo Hán duy nhất)"
                 counts["pending_batch_b"] += 1
         else:
             reply = ""
 
+        if stt in decisions:
+            entries = decisions[stt]
+            assert all(i["book"] == b for i in entries)
+            reply = " / ".join(i["action"] + ". " + i["note"] for i in entries)
+            page_str = " / ".join(f'PDF {i["pages"]} (TSV {i["current"]})' for i in entries)
         out_rows.append(
             (stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref, reply, page_str)
         )
@@ -470,7 +511,7 @@ def export_doi_chieu_xlsx(
             "Khớp giữ nguyên": counts["khop"],
             "Ngoài mẫu số": counts["ngoai_mau_so"],
             "Sai ghép/ranh đã dóng lại (Vòng 2)": counts["fixed_in_round2"],
-            "Sai ghép/ranh chờ Batch B (Hán vỡ)": counts["pending_batch_b"],
+            "Không tìm thấy neo Hán trực tiếp ở vòng 2": counts["pending_batch_b"],
         },
     )
     return out_path
@@ -529,19 +570,54 @@ def export_48h_sample_md(workspace_root: Path = ROOT_DIR) -> Path:
     return out_path
 
 
+def format_register(path: Path) -> None:
+    widths = {
+        "LICH_SU_SUA_STT": [12, 13, 37, 18, 15, 14, 14, 12, 12, 28, 58],
+        "GHI_CHU_BAN_IN": [16, 35, 33, 88],
+        "DOI_CHIEU_TUNG_DONG": [10, 23, 11, 32, 40, 44, 40, 19, 55, 27, 52, 28],
+        "SAN_LUONG_THANH_VIEN": [13, 25, 14, 14, 14, 15, 17, 14, 13, 45],
+    }
+    workbook = load_workbook(path)
+    head = PatternFill("solid", fgColor="183C50")
+    shade = PatternFill("solid", fgColor="EFF6F7")
+    label = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
+    wrap = Alignment(vertical="center", wrap_text=True)
+    for sheet in workbook:
+        main = sheet.title == "DONG_HANG"
+        sizes = widths[path.stem] if main else [58, 58]
+        sheet.freeze_panes = "C2" if main else "A2"
+        sheet.sheet_view.showGridLines = False
+        if main:
+            sheet.auto_filter.ref = sheet.dimensions
+        for j, width in enumerate(sizes, 1):
+            sheet.column_dimensions[get_column_letter(j)].width = width
+        for index, row in enumerate(sheet.rows, 1):
+            lines = 1
+            for cell, width in zip(row, sizes, strict=True):
+                cell.alignment = wrap
+                if index == 1:
+                    cell.fill, cell.font = head, label
+                elif index % 2 == 0:
+                    cell.fill = shade
+                value = str(cell.value or "")
+                length = len(value) + len(re.findall(r"[一-鿿]", value))
+                lines = max(lines, math.ceil(length / (width * 0.78)))
+            sheet.row_dimensions[index].height = min(405, 10 + 16 * lines)
+    workbook.save(path)
+
+
 def main() -> int:
     c_path = export_changelog_xlsx(ROOT_DIR)
     s_path, member_stats = export_member_production_xlsx(ROOT_DIR)
     n_path = export_notes_xlsx(ROOT_DIR)
     d_path = export_doi_chieu_xlsx(ROOT_DIR)
-    m_path = export_48h_sample_md(ROOT_DIR)
 
     # Roundtrip readability verification via read_xlsx_zero_dep
     for xp in (c_path, s_path, n_path, d_path):
         if xp is not None:
+            format_register(xp)
             loaded = read_xlsx_zero_dep(str(xp), sheet_name="DONG_HANG", include_header=True)
             print(f"[OK] {xp.relative_to(ROOT_DIR)}: {len(loaded)} rows (incl. header)")
-    print(f"[OK] {m_path.relative_to(ROOT_DIR)}")
     print("Member valid_unique:", {m: member_stats[m]["valid_unique"] for m in ("khoa", "hieu", "khanh", "kin")})
     return 0
 

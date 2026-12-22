@@ -6,18 +6,19 @@
 - **Ánh xạ và phạm vi.** Số trang PDF = số trang sách + 6. Xử lý trang sách 1–375 (PDF 7–381), đủ **375 trang OCR và 375 trang đầu vào dóng hàng**. Trong đó có 187 trang PDF chẵn mang phần chữ Hán (PDF 8–380). Trang lẻ đối diện chứa tiêu đề hoặc dịch thơ.
 - **Loại trừ và khuyết bản dịch.** PDF 1–6 là bìa và lời nói đầu. PDF 382–386 (trang sách 376–380) là mục lục cuối sách. Các bài thiếu bản dịch nghĩa vẫn được giữ với ô Dịch nghĩa trống, chẳng hạn *Thạch Hào lại* (PDF 100) và *Thu dạ lữ hoài ngâm* (PDF 367–381).
 
-## 2. Thống kê và tự kiểm tra (Sau Vòng 4)
+## 2. Thống kê và tự kiểm tra (Sau đợt đối chiếu cuối)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
 | Cặp nội dung, không tính tiêu đề | **1.152** |
+| Cặp hợp lệ sau khi loại trùng | 1.152 |
 | Dòng tiêu đề bài | 25 |
 | Tổng dòng trong TSV và dữ liệu Excel | 1.177 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 1.177 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.152 |
 | Dòng nội dung có cờ QA tự động | 22/1.152 (1,91%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 23/1.177 (1,95%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau Vòng 4 (`config/ocr_corrections.json`, 2.040 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 23/1.177 (1,95%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau đợt đối chiếu cuối (`config/ocr_corrections.json`, 2.102 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
 
 ## 3. Phương pháp dóng hàng
 
@@ -76,3 +77,5 @@ CV04_VPO_01/
 1. **Từ ảnh nguồn.** Dùng bản scan nêu ở mục 1 và giữ số trang PDF khi xuất PNG 300 DPI. Nhận dạng với PaddleOCR `chinese_cht` và VietOCR `vgg_transformer`, lưu văn bản và tọa độ theo trang. Có thể bắt đầu từ JSON OCR đi kèm.
 2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_01` để tạo lại toàn bộ đầu ra từ `02_ocr_tho/` và các bảng hiệu đính chuẩn hóa trong `config/`.
 3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`; đối chiếu 4 cột của TSV với sheet `DONG_HANG` trong Excel và 4 tệp `03_text_sach/*.txt` (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`).
+
+Đợt cuối đã đối chiếu 33 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).

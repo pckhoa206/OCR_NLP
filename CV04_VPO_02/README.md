@@ -29,18 +29,19 @@ Ba bài khuyết một phần chữ Hán trong bản in được giữ đúng ng
 
 Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Nguyên bản chữ Hán)*, ở trang sách 545–596 (PDF 552–604), dùng để đối chiếu khi kiểm kê.
 
-## 2. Thống kê và tự kiểm tra (Sau Vòng 4)
+## 2. Thống kê và tự kiểm tra (Sau đợt đối chiếu cuối)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
 | Cặp nội dung, không tính tiêu đề | **2.075** |
+| Cặp hợp lệ sau khi loại trùng | 2.072 |
 | Dòng tiêu đề bài | 179 |
 | Tổng dòng trong TSV và dữ liệu Excel | 2.254 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 2.254 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.075 |
-| Dòng nội dung có cờ QA tự động | 8/2.075 (0,39%) |
+| Dòng nội dung có cờ QA tự động | 6/2.075 (0,29%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 9/2.254 (0,40%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.500 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 7/2.254 (0,31%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.547 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
 
 ## 3. Phương pháp dóng hàng
 
@@ -89,3 +90,5 @@ CV04_VPO_02/
 1. **Từ ảnh nguồn.** Giữ số trang PDF khi xuất PNG 300 DPI, nhận dạng PaddleOCR `chinese_cht` và VietOCR `vgg_transformer` vào `02_ocr_tho/`.
 2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_02` từ JSON OCR đã lưu.
 3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`, kiểm tra khớp từng dòng giữa TSV, Excel sheet `DONG_HANG` và 4 tệp `03_text_sach/*.txt`.
+
+Đợt cuối đã đối chiếu 23 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).

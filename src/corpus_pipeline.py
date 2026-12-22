@@ -1604,12 +1604,20 @@ def _write_book_deliverables(
             effective_splits = load_member_splits(workspace_root)
         except Exception:
             effective_splits = {}
+    reviewed_pages = {}
+    reference = workspace_root / "config/reviewed_pages.tsv"
+    if print_reviews and reference.is_file():
+        for line in reference.read_text(encoding="utf8").splitlines()[1:]:
+            key, row, han_page, viet_page, anchor = line.split("\t")
+            if key == book_key:
+                reviewed_pages[int(row)] = (int(han_page), int(viet_page), anchor)
     provenance_rows = build_book_provenance(
         book_key=book_key,
         pages=pages,
         pairs=pairs,
         title_indices=title_indices,
         member_splits=effective_splits,
+        reviewed_pages=reviewed_pages,
     )
     provenance_path = align_dir / f"{code}_provenance.tsv"
     write_provenance_tsv(provenance_rows, provenance_path)

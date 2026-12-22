@@ -2,12 +2,12 @@
   "total_pairs": 2254,
   "valid_pairs": 2254,
   "valid_checked_pairs": 2254,
-  "error_pairs": 9,
-  "num_error_pairs": 9,
-  "clean_pairs": 2245,
+  "error_pairs": 7,
+  "num_error_pairs": 7,
+  "clean_pairs": 2247,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.003993,
-  "heuristic_flag_rate": 0.003993,
+  "error_rate": 0.003106,
+  "heuristic_flag_rate": 0.003106,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 9,
+    "OMISSION": 7,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 9,
+    "OMISSION": 7,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 9,
+  "omission_count": 7,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -70,22 +70,6 @@
       "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
       "han": "陽光和煦承恩貺，楓陛彤弓湛露。",
       "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
-    },
-    {
-      "row_index": 1076,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "宮扇五雲開鈞天迭唱瑤池曲",
-      "viet": "Chiếc quạt tròn hé trong năm sắc mây"
-    },
-    {
-      "row_index": 1177,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "冬夜長，冬雪冷。",
-      "viet": "Tuyết đông lạnh."
     },
     {
       "row_index": 1269,
@@ -145,22 +129,6 @@
       "reason": "Length ratio 0.69 < 0.7 (9 Viet words / 13 Han chars).",
       "han": "陽光和煦承恩貺，楓陛彤弓湛露。",
       "viet": "Ánh sáng ấm áp, được thừa hưởng ân huệ,"
-    },
-    {
-      "row_index": 1076,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.67 < 0.7 (8 Viet words / 12 Han chars).",
-      "han": "宮扇五雲開鈞天迭唱瑤池曲",
-      "viet": "Chiếc quạt tròn hé trong năm sắc mây"
-    },
-    {
-      "row_index": 1177,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.50 < 0.7 (3 Viet words / 6 Han chars).",
-      "han": "冬夜長，冬雪冷。",
-      "viet": "Tuyết đông lạnh."
     },
     {
       "row_index": 1269,
@@ -372,8 +340,8 @@
     "body_rows": 2075,
     "body_rows_without_structural_errors": 2075,
     "body_rows_with_translation": 2075,
-    "body_rows_flagged_by_qa": 8,
-    "body_qa_flag_rate": 0.003855,
+    "body_rows_flagged_by_qa": 6,
+    "body_qa_flag_rate": 0.002892,
     "print_review_spans": 232,
     "print_review_rows": 1965,
     "print_review_net_rows": 80
@@ -2356,8 +2324,6 @@
       13,
       42,
       1069,
-      1077,
-      1178,
       1270,
       2115,
       2212

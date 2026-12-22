@@ -233,6 +233,7 @@ def build_book_provenance(
     pairs: Sequence[Tuple[str, ...]],
     title_indices: Sequence[int],
     member_splits: Optional[Dict[str, Any]] = None,
+    reviewed_pages: Optional[Dict[int, Tuple[int, int, str]]] = None,
 ) -> List[Dict[str, Any]]:
     """Build per-row provenance records `[stt, page_han, page_viet, member, work_id, is_title]`."""
     sorted_pages = sorted(pages, key=lambda p: int(p["page_num"]))
@@ -318,6 +319,10 @@ def build_book_provenance(
             else:
                 page_viet = page_han or records[last_viet_pos]["page_num"]
 
+        if reviewed_pages and idx + 1 in reviewed_pages:
+            page_han, page_viet, expected = reviewed_pages[idx + 1]
+            if expected != pairs[idx][0]:
+                raise ValueError(f"Stale page reference: {book_key} L{idx+1}")
         anchor_page = page_han if page_han else page_viet
         member = resolve_member_for_page(anchor_page, exact_map, ranges)
 
