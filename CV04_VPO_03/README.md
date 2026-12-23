@@ -24,7 +24,7 @@ Sau *Phiến minh*, dòng 6058–6126 gồm 11 bài khôi phục từ ảnh theo
 | Chỉ số | Số lượng |
 | --- | ---: |
 | Cặp nội dung, không tính tiêu đề | **5.786** |
-| Cặp hợp lệ sau khi loại trùng | 5.618 |
+| Cặp hợp lệ sau khi loại trùng | 5.617 |
 | Dòng tiêu đề bài | 340 |
 | Tổng dòng trong TSV và dữ liệu Excel | 6.126 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.126 |

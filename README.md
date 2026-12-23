@@ -12,7 +12,7 @@ Nhóm đã đối chiếu toàn bộ các dải của 155 mục cần dóng và 
 
 Ở đợt bổ sung, nhóm giữ nguyên vị trí các dòng cũ, khôi phục [11 tác phẩm của VPO_03](docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md) ở dòng 6058–6126, sửa lạc khoản bia và bổ sung hai vế dịch còn thiếu của VPO_02. Tất cả 4.040 dòng đã xác nhận đều giữ nguyên so với bản ngay trước khi bổ sung.
 
-Đợt 23/12 dùng [bảng tra cứu](docs/DOI_CHIEU_TUNG_DONG.xlsx), trang RA_SOAT. Có 94 dải với 196 vị trí kể cả ngữ cảnh. Nhóm giữ ranh của 4.094 dòng đã khớp, hiệu đính riêng năm ô theo ảnh. Phần ghi chú liệt kê 31 vị trí bản in lược hoặc khuyết. Khi tái tạo, bảy cụm trong `polish_review.json` chạy sau các thao tác OCR để giữ nguyên địa chỉ của từng ô.
+Đợt 23/12 dùng [bảng tra cứu](docs/DOI_CHIEU_TUNG_DONG.xlsx), trang RA_SOAT. Có 94 dải với 196 vị trí kể cả ngữ cảnh. Nhóm giữ ranh của 4.094 dòng đã khớp, hiệu đính riêng 15 ô theo ảnh (5 ô đợt đối chiếu và 10 ô đợt quét cặp chữ–âm). Phần ghi chú liệt kê 31 vị trí bản in lược hoặc khuyết. Khi tái tạo, bảy cụm trong `polish_review.json` chạy sau các thao tác OCR để giữ nguyên địa chỉ của từng ô.
 
 Ba bộ PDF scan có **1.600 trang OCR** (`1.570` trang đầu vào dóng hàng). Bản nộp giữ bốn cột **Hán – Dịch âm – Dịch nghĩa – Dịch thơ** và tách riêng 4 tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`).
 
@@ -20,7 +20,7 @@ Ba bộ PDF scan có **1.600 trang OCR** (`1.570` trang đầu vào dóng hàng)
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.152 | 25 | 1.177 | 1.152 | 21/1.152 (1,82%) |
 | [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.075 | 179 | 2.254 | 2.072 | 4/2.075 (0,19%) |
-| [VPO_03](CV04_VPO_03/README.md) | 811 | 787 | 5.786 | 340 | 6.126 | 5.618 | 25/5.786 (0,43%) |
+| [VPO_03](CV04_VPO_03/README.md) | 811 | 787 | 5.786 | 340 | 6.126 | 5.617 | 25/5.786 (0,43%) |
 | **Tổng** | **1.600** | **1.570** | **9.013** | **544** | **9.557** | **8.841** | **50/9.013 (0,55%)** |
 
 Toàn bộ `9.013` dòng nội dung đều có ít nhất một cột `Dịch nghĩa` hoặc `Dịch thơ` (riêng *Thạch Hào lại* và *Thu dạ lữ hoài ngâm* ở `VPO_01` để trống `Dịch nghĩa` theo đúng bản in).
