@@ -62,13 +62,13 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 
 | Thành viên | Mã | `VPO_01` (PDF / cặp hợp lệ) | `VPO_02` (PDF / cặp hợp lệ) | `VPO_03` (PDF / cặp hợp lệ) | Trang OCR | Tổng nội dung | Cặp hợp lệ (bỏ trùng) | Tiêu đề | Định mức ≥ 2.000 |
 | :--- | :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
-| **Trần Trung Hiếu** | `hieu` | `102–195` (`296`) | `238–341` (`533`) | `153–322` (`1.325`) | `368` | `2.170` | **`2.154`** | `128` | Đạt (`+154`) |
+| **Trần Trung Hiếu** | `hieu` | `102–195` (`296`) | `238–341` (`533`) | `153–322` (`1.325`) | `368` | `2.170` | **`2.153`** | `128` | Đạt (`+153`) |
 | **Lê Gia Khánh** | `khanh` | `196–289` (`297`) | `342–444` (`509`) | `323–647` (`1.467`) | `489` | `2.286` | **`2.273`** | `185` | Đạt (`+273`) |
 | **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`244`) | `134–237` (`498`) | `17–152` (`1.443`) | `334` | `2.321` | **`2.185`** | `85` | Đạt (`+185`) |
 | **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`532`) | `648–861` (`1.383`) | `409` | `2.236` | **`2.230`** | `146` | Đạt (`+230`) |
-| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.618** | **1.600** | **9.013** | **`8.842`** | **544** | **Đạt 4/4** |
+| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.618** | **1.600** | **9.013** | **`8.841`** | **544** | **Đạt 4/4** |
 
-- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.557 dòng** (`544` dòng tiêu đề + `9.013` dòng nội dung = **`8.842` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
+- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.557 dòng** (`544` dòng tiêu đề + `9.013` dòng nội dung = **`8.841` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
 - Khi sửa trang nguồn, nhóm tính lại người phụ trách theo trang Hán và bảng phân công. Số cặp hợp lệ toàn nhóm giữ nguyên.
 - Chi tiết sản lượng và đối chiếu lưu tại [SAN_LUONG_THANH_VIEN.xlsx](SAN_LUONG_THANH_VIEN.xlsx), [LICH_SU_SUA_STT.xlsx](LICH_SU_SUA_STT.xlsx) và [GHI_CHU_BAN_IN.xlsx](GHI_CHU_BAN_IN.xlsx).
 
