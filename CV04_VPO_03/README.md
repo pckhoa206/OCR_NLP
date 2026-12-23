@@ -45,7 +45,7 @@ Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn 
 1. Phân đoạn tác phẩm theo mốc mục lục, tiêu đề và tọa độ hai cột; dóng thơ/kệ theo dòng và văn xuôi theo ranh câu bản dịch nghĩa.
 2. **Vòng 2 (`realign_review.json`)**: Khôi phục Batch A (`688–703`), Batch B1 (14 cụm / 295 hàng *Thơ Tuệ Trung*, *Tuệ Trung ngữ lục*, *Lê Văn Hưu sử luận*), Batch B2 và cụm hiệu đính trọng điểm *Văn bia Trường Tân* (`PDF 640–642`).
 3. **Vòng 3 (`polish_review.json`)**: Rà thêm **103 cụm** (xử lý dứt điểm các đoạn gộp/dồn câu ở `L3059–3086`, `L3365–3385`, `L5096–5131`, *Niệm Phật luận*, *Sám hối tị căn tội*, *Dĩ Lý đức giám Lê luận*, *Quá Bành-trạch phỏng Đào Tiềm cựu cư*, toàn bộ 16 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc, loại chú thích lọt nhầm, chuẩn hóa ký tự khuyết bia đá sang `[MASK]` ở `PDF 624–638`).
-4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.464 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
+4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.472 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
 
 ## 4. Cấu trúc thư mục
 
