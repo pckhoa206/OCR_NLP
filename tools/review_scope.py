@@ -73,7 +73,9 @@ class Register:
                 for n in numbers(r["baseline"]):
                     self.by_line[book, n] = r
             for r in logs:
-                if r["group"] == "R8":
+                # Later citation and punctuation checks belong in the change log.
+                # Keep the original alignment decision for the 94 reviewed spans.
+                if r["group"] == "R8" and r["action"] != "Sửa trang nguồn và dấu câu dịch âm":
                     for n in self.scopes[book][0] | {216, 584, 885, 1514, 2158}:
                         if self.pre[book](n) & numbers(r["baseline"]):
                             self.by_line[book, n] = r

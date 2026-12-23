@@ -62,13 +62,13 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 
 | Thành viên | Mã | `VPO_01` (PDF / cặp hợp lệ) | `VPO_02` (PDF / cặp hợp lệ) | `VPO_03` (PDF / cặp hợp lệ) | Trang OCR | Tổng nội dung | Cặp hợp lệ (bỏ trùng) | Tiêu đề | Định mức ≥ 2.000 |
 | :--- | :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
-| **Trần Trung Hiếu** | `hieu` | `102–195` (`296`) | `238–341` (`533`) | `153–322` (`1.324`) | `368` | `2.170` | **`2.153`** | `128` | Đạt (`+153`) |
+| **Trần Trung Hiếu** | `hieu` | `102–195` (`296`) | `238–341` (`533`) | `153–322` (`1.323`) | `368` | `2.170` | **`2.152`** | `128` | Đạt (`+152`) |
 | **Lê Gia Khánh** | `khanh` | `196–289` (`297`) | `342–444` (`509`) | `323–647` (`1.467`) | `489` | `2.286` | **`2.273`** | `185` | Đạt (`+273`) |
 | **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`244`) | `134–237` (`498`) | `17–152` (`1.443`) | `334` | `2.321` | **`2.185`** | `85` | Đạt (`+185`) |
 | **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`532`) | `648–861` (`1.383`) | `409` | `2.236` | **`2.230`** | `146` | Đạt (`+230`) |
-| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.617** | **1.600** | **9.013** | **`8.841`** | **544** | **Đạt 4/4** |
+| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.616** | **1.600** | **9.013** | **`8.840`** | **544** | **Đạt 4/4** |
 
-- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.557 dòng** (`544` dòng tiêu đề + `9.013` dòng nội dung = **`8.841` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
+- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.557 dòng** (`544` dòng tiêu đề + `9.013` dòng nội dung = **`8.840` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
 - Khi sửa trang nguồn, nhóm tính lại người phụ trách theo trang Hán và bảng phân công. Số cặp hợp lệ toàn nhóm giữ nguyên.
 - Chi tiết sản lượng và đối chiếu lưu tại [SAN_LUONG_THANH_VIEN.xlsx](SAN_LUONG_THANH_VIEN.xlsx), [LICH_SU_SUA_STT.xlsx](LICH_SU_SUA_STT.xlsx) và [GHI_CHU_BAN_IN.xlsx](GHI_CHU_BAN_IN.xlsx).
 
@@ -78,7 +78,7 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 - **4 cột cố định**: `Hán` – `Dịch âm` – `Dịch nghĩa` – `Dịch thơ`; mỗi tác phẩm có 1 dòng tiêu đề riêng trước nội dung chính; cột khuyết ở nguyên bản để `""`; chữ khuyết bản in ghi `[MASK]`.
 - **Đồng bộ tệp bàn giao**: Mỗi thư mục `CV04_VPO_0x/` gồm `01_nguon/` (PNG 300 DPI), `02_ocr_tho/{han,viet}/` (JSON OCR thô), `03_text_sach/{han,dich_am,dich_nghia,dich_tho}.txt` (UTF-8 NFC, khớp 1–1 từng dòng với bảng dóng hàng), `04_dong_hang/VPO_0x_parallel.{tsv,xlsx}` (khớp 100% từng ô), `VPO_0x_provenance.tsv`, `qa_report.json`, `word_coverage_report.json` và `README.md`.
 
-Khi tính sản lượng, nhóm chỉ tính lần xuất hiện đầu tiên của một bộ bốn trường nội dung. Sau khi nối trọn cụm “bọn chúng tôi”, VPO_03 dòng 1982 và 2250 trùng nhau. Toàn bộ ba cuốn có 172 dòng lặp. Các trang nguồn đã kiểm tra bằng ảnh được ưu tiên khi xác định thành viên.
+Khi tính sản lượng, nhóm chỉ tính lần xuất hiện đầu tiên của một bộ bốn trường nội dung. Sau khi nối trọn cụm “bọn chúng tôi”, VPO_03 dòng 1982 và 2250 trùng nhau. Toàn bộ ba cuốn có 173 dòng lặp. Các trang nguồn đã kiểm tra bằng ảnh được ưu tiên khi xác định thành viên.
 
 ## Các tác phẩm khôi phục từ ảnh VPO_03
 
@@ -110,6 +110,9 @@ Trang RA_SOAT trong [bảng đối chiếu](DOI_CHIEU_TUNG_DONG.xlsx) chỉ rõ 
 | VPO_02 | 341–342 | 341–342 | 197–201 | Hán 197–198, âm 199, nghĩa 200, thơ 200–201 |
 | VPO_03 | 183 | 183–187 | 29–32 | Hán 29, âm 30, nghĩa 31–32 |
 | VPO_03 | 1541–1542 | 1541–1542 | 154–156 | Hán 154, âm 155, nghĩa 156 |
+| VPO_03 | 1850–1853 | 1850–1853 | 185–186 | Căn do mũi. Hán và âm 185, nghĩa 186 |
+| VPO_03 | 1981–1986 | 1981–1986 | 196–197 | Căn do lưỡi. Hán và âm 196, nghĩa 197 |
+| VPO_03 | 2249–2254 | 2249–2254 | 215–216 | Căn do ý. Hán và âm 215, nghĩa 216 |
 | VPO_03 | 4230–4233 | 4230–4233 | 585–587 | Hán và âm 585, nghĩa 586, thơ 587 |
 | VPO_03 | 5517–5518 | 5517 | 760 | Gộp để giữ thứ tự in của cả bốn lớp |
 

@@ -269,6 +269,13 @@ def verify_release(book, prefix, register, before, delivered, previous_lock):
     edits = [i for i in register.log if i["book"] == book and i["group"] == "R8"]
     assert changed <= set().union(*(numbers(i["baseline"]) for i in edits))
     assert changed & approved == exceptions.keys(), (book, changed & approved ^ exceptions.keys())
+    # The three invocations repeat the same words on different pages.
+    # Only the page columns may change on the seven approved rows below.
+    page_only = {
+        1981: ("196", "197"), 1984: ("196", "197"), 1985: ("196", "197"),
+        **{n: ("215", "216") for n in range(2249, 2253)},
+    } if book == "VPO_03" else {}
+    assert page_only.keys() <= approved and not page_only.keys() & changed
     meta = prefix + "provenance.tsv"
     orig = baseline(meta, PREVIOUS).decode().splitlines()
     final = (ROOT / meta).read_text(encoding="utf8").splitlines()
@@ -287,7 +294,9 @@ def verify_release(book, prefix, register, before, delivered, previous_lock):
                 expected = row.copy()
                 expected[col] = expected[col].replace(x, y)
                 assert delivered[m-1] == expected
-            if n in protected or n in previous_lock - superseded:
+            if n in page_only:
+                assert n == m and tuple(b[1:3]) == page_only[n] and a[3:] == b[3:], (book, n)
+            elif n in approved:
                 assert a[1:] == b[1:], (book, n, a, b)
             if a[1:4] != b[1:4]:
                 assert m in refs, (book, n, a, b)
@@ -321,6 +330,8 @@ def verify_register():
         register = Register()
         spans = list(after["RA_SOAT"].iter_rows(min_row=2, values_only=True))
         assert len(spans) == 94
+        assert Counter(row[4] for row in spans) == {
+            "Đã xử lý trước đợt cuối": 83, "Hiệu đính đợt cuối": 11}
         assert {(b, s) for b, s, *_ in spans} == {
             (b, s) for b in BOOKS for s in ranges(register.scopes[b][0]).split(", ")}
         for book, source, dest, pdf, decision, note in spans:
