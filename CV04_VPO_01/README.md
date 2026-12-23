@@ -16,9 +16,9 @@
 | Tổng dòng trong TSV và dữ liệu Excel | 1.177 |
 | Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 1.177 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.152 |
-| Dòng nội dung có cờ QA tự động | 22/1.152 (1,91%) |
+| Dòng nội dung có cờ QA tự động | 21/1.152 (1,82%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 23/1.177 (1,95%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau đợt đối chiếu cuối (`config/ocr_corrections.json`, 2.149 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 22/1.177 (1,87%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau đợt đối chiếu cuối (`config/ocr_corrections.json`, 2.154 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
 
 ## 3. Phương pháp dóng hàng
 
@@ -43,7 +43,7 @@ Trang chẵn đã đặt các khối Hán, dịch âm và dịch nghĩa cạnh n
 
 Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của bốn tệp văn bản sạch với TSV. Báo cáo QA và `detect_drift.py` rà các chuỗi lệch độ dài/âm đọc, rò rỉ chú thích và dồn đoạn.
 
-Qua 3 vòng hiệu đính bản in gốc (`print_review.json`, `realign_review.json`, `polish_review.json`), tổng cộng **105 cụm** (gồm **648 dòng nội dung**, riêng Vòng 3 bổ sung 14 cụm từ ảnh PDF 112–217 để tách các câu bị gộp ở *Đằng Vương các*, *A-phòng cung phú* và loại chú thích lẫn vào Dịch âm) đã được kiểm chứng với bản in gốc. Tệp `qa_report.json` ghi nhận **0 lỗi cấu trúc**, `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`).
+Qua 3 vòng hiệu đính bản in gốc (`print_review.json`, `realign_review.json`, `polish_review.json`), tổng cộng **109 cụm** (gồm **656 lượt dòng nội dung**, riêng Vòng 3 bổ sung 14 cụm từ ảnh PDF 112–217 để tách các câu bị gộp ở *Đằng Vương các*, *A-phòng cung phú* và loại chú thích lẫn vào Dịch âm) đã được kiểm chứng với bản in gốc. Tệp `qa_report.json` ghi nhận **0 lỗi cấu trúc**, `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`).
 
 ## 4. Cấu trúc thư mục
 
@@ -78,4 +78,8 @@ CV04_VPO_01/
 2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_01` để tạo lại toàn bộ đầu ra từ `02_ocr_tho/` và các bảng hiệu đính chuẩn hóa trong `config/`.
 3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`; đối chiếu 4 cột của TSV với sheet `DONG_HANG` trong Excel và 4 tệp `03_text_sach/*.txt` (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`).
 
-Đợt cuối đã đối chiếu 33 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).
+Ở đợt trước, nhóm đã đối chiếu 33 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).
+
+## Đối chiếu ngày 23/12
+
+Bảng rà có 25 dải, gồm 50 dòng khi tính cả ngữ cảnh. Gộp 601–602 thành 601 và tách 667 thành 666–667. Câu “Chẳng giúp bác được gì.” nay ở 614. Dòng 811 chứa lời về cha mẹ, dòng 812 chứa lời về triều thần. Bốn cụm được áp dụng sau khi hiệu đính ô.

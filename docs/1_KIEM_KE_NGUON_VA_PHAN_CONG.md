@@ -98,3 +98,19 @@ Các bài này dùng ảnh đã có trong 811 trang OCR. Để giữ số dòng 
 | 322 | *Nghệ-an hành điện* | 785 | 6111–6115 | 4 |
 | 343 | *Cử thiện ác nhân vật dĩ thị hoàng tử luận* | 817 | 6116–6126 | 10 |
 | | **Tổng** | | **69 dòng** | **58** |
+
+## Tra cứu nguồn theo bản rà 22/12
+
+Trang RA_SOAT trong [bảng đối chiếu](DOI_CHIEU_TUNG_DONG.xlsx) chỉ rõ dòng bản nộp và trang PDF cho 94 dải. Dùng số PDF để mở ảnh tương ứng trong 01_nguon. Với các cụm qua trang, cột truy vết của TSV lưu một trang đại diện, bảng đối chiếu ghi dải cần mở.
+
+| Sách | Dòng bản rà | Dòng bản nộp | PDF | Nội dung |
+| --- | --- | --- | --- | --- |
+| VPO_01 | 601–602 | 601 | 210–211 | Hai câu thơ diễn chung một ý |
+| VPO_01 | 810–811 | 810–812 | 272–273 | Cha mẹ và triều thần |
+| VPO_02 | 341–342 | 341–342 | 197–201 | Hán 197–198, âm 199, nghĩa 200, thơ 200–201 |
+| VPO_03 | 183 | 183–187 | 29–32 | Hán 29, âm 30, nghĩa 31–32 |
+| VPO_03 | 1541–1542 | 1541–1542 | 154–156 | Hán 154, âm 155, nghĩa 156 |
+| VPO_03 | 4230–4233 | 4230–4233 | 585–587 | Hán và âm 585, nghĩa 586, thơ 587 |
+| VPO_03 | 5517–5518 | 5517 | 760 | Gộp để giữ thứ tự in của cả bốn lớp |
+
+[Ghi chú bản in](GHI_CHU_BAN_IN.xlsx) ghi vị trí và lớp bị khuyết hoặc lược cho 14 dòng VPO_01, 5 dòng VPO_02 và 12 dòng VPO_03. Nhóm giữ nguyên các dấu khuyết, không tự bổ sung lời dịch.

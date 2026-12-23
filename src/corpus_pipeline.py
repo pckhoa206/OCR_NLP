@@ -1888,6 +1888,10 @@ def run_corpus_from_ocr(
                 review.get("ocr_pages", review["pdf_pages"])
             )
         ]
+        # Late boundary changes are anchored to all four corrected cells. Keeping
+        # them separate preserves the line numbers used by the OCR correction log.
+        late_reviews = [r for r in polish_reviews if r.get("after_ocr")]
+        polish_reviews = [r for r in polish_reviews if not r.get("after_ocr")]
         if polish_reviews:
             pairs, title_indices = apply_print_reviews(
                 pairs, title_indices, polish_reviews, reviewed_body_indices=reviewed_body_indices
@@ -1898,6 +1902,17 @@ def run_corpus_from_ocr(
         # the column and the exact old cell text, so a stale entry is skipped.
         if not is_mock_run:
             pairs = apply_cell_corrections(pairs, ocr_corrections_by_book.get(book_key, []))
+        if late_reviews:
+            for review in late_reviews:
+                start = review["line"] - 1
+                expected = [tuple(row) for row in review["expected_rows"]]
+                if ([r[0] for r in expected] != review["expected_han"]
+                        or pairs[start:start + len(expected)] != expected):
+                    raise ValueError(f"Stale post-OCR review: {review['work']}")
+            pairs, title_indices = apply_print_reviews(
+                pairs, title_indices, late_reviews, reviewed_body_indices=reviewed_body_indices
+            )
+            print_reviews = [*print_reviews, *late_reviews]
 
         book_summary = _write_book_deliverables(
             book_key=book_key,

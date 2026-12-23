@@ -43,7 +43,7 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.075 |
 | Dòng nội dung có cờ QA tự động | 4/2.075 (0,19%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 4/2.254 (0,18%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.553 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 4/2.254 (0,18%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.554 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
 
 ## 3. Phương pháp dóng hàng
 
@@ -60,7 +60,7 @@ Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn 
 ### 3.2. Cách dóng và kiểm chứng 3 vòng
 
 1. Bỏ vùng đầu trang và dò đường kẻ chú thích để giới hạn vùng đọc OCR; gom khối xuyên trang theo tác phẩm và tách bài nhỏ trong chùm theo tiêu đề.
-2. Qua 3 vòng hiệu đính bản in (`print_review.json`, `realign_review.json`, `polish_review.json`), đã áp dụng **231 cụm** (gồm Vòng 3 bổ sung **86 cụm** khôi phục các dòng đầu/cuối trang bị cắt lề trên PDF và tách/dóng lại *Lời tự tựa Cổ Duệ từ*, *Ngự chế từ*, *Vọng Giang Nam*, *Triều trung thố*). Bộ kiểm tra `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`).
+2. Qua 3 vòng hiệu đính bản in (`print_review.json`, `realign_review.json`, `polish_review.json`), đã áp dụng **232 cụm** (gồm Vòng 3 bổ sung **87 cụm** khôi phục các dòng đầu/cuối trang bị cắt lề trên PDF và tách/dóng lại *Lời tự tựa Cổ Duệ từ*, *Ngự chế từ*, *Vọng Giang Nam*, *Triều trung thố*). Bộ kiểm tra `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`).
 
 ## 4. Cấu trúc thư mục
 
@@ -93,4 +93,8 @@ CV04_VPO_02/
 2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_02` từ JSON OCR đã lưu.
 3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`, kiểm tra khớp từng dòng giữa TSV, Excel sheet `DONG_HANG` và 4 tệp `03_text_sach/*.txt`.
 
-Đợt cuối đã đối chiếu 23 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).
+Ở đợt trước, nhóm đã đối chiếu 23 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).
+
+## Đối chiếu ngày 23/12
+
+Đã đối chiếu 16 dải với 28 dòng gồm cả ngữ cảnh. PDF 197–201 phân biệt 惱 và 催 ở 341–342, thơ “Buồn” rồi “Giục”. Phần nghĩa ở cuối 2117 nối qua PDF 529–530. Câu về phong vận và toán số bắt đầu ở 2118.

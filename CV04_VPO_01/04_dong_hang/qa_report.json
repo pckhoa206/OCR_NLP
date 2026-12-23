@@ -2,12 +2,12 @@
   "total_pairs": 1177,
   "valid_pairs": 1177,
   "valid_checked_pairs": 1177,
-  "error_pairs": 23,
-  "num_error_pairs": 23,
-  "clean_pairs": 1154,
+  "error_pairs": 22,
+  "num_error_pairs": 22,
+  "clean_pairs": 1155,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.019541,
-  "heuristic_flag_rate": 0.019541,
+  "error_rate": 0.018692,
+  "heuristic_flag_rate": 0.018692,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -18,7 +18,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 23,
+    "OMISSION": 22,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -26,14 +26,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 23,
+    "OMISSION": 22,
     "ADDITION": 0,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 23,
+  "omission_count": 22,
   "addition_count": 0,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -152,15 +152,7 @@
       "viet": "Thấy văn chương bác uẩn-súc"
     },
     {
-      "row_index": 600,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "得奮其舌，思以發明",
-      "viet": "có thể nói được rồi,"
-    },
-    {
-      "row_index": 607,
+      "row_index": 606,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -168,7 +160,7 @@
       "viet": "Nay may có trận hỏa tai"
     },
     {
-      "row_index": 609,
+      "row_index": 608,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -176,7 +168,7 @@
       "viet": "nhà tường cháy đen"
     },
     {
-      "row_index": 611,
+      "row_index": 610,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -184,7 +176,7 @@
       "viet": "mới hiển nhiên không nhơ."
     },
     {
-      "row_index": 631,
+      "row_index": 630,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.43 < 0.7 (3 Viet words / 7 Han chars).",
@@ -339,15 +331,7 @@
       "viet": "Thấy văn chương bác uẩn-súc"
     },
     {
-      "row_index": 600,
-      "category": "OMISSION",
-      "severity": "warning",
-      "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "得奮其舌，思以發明",
-      "viet": "có thể nói được rồi,"
-    },
-    {
-      "row_index": 607,
+      "row_index": 606,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -355,7 +339,7 @@
       "viet": "Nay may có trận hỏa tai"
     },
     {
-      "row_index": 609,
+      "row_index": 608,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -363,7 +347,7 @@
       "viet": "nhà tường cháy đen"
     },
     {
-      "row_index": 611,
+      "row_index": 610,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -371,7 +355,7 @@
       "viet": "mới hiển nhiên không nhơ."
     },
     {
-      "row_index": 631,
+      "row_index": 630,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.43 < 0.7 (3 Viet words / 7 Han chars).",
@@ -429,8 +413,8 @@
       493,
       511,
       564,
-      626,
-      662,
+      625,
+      661,
       817,
       841,
       884,
@@ -442,10 +426,10 @@
     "body_rows": 1152,
     "body_rows_without_structural_errors": 1152,
     "body_rows_with_translation": 1152,
-    "body_rows_flagged_by_qa": 22,
-    "body_qa_flag_rate": 0.019097,
-    "print_review_spans": 105,
-    "print_review_rows": 648,
+    "body_rows_flagged_by_qa": 21,
+    "body_qa_flag_rate": 0.018229,
+    "print_review_spans": 109,
+    "print_review_rows": 656,
     "print_review_net_rows": -82
   },
   "phonetic_review": {
@@ -1102,7 +1086,15 @@
       486,
       510,
       536,
-      621
+      621,
+      601,
+      666,
+      667,
+      674,
+      675,
+      810,
+      811,
+      812
     ],
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [
@@ -1119,11 +1111,10 @@
       571,
       577,
       595,
-      601,
-      608,
-      610,
-      612,
-      632,
+      607,
+      609,
+      611,
+      631,
       676,
       715,
       755,

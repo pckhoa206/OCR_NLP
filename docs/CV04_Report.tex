@@ -91,7 +91,7 @@ VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn 
   \item \textbf{Chuẩn bị ảnh và OCR theo cuốn:} Trích trang trong phạm vi kiểm kê bằng PyMuPDF, tiền xử lý vùng đọc bằng OpenCV/Pillow và lưu kết quả PaddleOCR, VietOCR theo từng trang dưới dạng JSON.
   \item \textbf{Phân đoạn tác phẩm và làm sạch:} Dùng tọa độ hộp chữ, tiêu đề và nhãn bản dịch để khôi phục thứ tự đọc hai cột, tách tác phẩm, phân loại bốn vế, lọc đầu trang/chú thích, chuẩn hóa UTF-8 NFC và rà lỗi chữ Hán qua từ điển âm Hán--Việt.
   \item \textbf{Dóng hàng đa lớp (Hán -- Dịch âm -- Dịch nghĩa -- Dịch thơ):} Khớp Hán với dịch âm theo số chữ và âm đọc; ghép dịch nghĩa, dịch thơ theo thứ tự, từ khóa và bố cục. Với văn xuôi, dùng quy hoạch động xét độ dài, điểm neo từ vựng và số đếm để ghép đúng đơn vị câu/đoạn trọn ý.
-  \item \textbf{Hiệu đính 4 vòng đối chiếu ảnh scan và xuất đồng bộ:} Áp dụng tuần tự \texttt{print\_review.json} (Vòng 1: 64 cụm), \texttt{realign\_review.json} (Vòng 2: 451 cụm), \texttt{polish\_review.json} (Vòng 3: 204 cụm) và \texttt{ocr\_corrections.json} (Vòng 4: 12.158 bản sửa trên cả bốn cột qua \texttt{apply\_cell\_corrections}), cập nhật chỉ số tiêu đề, ghi truy vết \texttt{provenance.tsv} và xuất đồng bộ 4 tệp \texttt{03\_text\_sach/*.txt}, \texttt{.tsv} và \texttt{.xlsx}.
+  \item \textbf{Hiệu đính theo ảnh.} Nhóm chạy 64 cụm ở \texttt{print\_review.json}, 451 cụm ở \texttt{realign\_review.json}, rồi 204 cụm ở \texttt{polish\_review.json}. Sau khi sửa ô theo \texttt{ocr\_corrections.json}, nhóm áp dụng 7 cụm còn lại, kiểm tra bốn trường trước khi gộp hoặc tách. Kết quả gồm bốn lớp văn bản, TSV, Excel và bảng truy vết.
 \end{enumerate}
 
 \subsection{Phân công phạm vi xử lý bốn thành viên}
@@ -145,10 +145,10 @@ Cái Hoàng Bảo Kin & 315 & 532 & 1.383 & 2.236 & \textbf{2.230} & 146 & Đạ
 
 \subsection{Đối chiếu bản in và khôi phục văn bản}
 \begin{itemize}
-  \item \textbf{Đối chiếu theo dải.} Nhóm đã rà các dải của 155 mục cần dóng và 62 mục cần xác minh theo ảnh 300 DPI. Sau khi loại dải trùng, có 67 dải dóng lại, 34 dải sửa chữ hoặc bổ sung và 38 dải giữ theo bản in. So với mốc 6414997, 4.039 dòng giữ nguyên. Riêng dòng 5962 của VPO\_03 chỉ đổi chữ Hán và âm đọc.
-  \item \textbf{Bổ sung từ bản in.} Cả 4.040 dòng giữ nguyên so với mốc 7ad7d88. Bổ sung hai vế dịch ở VPO\_02 (PDF 140, 192), bỏ một lần lặp thừa trong \textit{Tam Điệp sơn} và sửa lạc khoản VPO\_03 (PDF 441, 444, 446). Sau \textit{Phiến minh}, nhóm khôi phục 11 nhan đề và 58 dòng nội dung ở dòng 6058--6126.
-  \item \textbf{Truy vết.} Bảng đối chiếu giữ 8.530 STT ban đầu. Lịch sử sửa ghi vị trí trước và sau hiệu đính. Bảng ghi chú giải thích các trường hợp khuyết, đảo ý và dị thể. Chẳng hạn, bài \textit{Mai} ở PDF 460 in chữ \han{雲} nhưng ghi âm là “tuyết”. Nhóm giữ cả hai theo nguồn.
-  \item \textbf{Hiệu đính theo ảnh.} Cấu hình \texttt{polish\_review.json} có 204 cụm. Tổng cộng 12.158 thao tác sửa trên 11.077 ô của cả bốn cột được áp dụng, gồm 2.149 ở VPO\_01, 1.553 ở VPO\_02 và 8.456 ở VPO\_03. Đợt cuối sửa 73 ô trên 48 dòng và cập nhật trang nguồn cho 156 dòng.
+  \item \textbf{Phạm vi.} Sau đợt 155 mục cần dóng và 62 mục cần xác minh, bản rà mới ghi 189 dòng lỗi. Tính cả ngữ cảnh, 94 dải gồm 196 vị trí. Có 83 dải đã xử lý trước đợt cuối và 11 dải được hiệu đính thêm. Trang \texttt{RA\_SOAT} ghi dòng trước, sau và trang PDF.
+  \item \textbf{Khôi phục.} Nhóm bổ sung 11 tác phẩm, gồm 58 dòng nội dung. VPO\_03 có đủ đoạn chính văn từ PDF 29--32 và bốn câu thơ cuối bài \textit{Tặng Nghĩa Xuyên công II} ở PDF 587. Nhóm chuyển \han{人之} sang dòng 1542, gộp hai câu ở PDF 760 để giữ thứ tự in của từng lớp.
+  \item \textbf{Bảo toàn.} Giữ ranh của 4.094 vị trí đã khớp. So với mốc c6c71e9, có 4.089 vị trí giữ nguyên bốn cột và 5 vị trí chỉ sửa một ô theo ảnh. Bảng đối chiếu giữ 8.530 STT ban đầu. Bảng ghi chú nêu trang và lớp bị lược hoặc khuyết ở 31 vị trí.
+  \item \textbf{Hiệu đính ô.} Đã áp dụng đủ 12.172 thao tác trên 11.083 ô, gồm 2.154 thao tác ở VPO\_01, 1.554 ở VPO\_02 và 8.464 ở VPO\_03. Đợt cuối tách riêng 7 cụm đổi ranh trong tổng số 211 cụm của \texttt{polish\_review.json} để giữ đúng chỉ số sửa OCR.
 \end{itemize}
 
 \subsection{Cấu trúc sản phẩm đầu ra}
@@ -207,15 +207,15 @@ Nhóm kiểm định tự động toàn diện qua \texttt{main.py validate} (c�
 \toprule
 \textbf{Bộ sách} & \textbf{Tổng dòng} & \textbf{Cờ QA} & \textbf{Tỷ lệ cờ} & \textbf{Lệch Hán--Âm} & \textbf{TSV = XLSX = TXT} & \textbf{Lệch $\geq 3$ / B / C} \\
 \midrule
-VPO\_01 & 1.177 & 23 & 1,95\% & 0 & Khớp 100\% & 0 / 0 / 0 \\
+VPO\_01 & 1.177 & 22 & 1,87\% & 0 & Khớp 100\% & 0 / 0 / 0 \\
 VPO\_02 & 2.254 & 4 & 0,18\% & 0 & Khớp 100\% & 0 / 0 / 0 \\
 VPO\_03 & 6.126 & 28 & 0,46\% & 0 & Khớp 100\% & 0 / 0 / 0 \\
 \midrule
-\textbf{Tổng} & \textbf{9.557} & \textbf{55} & \textbf{0,58\%} & \textbf{0} & \textbf{Đạt 3/3} & \textbf{0 / 0 / 0} \\
+\textbf{Tổng} & \textbf{9.557} & \textbf{54} & \textbf{0,57\%} & \textbf{0} & \textbf{Đạt 3/3} & \textbf{0 / 0 / 0} \\
 \bottomrule
 \end{tabularx}
 
-\noindent Thân bài có 51/9.013 dòng gắn cờ (0,57\%). Theo thứ tự ba cuốn, số dòng gắn cờ là 22, 4 và 25.
+\noindent Thân bài có 50/9.013 dòng gắn cờ (0,55\%). Theo thứ tự ba cuốn, số dòng gắn cờ là 21, 4 và 25.
 
 \noindent\textbf{Kết quả kiểm toán mẫu ngẫu nhiên đối chiếu trực tiếp ảnh scan gốc (Vòng 4):}
 
@@ -233,14 +233,14 @@ Giữa Vòng 4, chỉ soi Hán và Dịch âm & 18 / 300 dòng & 6,0\% & 3,8\% -
 
 \subsection{Vấn đề thực tế và nguyên nhân}
 \begin{itemize}
-  \item \textbf{Sai dấu thanh và chữ Hán nét mờ ở bản scan cũ:} Phần lỗi OCR còn lại tập trung chủ yếu ở dấu thanh cột Dịch âm của \texttt{VPO\_03} và chữ viết tay hai cột; nhóm đối chiếu ảnh scan 300 DPI và ghi bản sửa vào cấu hình có kiểm tra neo (Vòng 4 áp dụng 12.158 bản sửa, đưa cờ lệch Hán--âm của cả ba sách về 0).
+  \item \textbf{Sai dấu thanh và chữ Hán nét mờ ở bản scan cũ:} Phần lỗi OCR còn lại tập trung chủ yếu ở dấu thanh cột Dịch âm của \texttt{VPO\_03} và chữ viết tay hai cột; nhóm đối chiếu ảnh scan 300 DPI và ghi bản sửa vào cấu hình có kiểm tra neo (Vòng 4 áp dụng 12.172 bản sửa, đưa cờ lệch Hán--âm của cả ba sách về 0).
   \item \textbf{Lệch ranh giới khi chuyển trang và chú thích lẫn dòng:} Tiêu đề, chú thích cuối trang hoặc đầu bài kế tiếp dễ bị dính sang bài trước. Nhóm đã tách tiêu đề, loại chú thích/tiểu sử lọt và giữ nguyên chỗ khuyết của bản in.
   \item \textbf{Khác biệt thứ tự hoặc dị thể trong bản in gốc:} Một số bài dịch thơ đảo thứ tự hai câu liền kề, lược vế hoặc viết dị thể; nhóm giữ nguyên văn bản in và ghi chú tại \texttt{docs/GHI\_CHU\_BAN\_IN.xlsx}.
 \end{itemize}
 
 \section{Kết luận và hướng phát triển}
 \subsection{Kết quả hoàn thành}
-Nhóm đã hoàn tất 4 vòng hiệu đính. Kho ngữ liệu đạt \textbf{9.557 dòng} (544 tiêu đề và \textbf{9.013 dòng nội dung}), tương ứng \textbf{8.842 cặp hợp lệ duy nhất} với \textbf{4/4 thành viên đạt $\geq 2.000$ cặp}, 4 tệp văn bản sạch khớp 100\% với TSV và Excel, cờ QA toàn bảng còn \textbf{0,58\%} (thân bài 0,57\%) và tỷ lệ lỗi trên mẫu bốn cột trước đợt cuối là \textbf{8,7\%} (CI 95\%: 5,1--14,3\%). Quy trình tái lập được từ JSON OCR và cấu hình lưu sẵn bằng \texttt{python main.py align} và \texttt{python main.py validate}.
+Nhóm đã hoàn tất 4 vòng hiệu đính. Kho ngữ liệu đạt \textbf{9.557 dòng} (544 tiêu đề và \textbf{9.013 dòng nội dung}), tương ứng \textbf{8.842 cặp hợp lệ duy nhất} với \textbf{4/4 thành viên đạt $\geq 2.000$ cặp}, 4 tệp văn bản sạch khớp 100\% với TSV và Excel, cờ QA toàn bảng còn \textbf{0,57\%} (thân bài 0,55\%) và tỷ lệ lỗi trên mẫu bốn cột trước đợt cuối là \textbf{8,7\%} (CI 95\%: 5,1--14,3\%). Quy trình tái lập được từ JSON OCR và cấu hình lưu sẵn bằng \texttt{python main.py align} và \texttt{python main.py validate}.
 
 \subsection{Hạn chế và hướng phát triển}
 Hai câu ngắn ở VPO\_02 dòng 1870 và VPO\_03 dòng 4720 đều có hai chữ Hán. Khác biệt ở các dòng đã khóa được ghi riêng trong bảng ghi chú bản in. Ảnh trang 25 của VPO\_03 bị trắng. Một số trang khác có nét chữ và dấu thanh mờ. Nhóm giữ trống 61 dòng Dịch âm chưa có bản in đối chứng. Bước tiếp theo là tìm đúng trang của cùng ấn bản và lấy mẫu độc lập sau hiệu đính để đo lại tỷ lệ lỗi trên cả bốn cột.

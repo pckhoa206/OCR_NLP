@@ -45,7 +45,7 @@ Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn 
 1. Phân đoạn tác phẩm theo mốc mục lục, tiêu đề và tọa độ hai cột; dóng thơ/kệ theo dòng và văn xuôi theo ranh câu bản dịch nghĩa.
 2. **Vòng 2 (`realign_review.json`)**: Khôi phục Batch A (`688–703`), Batch B1 (14 cụm / 295 hàng *Thơ Tuệ Trung*, *Tuệ Trung ngữ lục*, *Lê Văn Hưu sử luận*), Batch B2 và cụm hiệu đính trọng điểm *Văn bia Trường Tân* (`PDF 640–642`).
 3. **Vòng 3 (`polish_review.json`)**: Rà thêm **103 cụm** (xử lý dứt điểm các đoạn gộp/dồn câu ở `L3059–3086`, `L3365–3385`, `L5096–5131`, *Niệm Phật luận*, *Sám hối tị căn tội*, *Dĩ Lý đức giám Lê luận*, *Quá Bành-trạch phỏng Đào Tiềm cựu cư*, toàn bộ 16 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc, loại chú thích lọt nhầm, chuẩn hóa ký tự khuyết bia đá sang `[MASK]` ở `PDF 624–638`).
-4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.456 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
+4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.464 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
 
 ## 4. Cấu trúc thư mục
 
@@ -79,4 +79,8 @@ CV04_VPO_03/
 2. **Dóng và hiệu đính.** Chạy `python3 main.py align --book VPO_03` để tái tạo toàn bộ đầu ra từ `02_ocr_tho/`, `bai_03_thien_tong_chi_nam_tu_dich_nghia.txt` và `config/`.
 3. **Đối chiếu đầu ra.** Chạy `python3 main.py validate` và `python3 tools/detect_drift.py`, đối chiếu TSV với Excel `DONG_HANG` và 4 tệp `03_text_sach/*.txt`.
 
-Đợt cuối đã đối chiếu 84 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).
+Ở đợt trước, nhóm đã đối chiếu 84 dải theo ảnh gốc. Xem [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx) và [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx).
+
+## Đối chiếu ngày 23/12
+
+Bảng rà có 53 dải, gồm 118 dòng tính cả ngữ cảnh. Đoạn chính văn từ PDF 29–32 ở dòng 183–187. Bốn câu thơ cuối bài Tặng Nghĩa Xuyên công II nằm trên PDF 587, dòng 4230–4233. Ba cụm sau hiệu đính ô xử lý ranh 1541–1542, gộp câu đảo thứ tự ở 5517 và tách hai câu Giang trung dạ cảnh ở 5818–5819.

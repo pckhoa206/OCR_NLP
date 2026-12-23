@@ -1,5 +1,7 @@
 """Compare published layers to the frozen pre-revision TSVs and index source evidence."""
 import argparse
+from collections import Counter
+import sys
 import csv
 import json
 import re
@@ -11,6 +13,10 @@ from io import BytesIO
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.review_scope import Register, numbers, ranges
+
+PREVIOUS = "c6c71e9"
 BASE = "6414997"
 SCAN_BASE = "62e112b"
 BOOKS = ("VPO_01", "VPO_02", "VPO_03")
@@ -53,7 +59,7 @@ def verify_final(book, prefix, current, records, protected):
     assert len(prior) == len(current)
     config = "config/ocr_corrections.json"
     old = json.loads(baseline(config, SCAN_BASE))[book]
-    fixes = json.loads((ROOT / config).read_bytes())[book]
+    fixes = json.loads(baseline(config, PREVIOUS))[book]
     assert fixes[:len(old)] == old
     replay = [r.copy() for r in prior]
     changed = set()
@@ -67,9 +73,9 @@ def verify_final(book, prefix, current, records, protected):
     logged = {int(item["current"]) for item in records}
     assert len(records) == len(logged) and logged == {n for n, col in changed}
     assert len(changed) == dict(VPO_01=36, VPO_02=5, VPO_03=32)[book]
-    ref = ROOT / "config/reviewed_pages.tsv"
+    ref = "config/reviewed_pages.tsv"
     anchors = {}
-    for row in csv.DictReader(ref.read_text(encoding="utf8").splitlines(), delimiter="\t"):
+    for row in csv.DictReader(baseline(ref, PREVIOUS).decode().splitlines(), delimiter="\t"):
         if row["book"] == book:
             n = int(row["line"])
             assert n not in anchors and current[n-1][0] == row["han"]
@@ -79,7 +85,7 @@ def verify_final(book, prefix, current, records, protected):
               for p in meta["books"][book]["pdf_pages"]}
     prov = prefix + "provenance.tsv"
     before = baseline(prov, SCAN_BASE).decode().splitlines()
-    after = (ROOT / prov).read_text(encoding="utf8").splitlines()
+    after = baseline(prov, PREVIOUS).decode().splitlines()
     assert len(after) == len(current) + 1 and after[0] == before[0]
     updated = set()
     for n, (a, b) in enumerate(zip(before[1:], after[1:], strict=True), 1):
@@ -166,7 +172,7 @@ def expand(text):
 
 
 def scopes():
-    feedback = (ROOT / "docs/Nhận xét bài sửa.txt").read_text(encoding="utf8")
+    feedback = baseline("docs/Nhận xét bài sửa.txt", PREVIOUS).decode()
     matches = re.findall(r"parallel.tsv: (.*)", feedback)
     frozen = re.findall(r"dòng khớp\n([0-9, –]+)", feedback)
     assert len(matches) == 9 and len(frozen) == 3
@@ -177,7 +183,7 @@ def scopes():
 
 
 def index_old():
-    feedback = load_workbook(ROOT / "docs/Hồ sơ sửa bài.xlsx", read_only=True)
+    feedback = load_workbook(BytesIO(baseline("docs/Hồ sơ sửa bài.xlsx", PREVIOUS)), read_only=True)
     old = load_workbook(BytesIO(baseline("docs/DOI_CHIEU_TUNG_DONG.xlsx")), read_only=True)
     refs = {book: [] for book in BOOKS}
     for x, y in zip(feedback["Đối chiếu từng dòng"].iter_rows(min_row=6, values_only=True),
@@ -208,20 +214,113 @@ def links(old, rows):
     return [[old[i] for i in sorted(group)] for group in found]
 
 
+def verify_release(book, prefix, register, before, delivered, previous_lock):
+    """Replay late changes and compare all untouched cells after translating row numbers."""
+    affected, matched = register.scopes[book]
+    k = BOOKS.index(book)
+    assert len(affected) == (50, 28, 118)[k] and len(matched) == (300, 978, 2816)[k]
+    assert not affected & matched
+    for n in affected:
+        note, pages = register.evidence(book, {n})
+        assert note and pages and register.destination(book, {n})
+        for page in pages:
+            assert (ROOT / f"CV04_{book}/01_nguon/{page:04d}.png").exists()
+    title_lines = {int(r.split("\t")[0]) for r in baseline(prefix+"provenance.tsv", PREVIOUS)
+                   .decode().splitlines()[1:] if r.endswith("\t1")}
+    protected = {i for n in matched for i in register.pre[book](n)}
+    superseded = {1542, 5517} if k == 2 else set()
+    assert previous_lock & {i for n in affected for i in register.pre[book](n)} == superseded
+    exceptions = {220: (0, "不恪", "不恡"), 587: (0, "紙", "祇"),
+                  885: (1, "Bô bãn", "Bô hãn"), 1514: (2, "thân tâm", "tâm thân"),
+                  2158: (1, "thần hộ;", "thần nộ.")} if k == 2 else {}
+    assert exceptions.keys() <= protected
+    cfg = "config/ocr_corrections.json"
+    fixes = json.loads((ROOT / cfg).read_bytes())[book]
+    old = json.loads(baseline(cfg, PREVIOUS))[book]
+    assert fixes[:len(old)] == old
+    cells = [r.copy() for r in before]
+    changed = set()
+    for fix in fixes[len(old):]:
+        n, col = fix["stt"], fix["col"]
+        assert cells[n-1][col] == fix["old"] != fix["new"]
+        cells[n-1][col] = fix["new"]
+        changed.add(n)
+    cfg = "config/polish_review.json"
+    reviews = json.loads((ROOT / cfg).read_bytes())[book]
+    prior = json.loads(baseline(cfg, PREVIOUS))[book]
+    assert reviews[:len(prior)] == prior
+    replay = cells.copy()
+    for item in reversed(reviews[len(prior):]):
+        n, old = item["line"], item["expected_rows"]
+        touched = set(range(n, n + len(old)))
+        assert item["after_ocr"] and not touched & (protected | title_lines)
+        assert cells[n-1:n-1+len(old)] == old
+        replay[n-1:n-1+len(old)] = item["rows"]
+        changed.update(touched)
+    assert replay == delivered and len(delivered) == len(before)
+    edits = [i for i in register.log if i["book"] == book and i["group"] == "R8"]
+    assert changed <= set().union(*(numbers(i["baseline"]) for i in edits))
+    assert not (changed & (previous_lock - superseded))
+    assert changed & protected == exceptions.keys()
+    meta = prefix + "provenance.tsv"
+    orig = baseline(meta, PREVIOUS).decode().splitlines()
+    final = (ROOT / meta).read_text(encoding="utf8").splitlines()
+    assert len(orig) == len(final) == len(delivered) + 1
+    refs = {int(row["line"]): row for row in csv.DictReader(
+        (ROOT / "config/reviewed_pages.tsv").read_text(encoding="utf8").splitlines(), delimiter="\t")
+            if row["book"] == book}
+    for n, row in enumerate(before, 1):
+        for m in register.post[book](n):
+            a, b = orig[n].split("\t"), final[m].split("\t")
+            assert b[0] == str(m) and a[4:] == b[4:], (book, n, m)
+            if n not in changed:
+                assert delivered[m-1] == row, (book, n, m)
+            if n in exceptions:
+                col, x, y = exceptions[n]
+                expected = row.copy()
+                expected[col] = expected[col].replace(x, y)
+                assert delivered[m-1] == expected
+            if n in protected or n in previous_lock - superseded:
+                assert a[1:] == b[1:], (book, n, a, b)
+            if a[1:4] != b[1:4]:
+                assert m in refs, (book, n, a, b)
+            if m in refs:
+                ref = refs[m]
+                assert b[1:3] == [ref["page_han"], ref["page_viet"]] and delivered[m-1][0] == ref["han"]
+    print(book, len(affected), "scope rows,", len(matched), "approved references,",
+          len(protected), "mapped rows,", len(exceptions), "documented single-cell exceptions")
+    return cells
+
+
 def verify_register():
     """Keep original feedback intact and catch lost page links after OCR edits."""
     path = "docs/DOI_CHIEU_TUNG_DONG.xlsx"
-    before = load_workbook(BytesIO(baseline(path, SCAN_BASE)), read_only=True)
+    before = load_workbook(BytesIO(baseline(path, PREVIOUS)), read_only=True)
     after = load_workbook(ROOT / path, read_only=True)
     try:
         old = before["DONG_HANG"].iter_rows(min_row=2, values_only=True)
         new = after["DONG_HANG"].iter_rows(min_row=2, values_only=True)
         count = 0
+        statuses = Counter()
         for left, right in zip(old, new, strict=True):
             assert left[:10] == right[:10], ("feedback changed", left[0])
             assert not left[11] or right[11], ("missing page link", left[0])
+            statuses[right[12]] += 1
+            if right[12] in ("Còn lỗi", "Chưa chốt"):
+                assert right[10] and "PDF " in (right[11] or "") and "TSV " in right[11] and right[13], left[0]
             count += 1
         assert count == 8530
+        assert (statuses["Còn lỗi"], statuses["Chưa chốt"], statuses["Chưa chốt vị trí"]) == (161, 67, 629)
+        register = Register()
+        spans = list(after["RA_SOAT"].iter_rows(min_row=2, values_only=True))
+        assert len(spans) == 94
+        assert {(b, s) for b, s, *_ in spans} == {
+            (b, s) for b in BOOKS for s in ranges(register.scopes[b][0]).split(", ")}
+        for book, source, dest, pdf, decision, note in spans:
+            lines = numbers(source)
+            assert numbers(dest) == register.destination(book, lines)
+            detail, pages = register.evidence(book, lines)
+            assert pages == numbers(pdf) and decision and detail and detail in note
         print(count, "original entries preserved, no page links lost")
     finally:
         before.close()
@@ -234,6 +333,7 @@ def run(snapshot):
     refs = index_old() if snapshot else None
     if not snapshot:
         verify_register()
+    register = Register()
     for book, a, b, keep in scopes():
         prefix = f"CV04_{book}/04_dong_hang/{book}_"
         tsv = prefix + "parallel.tsv"
@@ -255,14 +355,15 @@ def run(snapshot):
             check = json.loads(saved.read_text(encoding="utf8"))
             raw = (ROOT / tsv).read_bytes()
             assert unicodedata.is_normalized("NFC", raw.decode())
-            current = [s.split("\t") for s in raw.decode().splitlines()]
+            delivered = [s.split("\t") for s in raw.decode().splitlines()]
+            current = [s.split("\t") for s in baseline(tsv, PREVIOUS).decode().splitlines()]
             assert check["frozen"] == {str(n): rows[n-1] for n in keep}
             assert set(map(int, check["detail"])) == target
             with (ROOT / "config/revision_log.tsv").open(encoding="utf8") as stream:
                 log = [item for item in csv.DictReader(stream, delimiter="\t") if item["book"] == book]
             followup = [item for item in log if item["group"] == "R6"]
             final = [item for item in log if item["group"] == "R7"]
-            log = [item for item in log if item["group"] not in ("R6", "R7")]
+            log = [item for item in log if item["group"] not in ("R6", "R7", "R8")]
             scan = [s.split("\t") for s in baseline(tsv, SCAN_BASE).decode().splitlines()]
             supplement = verify_scan_edits(book, prefix, scan)
             previous = verify_followup(book, prefix, supplement, followup)
@@ -297,6 +398,8 @@ def run(snapshot):
             if book == "VPO_03":
                 h, am, *rest = rows[5961]
                 assert current[5961] == [h.replace("空水","空翠"), am.replace("Không thủy","Không thúy"), *rest]
+            intermediate = verify_release(book, prefix, register, current, delivered, protected)
+            current = delivered
             workbook = load_workbook(ROOT / (prefix+"parallel.xlsx"), read_only=True)
             assert "THONG_KE" in workbook.sheetnames
             sheet = workbook["DONG_HANG"]
@@ -313,8 +416,10 @@ def run(snapshot):
                     assert latest[key] == fix["old"], (book, key)
                 latest[key] = fix["new"]
             for (line, col), value in latest.items():
-                assert current[line-1][col] == value, (book, line, col)
-            for item in log:
+                assert intermediate[line-1][col] == value, (book, line, col)
+            for item in register.final_log():
+                if item["book"] != book:
+                    continue
                 for line in expand(item["current"]):
                     assert not current[line-1][3].startswith("/"), (book, line)
             print(book, len(fixes), "cell corrections,", len(latest), "final cells verified")

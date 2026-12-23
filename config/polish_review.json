@@ -338,6 +338,170 @@
         ]
       ],
       "replacement_titles": []
+    },
+    {
+      "work": "R8_VPO_01_601",
+      "pdf_pages": [
+        210,
+        211
+      ],
+      "after_ocr": true,
+      "line": 601,
+      "expected_han": [
+        "得奮其舌，思以發明",
+        "足下之鬱塞，"
+      ],
+      "expected_rows": [
+        [
+          "得奮其舌，思以發明",
+          "đắc đoạt kỳ thiệt, tư dĩ phát minh",
+          "có thể nói được rồi,",
+          "Tôi tưởng đã đến ngày"
+        ],
+        [
+          "足下之鬱塞，",
+          "túc-hạ chi uất-tắc,",
+          "giải được nỗi uất ức của bác",
+          "Tiễn bác vào điện-ngọc:"
+        ]
+      ],
+      "rows": [
+        [
+          "得奮其舌，思以發明足下之鬱塞，",
+          "đắc đoạt kỳ thiệt, tư dĩ phát minh túc-hạ chi uất-tắc,",
+          "có thể nói được rồi, giải được nỗi uất ức của bác",
+          "Tôi tưởng đã đến ngày / Tiễn bác vào điện-ngọc:"
+        ]
+      ]
+    },
+    {
+      "work": "R8_VPO_01_667",
+      "pdf_pages": [
+        234,
+        235
+      ],
+      "after_ocr": true,
+      "line": 667,
+      "expected_han": [
+        "及其失也，任之欲專"
+      ],
+      "expected_rows": [
+        [
+          "及其失也，任之欲專",
+          "cập kỳ thất dã, nhiệm chi dục chuyên",
+          "đến khi hỏng việc, mà lại vẫn muốn chuyên dùng",
+          "Ví bằng việc chẳng như lòng, / Mà người, vẫn muốn chuyên dùng, không thay,"
+        ]
+      ],
+      "rows": [
+        [
+          "及其失也，",
+          "cập kỳ thất dã,",
+          "đến khi hỏng việc,",
+          "Ví bằng việc chẳng như lòng,"
+        ],
+        [
+          "任之欲專",
+          "nhiệm chi dục chuyên",
+          "mà lại vẫn muốn chuyên dùng",
+          "Mà người, vẫn muốn chuyên dùng, không thay,"
+        ]
+      ]
+    },
+    {
+      "work": "R8_VPO_01_674",
+      "pdf_pages": [
+        236,
+        237
+      ],
+      "after_ocr": true,
+      "line": 674,
+      "expected_han": [
+        "其百舉百失而及於禍敗",
+        "此理之宜然也"
+      ],
+      "expected_rows": [
+        [
+          "其百舉百失而及於禍敗",
+          "Kỳ bách cử bách thất nhi cập ư họa bại",
+          "thì trăm việc đều hư, phải gặp tan vỡ",
+          "Việc hư chẳng sớm thì chầy :"
+        ],
+        [
+          "此理之宜然也",
+          "thử lý chi nghi nhiên dã",
+          "ấy là lẽ đương nhiên vậy",
+          "Tai-ương đã rấp những ngày tính-toan."
+        ]
+      ],
+      "rows": [
+        [
+          "其百舉百失而及於禍敗",
+          "Kỳ bách cử bách thất nhi cập ư họa bại",
+          "thì trăm việc đều hư, phải gặp tan vỡ",
+          "Việc hư chẳng sớm thì chầy : / Tai-ương đã rắp những ngày tính-toan."
+        ],
+        [
+          "此理之宜然也",
+          "thử lý chi nghi nhiên dã",
+          "ấy là lẽ đương nhiên vậy",
+          ""
+        ]
+      ]
+    },
+    {
+      "work": "R8_VPO_01_810",
+      "pdf_pages": [
+        272,
+        273
+      ],
+      "after_ocr": true,
+      "line": 810,
+      "expected_han": [
+        "而不可用，其父知之",
+        "其母亦知之，趙之諸臣",
+        "蘭相如等亦知之"
+      ],
+      "expected_rows": [
+        [
+          "而不可用，其父知之",
+          "nhi bất khả dụng, kỳ phụ tri chi",
+          "nên không thể dùng được, cha Quát cũng biết",
+          ""
+        ],
+        [
+          "其母亦知之，趙之諸臣",
+          "kỳ mẫu diệc tri chi, Triệu chi chư thần",
+          "mẹ Quát cũng biết, các quan Triệu",
+          "Mẹ cha biết đã rõ-ràng"
+        ],
+        [
+          "蘭相如等亦知之",
+          "Lan-tương-như đẳng diệc tri chi",
+          "như Lạn-tương-như cũng biết thế",
+          "Triều-thần cũng thấy ngỡ-ngàng sợ lo."
+        ]
+      ],
+      "rows": [
+        [
+          "而不可用，",
+          "nhi bất khả dụng,",
+          "nên không thể dùng được,",
+          ""
+        ],
+        [
+          "其父知之其母亦知之，",
+          "kỳ phụ tri chi kỳ mẫu diệc tri chi,",
+          "cha Quát cũng biết mẹ Quát cũng biết,",
+          "Mẹ cha biết đã rõ-ràng"
+        ],
+        [
+          "趙之諸臣蘭相如等亦知之",
+          "Triệu chi chư thần Lan-tương-như đẳng diệc tri chi",
+          "các quan Triệu như Lạn-tương-như cũng biết thế",
+          "Triều-thần cũng thấy ngỡ-ngàng sợ lo."
+        ]
+      ]
     }
   ],
   "VPO_02": [
@@ -12934,6 +13098,115 @@
           "kỳ kiến thiện nhi hiệu chi da ?",
           "ấy là do thấy điều tốt mà bắt chước đấy ư ?",
           ""
+        ]
+      ]
+    },
+    {
+      "work": "R8_VPO_03_1541",
+      "pdf_pages": [
+        154,
+        155,
+        156
+      ],
+      "after_ocr": true,
+      "line": 1541,
+      "expected_han": [
+        "尋而思之人之。",
+        "積有業者盡是六根所造。"
+      ],
+      "expected_rows": [
+        [
+          "尋而思之人之。",
+          "Tầm nhi tư chi, nhân chi",
+          "Sau đó lại nghĩ rằng:",
+          ""
+        ],
+        [
+          "積有業者盡是六根所造。",
+          "tích hữu nghiệp giả tận thị lục căn sở tạo.",
+          "phàm những nghiệp chướng tích tụ đều do sáu căn tạo thành, cho",
+          ""
+        ]
+      ],
+      "rows": [
+        [
+          "尋而思之",
+          "Tầm nhi tư chi,",
+          "Sau đó lại nghĩ rằng:",
+          ""
+        ],
+        [
+          "人之積有業者盡是六根所造。",
+          "nhân chi tích hữu nghiệp giả tận thị lục căn sở tạo.",
+          "phàm những nghiệp chướng tích tụ đều do sáu căn tạo thành, cho",
+          ""
+        ]
+      ]
+    },
+    {
+      "work": "R8_VPO_03_5517",
+      "pdf_pages": [
+        760
+      ],
+      "after_ocr": true,
+      "line": 5517,
+      "expected_han": [
+        "殊無蔬笋氣",
+        "相隔馬牛風"
+      ],
+      "expected_rows": [
+        [
+          "殊無蔬笋氣",
+          "Thù vô sơ duẩn khí,",
+          "Trong thơ tuyệt không hề có khí vị rau măng.",
+          "Vị trúc măng tuyệt không"
+        ],
+        [
+          "相隔馬牛風",
+          "Tương cách mã ngưu phong.",
+          "Và không cách xa nhau mấy.",
+          "Ý tình nào có khác."
+        ]
+      ],
+      "rows": [
+        [
+          "殊無蔬笋氣 相隔馬牛風",
+          "Thù vô sơ duẩn khí, Tương cách mã ngưu phong.",
+          "Trong thơ tuyệt không hề có khí vị rau măng. Và không cách xa nhau mấy.",
+          "Ý tình nào có khác, / Vị trúc măng tuyệt không."
+        ]
+      ]
+    },
+    {
+      "work": "R8_VPO_03_5819",
+      "pdf_pages": [
+        822
+      ],
+      "after_ocr": true,
+      "line": 5819,
+      "expected_han": [
+        "長江如練水映空，一聲漁笛千山月。"
+      ],
+      "expected_rows": [
+        [
+          "長江如練水映空，一聲漁笛千山月。",
+          "Trường giang như luyện thủy ánh không, Nhất thanh ngư địch thiên sơn nguyệt.",
+          "Sông dài như dải lụa, nước ánh lên tầng không, Một tiếng sáo làng chài, trăng giãi trên nghìn ngọn núi.",
+          "Dải lụa sông dài, soi ánh nước. / Trăng treo ngàn núi, sáo chài êm"
+        ]
+      ],
+      "rows": [
+        [
+          "長江如練水映空，",
+          "Trường giang như luyện thủy ánh không,",
+          "Sông dài như dải lụa, nước ánh lên tầng không,",
+          "Dải lụa sông dài, soi ánh nước,"
+        ],
+        [
+          "一聲漁笛千山月。",
+          "Nhất thanh ngư địch thiên sơn nguyệt.",
+          "Một tiếng sáo làng chài, trăng giãi trên nghìn ngọn núi.",
+          "Trăng treo ngàn núi, sáo chài êm."
         ]
       ]
     }

@@ -23,6 +23,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from tools.review_scope import BOOKS, Register, numbers, ranges
 from src.exporter_and_qa import export_xlsx_zero_dep, read_tsv, read_xlsx_zero_dep
 
 MEMBER_DISPLAY = {
@@ -53,8 +54,7 @@ def _load_provenance(path: Path) -> List[Dict[str, str]]:
 
 
 def revisions(root: Path):
-    with (root / "config/revision_log.tsv").open(encoding="utf8") as stream:
-        yield from csv.DictReader(stream, delimiter="\t")
+    yield from Register(root).final_log()
 
 
 def span_size(span: str) -> int:
@@ -72,7 +72,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         values = iter(wb["DONG_HANG"].values)
         headers = next(values)[:9] + ("Đợt", "Xử lý")
         rows = [tuple(row[:9]) + ("Lịch sử · STT toàn nhóm", "")
-                for row in values if not str(row[1]).startswith(("R5-", "R6-", "R7-"))]
+                for row in values if not str(row[1]).startswith(("R5-", "R6-", "R7-", "R8-"))]
         wb.close()
     assert len(rows) == 452
     titles = {}
@@ -87,11 +87,11 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             titles[code, meta["stt"]] = (title, meta["member"])
     rounds = Counter()
     for item in revisions(workspace_root):
-        phase = item["group"] if item["group"] in {"R6", "R7"} else "R5"
+        phase = item["group"] if item["group"] in {"R6", "R7", "R8"} else "R5"
         rounds[phase] += 1
         label = {"R5": f'{item["group"]} · 6414997 → 7ad7d88',
                  "R6": "Bổ sung sau 7ad7d88",
-                 "R7": "Rà bản in sau 62e112b"}[phase]
+                 "R8": "Bản chốt · từ c6c71e9", "R7": "Rà bản in sau 62e112b"}[phase]
         code, old, new = item["book"], item["baseline"], item["current"]
         first = int(new.split("–")[0])
         sources = [titles[code, str(i)] for i in range(first, first + span_size(new))]
@@ -110,6 +110,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             "Dải đối chiếu R5": rounds["R5"],
             "Dải bổ sung R6": rounds["R6"],
             "Dòng hiệu đính R7": rounds["R7"],
+            "Dải hiệu đính R8": rounds["R8"],
             "Số cụm VPO_01": by_book.get("VPO_01", 0),
             "Số cụm VPO_02": by_book.get("VPO_02", 0),
             "Số cụm VPO_03": by_book.get("VPO_03", 0),
@@ -277,7 +278,28 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         total = f"{sum(map(len, records.values())):,}".replace(",", ".")
         notes_rows.append(("VPO_01..03", f"config/{filename}.json", f"{total} {description}",
                            counts + ". Các dải dưới đây dùng số dòng sau khi tái tạo."))
-    for item in revisions(workspace_root):
+    register = Register(workspace_root)
+    for gap in register.gaps:
+        book = gap["book"]
+        line = ranges(register.destination(book, numbers(gap["reviewed"])))
+        notes_rows.append((book, f'PDF {gap["pages"]} · TSV {line}', "Bản in khuyết hoặc lược", gap["note"]))
+    notes_rows.extend([
+        ("VPO_01", "PDF 214–215 · TSV 614–615", "Dịch thơ lược ý",
+         "“Chẳng giúp bác được gì.” thuộc ý mười năm cố tri ở 614. Không có thơ riêng cho 開其啄 ở 615."),
+        ("VPO_01", "PDF 121 · TSV 313", "Chữ của bản thơ", "Ảnh in “Đoái Tràng-an, bóng gác ngàn dâu.”. Giữ chữ dâu."),
+        ("VPO_03", "PDF 407–408 · TSV 3505–3512", "Nguồn đối chiếu",
+         "Đọc Phật sự đại minh lục hữu cảm. Hán, âm và nghĩa ở 407, thơ ở 408. Dùng hai trang này khi tra các dòng có chỉ số tự động 646."),
+        ("VPO_03", "PDF 409 · TSV 3513–3521", "Nguồn đối chiếu",
+         "Viếng Trần Trọng Trưng. Đủ bốn lớp ở 409. Thơ đảo hai cặp 3–4 và 5–6, bảng ghép từng câu theo nghĩa."),
+        ("VPO_03", "PDF 808–809 · TSV 5744", "Chữ của nhan đề và thân bài",
+         "Dòng đầu Tặng Huyền Quang tôn giả in 崑山大導師. Giữ chữ 導 ở PDF 808 và âm đạo."),
+    ])
+    for item in register.final_log():
+        if (item["book"], item["baseline"]) in {
+            ("VPO_01", "601–602"), ("VPO_01", "810"), ("VPO_03", "1541"),
+            ("VPO_03", "5518"), ("VPO_03", "1514–1515"), ("VPO_03", "885"),
+            ("VPO_03", "2158")} and item["group"] != "R8":
+            continue
         notes_rows.append((item["book"], f'PDF {item["pages"]} · TSV {item["current"]}',
                            item["action"], item["note"]))
     out_path = workspace_root / "docs" / "GHI_CHU_BAN_IN.xlsx"
@@ -354,6 +376,8 @@ def export_doi_chieu_xlsx(
         row_to_prov[b] = rmap
         han_to_prov[b] = hmap
 
+    register = Register(workspace_root)
+    latest = {}
     base_rows: List[Tuple[str, ...]] = []
     with zipfile.ZipFile(src_xlsx) as z:
         ns = {
@@ -408,15 +432,18 @@ def export_doi_chieu_xlsx(
             verdict = vals.get(col_offset + 7, "").strip()
             comment = vals.get(col_offset + 8, "").strip()
             source_ref = vals.get(col_offset + 9, "").strip()
+            if feedback_xlsx.is_file():
+                latest[stt] = tuple(vals.get(idx, "").strip() for idx in (14, 15, 16))
+            else:
+                latest[stt] = tuple(vals.get(idx, "").strip() for idx in (12, 13, 14))
             base_rows.append((stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref))
 
     # Locate each re-aligned cluster in the current TSV, so a split or merged
     # source row can still be pointed at the row(s) that now hold its clauses.
-    cur_rows = {
-        b: [unicodedata.normalize("NFC", str(r[0] or "").strip())
-            for r in read_tsv(str(workspace_root / f"CV04_{b}" / "04_dong_hang" / f"{b}_parallel.tsv"))]
-        for b in ("VPO_01", "VPO_02", "VPO_03")
-    }
+    current = {b: read_tsv(str(workspace_root / f"CV04_{b}/04_dong_hang/{b}_parallel.tsv"))
+               for b in BOOKS}
+    cur_rows = {b: [unicodedata.normalize("NFC", str(r[0] or "").strip()) for r in rows]
+                for b, rows in current.items()}
     cur_provs = {
         b: _load_provenance(workspace_root / f"CV04_{b}" / "04_dong_hang" / f"{b}_provenance.tsv")
         for b in ("VPO_01", "VPO_02", "VPO_03")
@@ -508,6 +535,7 @@ def export_doi_chieu_xlsx(
 
         if stt in decisions:
             entries = decisions[stt]
+            entries = [i for i in entries if i["group"] == "R8"] or entries
             assert all(i["book"] == b for i in entries)
             reply = " / ".join(i["action"] + ". " + i["note"] for i in entries)
             references = []
@@ -518,9 +546,56 @@ def export_doi_chieu_xlsx(
                     line = str(int(line.split("–")[0]) + original.index(stt))
                 references.append(f'PDF {item["pages"]} (TSV {line})')
             page_str = " / ".join(references)
-        out_rows.append(
-            (stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref, reply, page_str)
-        )
+        status, reference, comment_new = latest[stt]
+        if reference:
+            span = numbers(reference)
+            if status == "Còn lỗi":
+                span &= register.scopes[b][0]
+                assert span, stt
+            dest = register.destination(b, span)
+            details, pages = register.evidence(b, span)
+            if status == "Còn lỗi":
+                assert details and pages
+                reply = details
+            elif status == "Chưa chốt" and "Loại khỏi" in comment_new:
+                title = any(cur_provs[b][n-1]["is_title"] == "1" for n in dest)
+                reply = ("Đã ghép phần tựa vào tiêu đề, loại tiêu đề khỏi sản lượng." if title else
+                         "Mảnh cũ đã nhập vào câu trọn ý, không tính thêm cặp cho mảnh rời.")
+            elif status == "Chưa chốt" and b == "VPO_01" and 580 in span:
+                pages = {203, 204, 205}
+                reply = "Giữ khuyết ở dòng 580. Bản in không có câu thơ riêng cho ý gặp nạn nước lửa."
+            elif status == "Chưa chốt" and b == "VPO_03" and comment_new.startswith("2958:"):
+                dest, pages = {2958}, {319}
+                reply = ("Dòng 2958 giữ trọn câu hỏi từ 四十九年 đến 甚處得來, gồm cả ý "
+                         "về mười hai phận giáo. Các mảnh cũ không tính riêng.")
+            elif status == "Chưa chốt":
+                excerpts = []
+                for n in sorted({min(dest), max(dest)}):
+                    h, a, meaning, poem = current[b][n-1]
+                    excerpts.append(f"L{n} {h} → {poem or meaning or a}")
+                reply = "Đối chiếu theo câu trong bản nộp. " + " / ".join(excerpts)
+            elif status in ("Khuyết nguồn", "Khớp / có phần không tính"):
+                gaps = [g for g in register.gaps if g["book"] == b and numbers(g["reviewed"]) & span]
+                if gaps:
+                    reply = " ".join(g["note"] for g in gaps)
+                    pages = set().union(*(numbers(g["pages"]) for g in gaps))
+            elif status == "Không tính cặp":
+                reply = "Nhan đề, đã loại khỏi sản lượng."
+            elif status == "Khớp":
+                reply = "Giữ ranh đã khớp." + (" " + details if span & {216,584,885,1514,2158,5962}
+                                                 and b == "VPO_03" else "")
+            if not pages:
+                pages = {int(cur_provs[b][n-1][key]) for n in dest for key in ("page_han", "page_viet")}
+            if b == "VPO_03" and dest <= set(range(3505, 3513)):
+                pages = {407, 408}
+            if b == "VPO_03" and dest <= set(range(3513, 3522)):
+                pages = {409}
+            page_str = f"PDF {ranges(pages)} (TSV {ranges(dest)})"
+        elif status == "Chưa chốt vị trí" and not page_str:
+            reply = "Chưa đủ căn cứ gán một dòng duy nhất. Tra theo nguyên văn và tác phẩm ở cột nguồn."
+        out_rows.append((stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref,
+                         reply, page_str, status, reference))
+
 
     headers = (
         "STT",
@@ -535,6 +610,8 @@ def export_doi_chieu_xlsx(
         "Nguồn / mục từ",
         "Phản hồi nhóm",
         "Trang sau sửa",
+        "Kết quả trước đợt cuối",
+        "Dòng bản rà 22/12",
     )
     out_path = workspace_root / "docs" / "DOI_CHIEU_TUNG_DONG.xlsx"
     export_xlsx_zero_dep(
@@ -609,17 +686,38 @@ def format_register(path: Path) -> None:
     widths = {
         "LICH_SU_SUA_STT": [12, 13, 37, 18, 15, 14, 14, 12, 12, 28, 58],
         "GHI_CHU_BAN_IN": [16, 35, 33, 88],
-        "DOI_CHIEU_TUNG_DONG": [10, 23, 11, 32, 40, 44, 40, 19, 55, 27, 52, 28],
+        "DOI_CHIEU_TUNG_DONG": [10, 23, 11, 32, 40, 44, 40, 19, 55, 27, 56, 34, 23, 20],
         "SAN_LUONG_THANH_VIEN": [13, 25, 14, 14, 14, 15, 17, 14, 13, 45],
     }
     workbook = load_workbook(path)
+    if path.stem == "DOI_CHIEU_TUNG_DONG":
+        register = Register(path.parent.parent)
+        review = workbook.create_sheet("RA_SOAT")
+        review.append(["Sách", "Dòng bản rà 22/12", "Dòng bản nộp", "Trang PDF", "Kết quả đối chiếu", "Ghi chú"])
+        for book in BOOKS:
+            for span in ranges(register.scopes[book][0]).split(", "):
+                source = numbers(span)
+                dest = register.destination(book, source)
+                detail, pages = register.evidence(book, source)
+                assert detail and pages
+                extra = {("VPO_01", "588–591"): " Bỏ câu Công-lý lặp ở dòng 593.",
+                         ("VPO_01", "810–811"): " Xem thêm 812 ở cùng trang.",
+                         ("VPO_03", "183"): " Dòng 184 cũ nối tiếp tại 188.",
+                         ("VPO_03", "5517–5518"): " Xem cả hai câu trong cùng một ô thơ."}
+                revised = any(register.by_line[book, n]["group"] == "R8" for n in source)
+                review.append([book, span, ranges(dest), ranges(pages),
+                               "Hiệu đính đợt cuối" if revised else "Đã xử lý trước đợt cuối",
+                               detail + extra.get((book, span), "")])
+        assert review.max_row == 95
     head = PatternFill("solid", fgColor="183C50")
     shade = PatternFill("solid", fgColor="EFF6F7")
     label = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
     wrap = Alignment(vertical="center", wrap_text=True)
     for sheet in workbook:
-        main = sheet.title == "DONG_HANG"
+        main = sheet.title in ("DONG_HANG", "RA_SOAT")
         sizes = widths[path.stem] if main else [58, 58]
+        if sheet.title == "RA_SOAT":
+            sizes = [13, 20, 21, 20, 29, 84]
         sheet.freeze_panes = "C2" if main else "A2"
         sheet.sheet_view.showGridLines = False
         if main:
