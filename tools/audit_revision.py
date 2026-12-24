@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from tools.review_scope import Register, numbers, ranges
 
 PREVIOUS = "c6c71e9"
+FINAL = "ae91c2c"
 BASE = "6414997"
 SCAN_BASE = "62e112b"
 BOOKS = ("VPO_01", "VPO_02", "VPO_03")
@@ -243,7 +244,7 @@ def verify_release(book, prefix, register, before, delivered, previous_lock):
     approved = protected | (previous_lock - superseded)
     assert exceptions.keys() <= approved
     cfg = "config/ocr_corrections.json"
-    fixes = json.loads((ROOT / cfg).read_bytes())[book]
+    fixes = json.loads(baseline(cfg, FINAL))[book]
     old = json.loads(baseline(cfg, PREVIOUS))[book]
     assert fixes[:len(old)] == old
     cells = [r.copy() for r in before]
@@ -254,7 +255,7 @@ def verify_release(book, prefix, register, before, delivered, previous_lock):
         cells[n-1][col] = fix["new"]
         changed.add(n)
     cfg = "config/polish_review.json"
-    reviews = json.loads((ROOT / cfg).read_bytes())[book]
+    reviews = json.loads(baseline(cfg, FINAL))[book]
     prior = json.loads(baseline(cfg, PREVIOUS))[book]
     assert reviews[:len(prior)] == prior
     replay = cells.copy()
@@ -278,10 +279,10 @@ def verify_release(book, prefix, register, before, delivered, previous_lock):
     assert page_only.keys() <= approved and not page_only.keys() & changed
     meta = prefix + "provenance.tsv"
     orig = baseline(meta, PREVIOUS).decode().splitlines()
-    final = (ROOT / meta).read_text(encoding="utf8").splitlines()
+    final = baseline(meta, FINAL).decode().splitlines()
     assert len(orig) == len(final) == len(delivered) + 1
     refs = {int(row["line"]): row for row in csv.DictReader(
-        (ROOT / "config/reviewed_pages.tsv").read_text(encoding="utf8").splitlines(), delimiter="\t")
+        baseline("config/reviewed_pages.tsv", FINAL).decode().splitlines(), delimiter="\t")
             if row["book"] == book}
     for n, row in enumerate(before, 1):
         for m in register.post[book](n):
@@ -305,6 +306,73 @@ def verify_release(book, prefix, register, before, delivered, previous_lock):
                 assert b[1:3] == [ref["page_han"], ref["page_viet"]] and delivered[m-1][0] == ref["han"]
     print(book, len(affected), "scope rows,", len(matched), "approved references,",
           len(protected), "mapped rows,", len(exceptions), "documented single-cell exceptions")
+    return cells
+
+
+def verify_source_additions(book, prefix, register, before, cells, delivered):
+    """Replay the additions made after FINAL and require a log entry for every changed row."""
+    k = BOOKS.index(book)
+    cfg = "config/ocr_corrections.json"
+    fixes = json.loads((ROOT / cfg).read_bytes())[book]
+    old = json.loads(baseline(cfg, FINAL))[book]
+    assert fixes[:len(old)] == old
+    cells = [r.copy() for r in cells]
+    for fix in fixes[len(old):]:
+        n, col = fix["stt"], fix["col"]
+        assert cells[n-1][col] == fix["old"] != fix["new"], (book, n, col)
+        cells[n-1][col] = fix["new"]
+    cfg = "config/polish_review.json"
+    reviews = json.loads((ROOT / cfg).read_bytes())[book]
+    prior = json.loads(baseline(cfg, FINAL))[book]
+    replay = [r.copy() for r in cells]
+    late = [r for r in reviews if r.get("after_ocr")]
+    assert [r for r in reviews if not r.get("after_ocr")] == [r for r in prior if not r.get("after_ocr")]
+    for item in sorted(late, key=lambda r: r["line"], reverse=True):
+        n, source = item["line"], item["expected_rows"]
+        assert replay[n-1:n-1+len(source)] == source, (book, n)
+        replay[n-1:n-1+len(source)] = item["rows"]
+    assert replay == delivered, book
+
+    records = [i for i in register.log if i["book"] == book and i["group"] == "R9"]
+    edited = set().union(*(numbers(i["current"]) for i in records if i["baseline"]), set())
+    added = set().union(*(numbers(i["current"]) for i in records if not i["baseline"]), set())
+    assert added == set(range(len(before)+1, len(delivered)+1))
+    assert len(added) == (0, 4, 167)[k]
+    changed = {n for n, row in enumerate(before, 1) if row != delivered[n-1]}
+    assert changed == edited and len(changed) == (108, 69, 326)[k], (book, changed ^ edited)
+    # Rows logged as a text correction follow the scan and may differ from approved
+    # wording. Their note quotes the words. Any other row only gains source lines.
+    corrected = set().union(*(numbers(i["current"]) for i in records
+                              if i["action"] == "Sửa chữ theo bản in"), set())
+    approved = {t for n in register.scopes[book][1] for t in register.destination(book, {n})}
+    for n in changed - corrected:
+        a, b = before[n-1], delivered[n-1]
+        assert a[:2] == b[:2] or (book, n) == ("VPO_03", 5761), (book, n)
+        if n in approved:
+            assert all(x in y for x, y in zip(a, b, strict=True)), (book, n)
+
+    meta = prefix + "provenance.tsv"
+    orig = baseline(meta, FINAL).decode().splitlines()
+    prov = (ROOT / meta).read_text(encoding="utf8").splitlines()
+    assert len(prov) == len(delivered) + 1 and prov[:len(orig)] == orig
+    refs = {int(r["line"]): r for r in csv.DictReader(
+        (ROOT / "config/reviewed_pages.tsv").read_text(encoding="utf8").splitlines(), delimiter="\t")
+            if r["book"] == book}
+    for item in records:
+        pages = numbers(item["pages"])
+        assert item["note"] and pages
+        for page in pages:
+            assert (ROOT / f"CV04_{book}/01_nguon/{page:04d}.png").is_file(), (book, page)
+        if not item["baseline"]:
+            for n in numbers(item["current"]):
+                row, ref = prov[n].split("\t"), refs[n]
+                assert row[1:3] == [ref["page_han"], ref["page_viet"]] and ref["han"] == delivered[n-1][0]
+                assert set(map(int, row[1:3])) <= pages and all(delivered[n-1][:2])
+    titles = {n for n in added if prov[n].endswith("\t1")}
+    assert len(titles) == (0, 0, 7)[k]
+    earlier = {tuple(r) for r in before}
+    assert not any(tuple(delivered[n-1]) in earlier for n in added - titles)
+    print(book, len(changed), "rows completed from the scans,", len(added), "rows added since", FINAL)
     return cells
 
 
@@ -374,6 +442,7 @@ def run(snapshot):
             raw = (ROOT / tsv).read_bytes()
             assert unicodedata.is_normalized("NFC", raw.decode())
             delivered = [s.split("\t") for s in raw.decode().splitlines()]
+            released = [s.split("\t") for s in baseline(tsv, FINAL).decode().splitlines()]
             current = [s.split("\t") for s in baseline(tsv, PREVIOUS).decode().splitlines()]
             assert check["frozen"] == {str(n): rows[n-1] for n in keep}
             assert set(map(int, check["detail"])) == target
@@ -381,7 +450,7 @@ def run(snapshot):
                 log = [item for item in csv.DictReader(stream, delimiter="\t") if item["book"] == book]
             followup = [item for item in log if item["group"] == "R6"]
             final = [item for item in log if item["group"] == "R7"]
-            log = [item for item in log if item["group"] not in ("R6", "R7", "R8")]
+            log = [item for item in log if item["group"] not in ("R6", "R7", "R8", "R9")]
             scan = [s.split("\t") for s in baseline(tsv, SCAN_BASE).decode().splitlines()]
             supplement = verify_scan_edits(book, prefix, scan)
             previous = verify_followup(book, prefix, supplement, followup)
@@ -416,7 +485,8 @@ def run(snapshot):
             if book == "VPO_03":
                 h, am, *rest = rows[5961]
                 assert current[5961] == [h.replace("空水","空翠"), am.replace("Không thủy","Không thúy"), *rest]
-            intermediate = verify_release(book, prefix, register, current, delivered, protected)
+            intermediate = verify_release(book, prefix, register, current, released, protected)
+            intermediate = verify_source_additions(book, prefix, register, released, intermediate, delivered)
             current = delivered
             workbook = load_workbook(ROOT / (prefix+"parallel.xlsx"), read_only=True)
             assert "THONG_KE" in workbook.sheetnames

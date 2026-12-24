@@ -62,13 +62,13 @@ Toàn bộ **1.600 trang OCR** (`1.599` trang phân công + trang tiêu đề `P
 
 | Thành viên | Mã | `VPO_01` (PDF / cặp hợp lệ) | `VPO_02` (PDF / cặp hợp lệ) | `VPO_03` (PDF / cặp hợp lệ) | Trang OCR | Tổng nội dung | Cặp hợp lệ (bỏ trùng) | Tiêu đề | Định mức ≥ 2.000 |
 | :--- | :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: |
-| **Trần Trung Hiếu** | `hieu` | `102–195` (`296`) | `238–341` (`533`) | `153–322` (`1.323`) | `368` | `2.170` | **`2.152`** | `128` | Đạt (`+152`) |
-| **Lê Gia Khánh** | `khanh` | `196–289` (`297`) | `342–444` (`509`) | `323–647` (`1.467`) | `489` | `2.286` | **`2.273`** | `185` | Đạt (`+273`) |
+| **Trần Trung Hiếu** | `hieu` | `102–195` (`296`) | `238–341` (`533`) | `153–322` (`1.367`) | `368` | `2.214` | **`2.196`** | `133` | Đạt (`+196`) |
+| **Lê Gia Khánh** | `khanh` | `196–289` (`297`) | `342–444` (`513`) | `323–647` (`1.575`) | `489` | `2.398` | **`2.385`** | `186` | Đạt (`+385`) |
 | **Phạm Chấn Khoa** | `khoa` | `8–101, 7` (`244`) | `134–237` (`498`) | `17–152` (`1.443`) | `334` | `2.321` | **`2.185`** | `85` | Đạt (`+185`) |
-| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`532`) | `648–861` (`1.383`) | `409` | `2.236` | **`2.230`** | `146` | Đạt (`+230`) |
-| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.072** | **811 tr / 5.616** | **1.600** | **9.013** | **`8.840`** | **544** | **Đạt 4/4** |
+| **Cái Hoàng Bảo Kin** | `kin` | `290–381` (`315`) | `445–547` (`532`) | `648–861` (`1.391`) | `409` | `2.244` | **`2.238`** | `147` | Đạt (`+238`) |
+| **Tổng nhóm CV04** | | **375 tr / 1.152** | **414 tr / 2.076** | **811 tr / 5.776** | **1.600** | **9.177** | **`9.004`** | **551** | **Đạt 4/4** |
 
-- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.557 dòng** (`544` dòng tiêu đề + `9.013` dòng nội dung = **`8.840` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
+- Toàn bộ tập dữ liệu sau đợt đối chiếu cuối gồm **9.728 dòng** (`551` dòng tiêu đề + `9.177` dòng nội dung, còn **`9.004` cặp hợp lệ duy nhất** khi loại bỏ trùng lặp).
 - Khi sửa trang nguồn, nhóm tính lại người phụ trách theo trang Hán và bảng phân công. Số cặp hợp lệ toàn nhóm giữ nguyên.
 - Chi tiết sản lượng và đối chiếu lưu tại [SAN_LUONG_THANH_VIEN.xlsx](SAN_LUONG_THANH_VIEN.xlsx), [LICH_SU_SUA_STT.xlsx](LICH_SU_SUA_STT.xlsx) và [GHI_CHU_BAN_IN.xlsx](GHI_CHU_BAN_IN.xlsx).
 
@@ -99,6 +99,23 @@ Các bài này dùng ảnh đã có trong 811 trang OCR. Để giữ số dòng 
 | 343 | *Cử thiện ác nhân vật dĩ thị hoàng tử luận* | 817 | 6116–6126 | 10 |
 | | **Tổng** | | **69 dòng** | **58** |
 
+### Các bài bổ sung khi so với mục lục in
+
+Nhóm so 7 bài sau với mục lục và ảnh trang, rồi chép vào cuối bảng. Hiếu phụ trách 44 dòng nội dung của năm bài đầu, Khánh 108 dòng của bài 207, Kin 8 dòng của bài 330.
+
+| Bài in | Tác phẩm | PDF | Dòng TSV | Nội dung |
+| ---: | --- | ---: | ---: | ---: |
+| 67 | *Điệu tiên sư* | 228–229 | 6127–6131 | 4 |
+| 68 | *Thị chúng* | 229–230 | 6132–6136 | 4 |
+| 72 | *Xuất trần* | 233 | 6137–6141 | 4 |
+| 74 | *Tâm vương* | 235 | 6142–6146 | 4 |
+| 109 | *Trừu thần ngâm* | 290–292 | 6147–6175 | 28 |
+| 207 | *Thượng sĩ hành trạng* | 536–545 | 6176–6284 | 108 |
+| 330 | *Bạch-đằng giang* | 795–796 | 6285–6293 | 8 |
+| | **Tổng** | | **167 dòng** | **160** |
+
+Trong VPO_02, bài từ thứ nhất trên biển gỗ nhà thờ họ Nguyễn Huy ở PDF 409–410 nằm tại dòng 2255–2258. Bài có bốn câu và không có nhan đề in riêng.
+
 ## Tra cứu nguồn theo bản rà 22/12
 
 Trang RA_SOAT trong [bảng đối chiếu](DOI_CHIEU_TUNG_DONG.xlsx) chỉ rõ dòng bản nộp và trang PDF cho 94 dải. Dùng số PDF để mở ảnh tương ứng trong 01_nguon. Với các cụm qua trang, cột truy vết của TSV lưu một trang đại diện, bảng đối chiếu ghi dải cần mở.
@@ -116,4 +133,6 @@ Trang RA_SOAT trong [bảng đối chiếu](DOI_CHIEU_TUNG_DONG.xlsx) chỉ rõ 
 | VPO_03 | 4230–4233 | 4230–4233 | 585–587 | Hán và âm 585, nghĩa 586, thơ 587 |
 | VPO_03 | 5517–5518 | 5517 | 760 | Gộp để giữ thứ tự in của cả bốn lớp |
 
-[Ghi chú bản in](GHI_CHU_BAN_IN.xlsx) ghi vị trí và lớp bị khuyết hoặc lược cho 14 dòng VPO_01, 5 dòng VPO_02 và 12 dòng VPO_03. Nhóm giữ nguyên các dấu khuyết, không tự bổ sung lời dịch.
+[Ghi chú bản in](GHI_CHU_BAN_IN.xlsx) ghi vị trí và lớp bị khuyết hoặc lược cho 14 dòng VPO_01, 5 dòng VPO_02 và 12 dòng VPO_03. Đợt 25/12 thêm 32 mục khuyết hoặc lược. Phần lớn là câu của VPO_01 không có lời thơ riêng trong sách. Nhóm giữ nguyên các dấu khuyết, không tự bổ sung lời dịch.
+
+Cột “Trang sau sửa” của bảng đối chiếu có trang PDF cho cả 8.530 STT. Khi chưa xác định được một dòng TSV duy nhất, ô này chỉ ghi vùng trang và nói rõ là chưa chốt dòng.

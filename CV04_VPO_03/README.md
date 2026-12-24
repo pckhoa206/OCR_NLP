@@ -19,19 +19,33 @@
 
 Sau *Phiến minh*, dòng 6058–6126 gồm 11 bài khôi phục từ ảnh theo thứ tự trang PDF. Có 58 dòng nội dung, trong đó 48 dòng thơ có đủ bốn lớp và 10 dòng văn xuôi của bài 343 không có dịch thơ. Cột `page_han` và `page_viet` của bảng truy vết ghi trang nguồn của từng dòng. Riêng bài *Mai*, nghĩa ở PDF 460 và thơ ở PDF 461. Xem danh sách trong [kiểm kê nguồn](../docs/1_KIEM_KE_NGUON_VA_PHAN_CONG.md).
 
+Dòng 6127–6293 gồm bảy bài tìm thấy khi so bảng với mục lục in, có 160 dòng nội dung.
+
+| Bài in | Tác phẩm | PDF | Dòng TSV |
+| ---: | --- | ---: | ---: |
+| 67 | *Điệu tiên sư* | 228–229 | 6127–6131 |
+| 68 | *Thị chúng* | 229–230 | 6132–6136 |
+| 72 | *Xuất trần* | 233 | 6137–6141 |
+| 74 | *Tâm vương* | 235 | 6142–6146 |
+| 109 | *Trừu thần ngâm* | 290–292 | 6147–6175 |
+| 207 | *Thượng sĩ hành trạng* | 536–545 | 6176–6284 |
+| 330 | *Bạch-đằng giang* | 795–796 | 6285–6293 |
+
+*Thượng sĩ hành trạng* là văn xuôi có xen kệ. Sách không có mục dịch thơ cho bài này, nên bản dịch các câu kệ nằm ở cột Dịch nghĩa.
+
 ## 2. Thống kê và tự kiểm tra (Sau đợt đối chiếu cuối)
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **5.786** |
-| Cặp hợp lệ sau khi loại trùng | 5.616 |
-| Dòng tiêu đề bài | 340 |
-| Tổng dòng trong TSV và dữ liệu Excel | 6.126 |
-| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.126 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.786 |
-| Dòng nội dung có cờ QA tự động | 25/5.786 (0,43%) |
+| Cặp nội dung, không tính tiêu đề | **5.946** |
+| Cặp hợp lệ sau khi loại trùng | 5.776 |
+| Dòng tiêu đề bài | 347 |
+| Tổng dòng trong TSV và dữ liệu Excel | 6.293 |
+| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 6.293 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 5.946 |
+| Dòng nội dung có cờ QA tự động | 25/5.946 (0,42%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 28/6.126 (0,46%) dòng kích hoạt cờ QA tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 28/6.293 (0,44%) dòng kích hoạt cờ QA tự động.
 
 ## 3. Phương pháp dóng hàng
 
@@ -45,7 +59,7 @@ Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn 
 1. Phân đoạn tác phẩm theo mốc mục lục, tiêu đề và tọa độ hai cột; dóng thơ/kệ theo dòng và văn xuôi theo ranh câu bản dịch nghĩa.
 2. **Vòng 2 (`realign_review.json`)**: Khôi phục Batch A (`688–703`), Batch B1 (14 cụm / 295 hàng *Thơ Tuệ Trung*, *Tuệ Trung ngữ lục*, *Lê Văn Hưu sử luận*), Batch B2 và cụm hiệu đính trọng điểm *Văn bia Trường Tân* (`PDF 640–642`).
 3. **Vòng 3 (`polish_review.json`)**: Rà thêm **103 cụm** (xử lý dứt điểm các đoạn gộp/dồn câu ở `L3059–3086`, `L3365–3385`, `L5096–5131`, *Niệm Phật luận*, *Sám hối tị căn tội*, *Dĩ Lý đức giám Lê luận*, *Quá Bành-trạch phỏng Đào Tiềm cựu cư*, toàn bộ 16 cụm Hán vỡ/rớt chữ đối chiếu ảnh gốc, loại chú thích lọt nhầm, chuẩn hóa ký tự khuyết bia đá sang `[MASK]` ở `PDF 624–638`).
-4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.477 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
+4. **Vòng 4 (`ocr_corrections.json`)**: Hiệu đính thêm **8.824 bản sửa** trên cả 4 cột theo ảnh scan gốc (sửa chữ Hán nhầm nét/giản thể → phồn thể, sai dấu thanh/âm tiết và xóa số chú thích thừa). `detect_drift.py` đạt **0/0/0/0** (`phonetic_drift_runs_ge3 = 0`, `type_b_leakages = 0`, `type_c_dumps = 0`, `page_boundary_issues = 0`), cờ lệch Hán–âm giảm từ `88` xuống còn **`0`**.
 
 ## 4. Cấu trúc thư mục
 
@@ -84,3 +98,9 @@ CV04_VPO_03/
 ## Đối chiếu ngày 23/12
 
 Bảng rà có 53 dải, gồm 118 dòng tính cả ngữ cảnh. Đoạn chính văn từ PDF 29–32 ở dòng 183–187. Bốn câu thơ cuối bài Tặng Nghĩa Xuyên công II nằm trên PDF 587, dòng 4230–4233. Ba cụm sau hiệu đính ô xử lý ranh 1541–1542, gộp câu đảo thứ tự ở 5517 và tách hai câu Giang trung dạ cảnh ở 5818–5819.
+
+## Bổ sung bản dịch thơ thứ hai ngày 25/12
+
+Mười bốn bài in hai bản dịch thơ nhưng bảng trước chỉ có một. Bản thứ hai nay nằm cùng ô Dịch thơ, sau dấu ` / `. Dưới đây là số bài in: 44, 161, 180, 226, 249, 250, 261, 263, 267, 294, 316, 327, 353 và 360. Dải dòng, trang PDF và người dịch có trong [Lịch sử sửa theo dòng](../docs/LICH_SU_SUA_STT.xlsx), mã R9.
+
+Nhóm cũng khôi phục chữ 焉 ở dòng 5761 và sửa chữ hoặc dấu câu ở các dòng 1552, 3551, 3873, 4168, 4606, 5500 và 5749. Chữ in “Giơ chết” ở PDF 190 và “nối đen” ở PDF 687 được giữ theo sách.

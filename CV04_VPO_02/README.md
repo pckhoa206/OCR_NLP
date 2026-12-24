@@ -35,15 +35,15 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **2.075** |
-| Cặp hợp lệ sau khi loại trùng | 2.072 |
+| Cặp nội dung, không tính tiêu đề | **2.079** |
+| Cặp hợp lệ sau khi loại trùng | 2.076 |
 | Dòng tiêu đề bài | 179 |
-| Tổng dòng trong TSV và dữ liệu Excel | 2.254 |
-| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 2.254 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.075 |
-| Dòng nội dung có cờ QA tự động | 4/2.075 (0,19%) |
+| Tổng dòng trong TSV và dữ liệu Excel | 2.258 |
+| Số dòng trong mỗi tệp `03_text_sach/*.txt` (gồm tiêu đề) | 2.258 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.079 |
+| Dòng nội dung có cờ QA tự động | 4/2.079 (0,19%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 4/2.254 (0,18%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.556 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 4/2.258 (0,18%) dòng kích hoạt cờ QA tự động (đã bổ sung 1.583 bản sửa OCR Vòng 4 theo ảnh scan trong `config/ocr_corrections.json`).
 
 ## 3. Phương pháp dóng hàng
 
@@ -98,3 +98,9 @@ CV04_VPO_02/
 ## Đối chiếu ngày 23/12
 
 Đã đối chiếu 16 dải với 28 dòng gồm cả ngữ cảnh. PDF 197–201 phân biệt 惱 và 催 ở 341–342, thơ “Buồn” rồi “Giục”. Phần nghĩa ở cuối 2117 nối qua PDF 529–530. Câu về phong vận và toán số bắt đầu ở 2118.
+
+## Bổ sung ngày 25/12
+
+Dòng 2255–2258 là bài từ thứ nhất trên biển gỗ ở nhà thờ họ Nguyễn Huy, PDF 409–410. Bài gồm bốn câu, có Hán, dịch âm và dịch nghĩa. Sách không in nhan đề riêng và không có dịch thơ, nên bảng không có dòng tiêu đề và để trống cột Dịch thơ. Bài đặt ở cuối bảng để số dòng cũ không đổi.
+
+Tám dòng 257, 343, 641, 764, 766, 768, 1854 và 1982 được sửa chữ hoặc dấu câu theo ảnh. Ví dụ, dòng 343 in “ý mã tâm viên” và dòng 768 in “Cao đường vui thoả tôn nhan.”.
