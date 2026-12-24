@@ -18,7 +18,7 @@
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.152 |
 | Dòng nội dung có cờ QA tự động | 21/1.152 (1,82%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 22/1.177 (1,87%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau đợt đối chiếu cuối (`config/ocr_corrections.json`, 2.166 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Bốn tệp văn bản sạch (`han.txt`, `dich_am.txt`, `dich_nghia.txt`, `dich_tho.txt`) ở chuẩn UTF-8 NFC khớp từng dòng với 4 cột của TSV. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 22/1.177 (1,87%) dòng kích hoạt cờ QA tự động (bộ lọc cảnh báo độ dài/số đếm, không đồng nhất với tỷ lệ lỗi thật). Sau đợt đối chiếu cuối (`config/ocr_corrections.json`, 2.225 bản sửa theo ảnh scan), số cờ lệch Hán–âm giảm về **0**.
 
 ## 3. Phương pháp dóng hàng
 
@@ -83,3 +83,19 @@ CV04_VPO_01/
 ## Đối chiếu ngày 23/12
 
 Bảng rà có 25 dải, gồm 50 dòng khi tính cả ngữ cảnh. Gộp 601–602 thành 601 và tách 667 thành 666–667. Câu “Chẳng giúp bác được gì.” nay ở 614. Dòng 811 chứa lời về cha mẹ, dòng 812 chứa lời về triều thần. Bốn cụm được áp dụng sau khi hiệu đính ô.
+
+## Đối chiếu ô trống ngày 25/12
+
+Nhóm soi ảnh các ô Dịch nghĩa và Dịch thơ còn trống. Có 24 dòng được chép thêm câu dịch, phần lớn vì bài thơ dịch qua trang.
+
+| Dòng TSV | PDF | Phần chép thêm |
+| --- | --- | --- |
+| 346, 988 | 130, 330 | Dịch nghĩa |
+| 691–694, 758 | 240–241, 258–259 | Dịch thơ *Vi quân nan (hạ)* |
+| 723–724 | 248–249 | Dịch thơ đoạn Thanh Thái và Lý Tùng |
+| 733, 735, 737–738 | 252–253 | Dịch thơ đoạn Tề Hoàn Công và Lưu Bị |
+| 773–777 | 262–263 | Dịch thơ đoạn Lý Tín, Vương Tiễn |
+| 805, 808–809 | 270–271 | Dịch thơ đoạn Triệu Quát |
+| 923–925 | 312–313 | Dịch thơ *Cầm giả dẫn* |
+
+Các dòng 69, 121, 372, 601, 711 và 726 được sửa theo ảnh. Chỗ sách thật sự không in câu dịch riêng vẫn để trống và có tên trong [Ghi chú bản in](../docs/GHI_CHU_BAN_IN.xlsx).

@@ -1,13 +1,13 @@
 {
-  "total_pairs": 2254,
-  "valid_pairs": 2254,
-  "valid_checked_pairs": 2254,
+  "total_pairs": 2258,
+  "valid_pairs": 2258,
+  "valid_checked_pairs": 2258,
   "error_pairs": 4,
   "num_error_pairs": 4,
-  "clean_pairs": 2250,
+  "clean_pairs": 2254,
   "metric_scope": "automatic_rule_flags",
-  "error_rate": 0.001775,
-  "heuristic_flag_rate": 0.001775,
+  "error_rate": 0.001771,
+  "heuristic_flag_rate": 0.001771,
   "manual_audit_required": true,
   "manual_audit_error_rate": null,
   "passes_acceptance_threshold": null,
@@ -289,14 +289,14 @@
       2148,
       2242
     ],
-    "body_rows": 2075,
-    "body_rows_without_structural_errors": 2075,
-    "body_rows_with_translation": 2075,
+    "body_rows": 2079,
+    "body_rows_without_structural_errors": 2079,
+    "body_rows_with_translation": 2079,
     "body_rows_flagged_by_qa": 4,
-    "body_qa_flag_rate": 0.001928,
-    "print_review_spans": 232,
-    "print_review_rows": 1965,
-    "print_review_net_rows": 80
+    "body_qa_flag_rate": 0.001924,
+    "print_review_spans": 233,
+    "print_review_rows": 1970,
+    "print_review_net_rows": 84
   },
   "phonetic_review": {
     "body_candidate_count": 0,
@@ -2269,7 +2269,12 @@
       2237,
       2238,
       2239,
-      2240
+      2240,
+      2254,
+      2255,
+      2256,
+      2257,
+      2258
     ],
     "full_corpus_error_rate": null,
     "priority_body_tsv_lines": [

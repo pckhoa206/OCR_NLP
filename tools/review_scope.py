@@ -68,7 +68,7 @@ class Register:
             self.pre[book] = transform([r for r in logs if r["group"] in ("A", "B", "AB", "OCR")])
             self.post[book] = transform([r for r in logs if r["group"] == "R8"])
             for r in logs:
-                if r["group"] in ("R6", "R7", "R8"):
+                if r["group"] in ("R6", "R7", "R8", "R9"):
                     continue
                 for n in numbers(r["baseline"]):
                     self.by_line[book, n] = r
@@ -85,7 +85,7 @@ class Register:
 
     def final_log(self):
         for r in self.log:
-            if r["group"] == "R8":
+            if r["group"] in ("R8", "R9"):  # R9 starts from the R8 release numbering.
                 yield r
             else:
                 final = ranges(v for n in numbers(r["current"]) for v in self.post[r["book"]](n))

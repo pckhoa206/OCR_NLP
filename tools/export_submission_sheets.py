@@ -11,6 +11,7 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
+from bisect import bisect_left
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple
@@ -72,7 +73,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         values = iter(wb["DONG_HANG"].values)
         headers = next(values)[:9] + ("Đợt", "Xử lý")
         rows = [tuple(row[:9]) + ("Lịch sử · STT toàn nhóm", "")
-                for row in values if not str(row[1]).startswith(("R5-", "R6-", "R7-", "R8-"))]
+                for row in values if not str(row[1]).startswith(("R5-", "R6-", "R7-", "R8-", "R9-"))]
         wb.close()
     assert len(rows) == 452
     titles = {}
@@ -87,11 +88,11 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             titles[code, meta["stt"]] = (title, meta["member"])
     rounds = Counter()
     for item in revisions(workspace_root):
-        phase = item["group"] if item["group"] in {"R6", "R7", "R8"} else "R5"
+        phase = item["group"] if item["group"] in {"R6", "R7", "R8", "R9"} else "R5"
         rounds[phase] += 1
         label = {"R5": f'{item["group"]} · 6414997 → 7ad7d88',
                  "R6": "Bổ sung sau 7ad7d88",
-                 "R8": "Bản chốt · từ c6c71e9", "R7": "Rà bản in sau 62e112b"}[phase]
+                 "R8": "Bản chốt · từ c6c71e9", "R9": "Bổ sung nguồn · từ ae91c2c", "R7": "Rà bản in sau 62e112b"}[phase]
         code, old, new = item["book"], item["baseline"], item["current"]
         first = int(new.split("–")[0])
         sources = [titles[code, str(i)] for i in range(first, first + span_size(new))]
@@ -111,6 +112,7 @@ def export_changelog_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
             "Dải bổ sung R6": rounds["R6"],
             "Dòng hiệu đính R7": rounds["R7"],
             "Dải hiệu đính R8": rounds["R8"],
+            "Dải bổ sung R9": rounds["R9"],
             "Số cụm VPO_01": by_book.get("VPO_01", 0),
             "Số cụm VPO_02": by_book.get("VPO_02", 0),
             "Số cụm VPO_03": by_book.get("VPO_03", 0),
@@ -298,7 +300,7 @@ def export_notes_xlsx(workspace_root: Path = ROOT_DIR) -> Path:
         if (item["book"], item["baseline"]) in {
             ("VPO_01", "601–602"), ("VPO_01", "810"), ("VPO_03", "1541"),
             ("VPO_03", "5518"), ("VPO_03", "1514–1515"), ("VPO_03", "885"),
-            ("VPO_03", "2158")} and item["group"] != "R8":
+            ("VPO_03", "2158")} and item["group"] not in ("R8", "R9"):
             continue
         notes_rows.append((item["book"], f'PDF {item["pages"]} · TSV {item["current"]}',
                            item["action"], item["note"]))
@@ -322,6 +324,96 @@ def _col_to_idx(ref: str) -> int:
     for ch in letters:
         n = n * 26 + (ord(ch.upper()) - ord("A") + 1)
     return n - 1
+
+
+def _letters(text: str) -> str:
+    """Lower-case letters without tone marks, so old OCR variants still compare."""
+    text = unicodedata.normalize("NFD", str(text or "").lower().replace("đ", "d"))
+    return "".join(c for c in text if c.isalpha())
+
+
+def _similar(left: str, right: str) -> float:
+    if min(len(left), len(right)) < 3:
+        return 0.0
+    match = difflib.SequenceMatcher(None, left, right, autojunk=False)
+    score = match.ratio() if match.quick_ratio() >= 0.6 else 0.0
+    short = min(len(left), len(right))
+    if score < 0.75 and short >= 5:
+        # A clause that is now part of a longer row, or the other way round.
+        blocks = [b.size for b in match.get_matching_blocks() if b.size >= 2]
+        if blocks and max(blocks) >= max(3, short * 0.3) and sum(blocks) >= short * 0.85:
+            score = max(score, sum(blocks) / short - 0.1)
+    return score
+
+
+def complete_references(rows, current, provs):
+    """Give every feedback row a page, and a TSV line only when its text identifies one.
+
+    Old rows run in book order. Rows already located fix the search window for the others.
+    """
+    out = [list(r) for r in rows]
+    for book in BOOKS:
+        order = sorted((i for i, r in enumerate(out) if r[1].startswith(book)), key=lambda i: int(out[i][2]))
+        cells = [[_letters(c) for c in r[:3]] for r in current[book]]
+        line_of = {}
+        for i in order:
+            found = re.search(r"TSV (\d+)", out[i][11] or "")
+            if found:
+                line_of[i] = int(found[1])
+        # Longest increasing run of located rows. Repeated phrases matched elsewhere drop out.
+        tails, back = [], {}
+        for i in order:
+            if i not in line_of:
+                continue
+            pos = bisect_left([line_of[t] for t in tails], line_of[i])
+            back[i] = tails[pos-1] if pos else None
+            tails[pos:pos+1] = [i]
+        chain, i = set(), tails[-1]
+        while i is not None:
+            chain.add(i)
+            i = back[i]
+        after = [0] * len(order)
+        nxt = len(cells) + 1
+        for k in range(len(order)-1, -1, -1):
+            after[k] = nxt
+            if order[k] in chain:
+                nxt = line_of[order[k]]
+        prev = 1
+        for k, i in enumerate(order):
+            row, following = out[i], after[k]
+            if i in chain:
+                prev = line_of[i]
+                continue
+            lo, hi = max(1, prev-3), min(len(cells), following+3)
+            pages = set()
+            for key in ("page_han", "page_viet"):
+                ends = [int(provs[book][n-1][key]) for n in (prev, min(following, len(cells)))]
+                if abs(ends[1] - ends[0]) > 12:  # Text out of page order. Keep the row just before.
+                    ends[1] = ends[0]
+                pages.update(range(min(ends), max(ends)+1))
+            located = "TSV " in (row[11] or "")
+            if located and (row[12] or not row[10].startswith("Giữ")):
+                continue
+            mine = [_letters(c) for c in row[3:6]]
+            best, line = 0.0, 0
+            if hi - lo <= 120 and row[12] != "Chưa chốt vị trí":
+                for n in range(lo, hi+1):
+                    scores = sorted((_similar(x, y) for x, y in zip(mine, cells[n-1])), reverse=True)
+                    # One clear layer, or two layers that agree.
+                    score = max(scores[0] if scores[0] >= 0.75 else 0, scores[1] + 0.2 if scores[1] >= 0.5 else 0)
+                    if score > best:
+                        best, line = score, n
+            if line:
+                meta = provs[book][line-1]
+                row[11] = f"PDF {ranges({int(meta['page_han']), int(meta['page_viet'])})} (TSV {line})"
+                prev = max(prev, line) if line <= following else prev
+            elif not located:
+                given = numbers(row[11]) if row[11] else set()
+                area = ranges(pages if not given or len(pages) < len(given) else given)
+                note = ("vùng trang giữa hai dòng đã xác định, chưa chốt dòng TSV" if row[12] == "Chưa chốt vị trí"
+                        else "vùng trang, không còn dòng riêng trong bảng hiện tại")
+                row[11] = f"PDF {area} ({note})"
+    return [tuple(r) for r in out]
 
 
 def export_doi_chieu_xlsx(
@@ -596,6 +688,7 @@ def export_doi_chieu_xlsx(
         out_rows.append((stt, bf, tsv_l, han, pa, dn, dt, verdict, comment, source_ref,
                          reply, page_str, status, reference))
 
+    out_rows = complete_references(out_rows, current, cur_provs)
 
     headers = (
         "STT",
